@@ -25,6 +25,18 @@ OBSCURA_FILES = {
 }
 OBSCURA_AGENT_FILES = {path for path in OBSCURA_FILES if path.startswith(".agents/")}
 
+# Additional project-level guides are independently pinned; the original
+# upstream guide lock and Obscura package remain byte-identical.
+SHARED_AGENT_FILES = {
+    ".agents/skills/3dviz-pro-max/SKILL.md": (768, "b913006a0b9dcfde5c0449d4e75daf04b08fd8436884ef832f5c3e00f4128d3f", "930e615542452413d1c4f977a7bae02cdbf576c1"),
+    ".agents/skills/codegraph/SKILL.md": (2694, "2a82ade99baa4d26146de2cf6ffc0bc76c75092eaf684ac468e13d2b0b3aa450", "65cdb95664c67a821214b50701d22201a9a57d60"),
+    ".agents/skills/gamedev-router/SKILL.md": (2138, "10c030d50d73e791cc76ea981114b08c05c31546559cb61b64bb64ad54dda385", "3c6062670d61c9fc55b956165f787f84ed017fe5"),
+    ".agents/skills/sand3d/SKILL.md": (3344, "ea2a0689667178cb8bd735139cc3e94a008ecf88230405dd379c45129eb85674", "bd32acf413102953b901cde980862ace3b87a078"),
+    ".agents/skills/speckit-router/SKILL.md": (1636, "7fc77da62aa67001570fa86f37ae60d0728d6f77425339b83d94bc785657bd81", "d7109b4271cad6cf69fbb0e7664aed07961dc1de"),
+    ".agents/skills/speckit-workflow/SKILL.md": (717, "ce6febc8d2a46bf1ce67c49d8dbfb04d43afb70d941751ab8eee68c689e7db32", "61c42ea11afb542c92517dd9d1059545b48aabca"),
+    ".agents/skills/spritecast/SKILL.md": (4628, "61d636d69674e712e1e0e66f7080410808c20f4d3d32cb947e8f7c2f46f07767", "7b7ed7b1971a921994e8630800d4892ebf069261"),
+}
+
 
 def safe_file(base, relative):
     name = PurePosixPath(relative)
@@ -61,6 +73,12 @@ def verify_game():
     return {"version": manifest["version"], "hashed_files": len(manifest["files"]), "total_files": len(actual)}
 
 
+def verify_shared_agent_files():
+    for relative, (size, sha256, git_blob_sha) in SHARED_AGENT_FILES.items():
+        verify_bytes(safe_file(ROOT, relative), size, sha256, git_blob_sha)
+    return set(SHARED_AGENT_FILES)
+
+
 def verify_skills():
     lock = json.loads((ROOT / ".agents/gamedev-skills.lock.json").read_text(encoding="utf-8"))
     expected = set()
@@ -69,12 +87,17 @@ def verify_skills():
             raise ValueError(f"Duplicate skill path: {item['path']}")
         expected.add(item["path"])
         verify_bytes(safe_file(ROOT, item["path"]), item["size_bytes"], item["sha256"], item["git_blob_sha"])
+    shared = verify_shared_agent_files()
+    if expected & shared or OBSCURA_AGENT_FILES & shared:
+        raise ValueError("Independent guide inventories overlap")
     actual = {p.relative_to(ROOT).as_posix() for p in (ROOT / ".agents").rglob("*") if p.is_file()}
-    if actual != expected | {".agents/gamedev-skills.lock.json"} | OBSCURA_AGENT_FILES:
-        raise ValueError("The installed guide inventory differs from its lock file")
+    combined = expected | {".agents/gamedev-skills.lock.json"} | OBSCURA_AGENT_FILES | shared
+    if actual != combined:
+        raise ValueError(f"The installed guide inventory differs: missing={sorted(combined-actual)}, extra={sorted(actual-combined)}")
     names = set(lock["selection"])
     found = {p.parent.name for p in (ROOT / ".agents/skills").glob("*/SKILL.md")}
-    if found != names | {"obscura"}:
+    shared_names = {PurePosixPath(relative).parent.name for relative in shared}
+    if found != names | {"obscura"} | shared_names:
         raise ValueError("Selected skills and installed SKILL.md files differ")
     local_references = 0
     for name in sorted(names):
@@ -93,7 +116,7 @@ def verify_skills():
     python_files = list((ROOT / ".agents/skills").rglob("*.py"))
     for path in python_files:
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-    return {"skills": len(names), "upstream_files": len(expected), "local_references": local_references,
+    return {"skills": len(names), "upstream_files": len(expected), "independent_shared_guides": len(shared), "local_references": local_references,
             "python_scripts_parsed": len(python_files), "revision": lock["upstream"]["revision"]}
 
 

@@ -1622,16 +1622,6 @@
       "sha256": "35ce11736c94f23ac45b9ae8b63113abbc8156f0976220cccf1e1bc2aa790c45"
     },
     {
-      "path": "previews/0410/front-large-horde.png",
-      "bytes": 421942,
-      "sha256": "c84b32e9054585b757293e06bf99960c0dda4b74362fe22442aac3fb8a67ef5b"
-    },
-    {
-      "path": "previews/0410/rear-countershot.png",
-      "bytes": 757763,
-      "sha256": "4a0f2c9ddce2c749d901dbe793c7957d50a1a4ceae8a82710aae0917d9a62db0"
-    },
-    {
       "path": "previews/0410-final/front-large-horde.png",
       "bytes": 348533,
       "sha256": "fb55b268ce39f04cfcb803424da5bdd6d712367597daf02d495880c85243deca"
@@ -1645,6 +1635,16 @@
       "path": "previews/0410-final/rear-impact-aligned.png",
       "bytes": 352758,
       "sha256": "5878e2ba2083424edd0bd6c5be556686beac8d0ae7f8157e01f26e8d1a8a5e46"
+    },
+    {
+      "path": "previews/0410/front-large-horde.png",
+      "bytes": 421942,
+      "sha256": "c84b32e9054585b757293e06bf99960c0dda4b74362fe22442aac3fb8a67ef5b"
+    },
+    {
+      "path": "previews/0410/rear-countershot.png",
+      "bytes": 757763,
+      "sha256": "4a0f2c9ddce2c749d901dbe793c7957d50a1a4ceae8a82710aae0917d9a62db0"
     },
     {
       "path": "previews/0420/camp-ui-light.png",
@@ -2335,6 +2335,11 @@
       "path": "tests/visuel.py",
       "bytes": 8385,
       "sha256": "8c80fc857696c7c46b4953d142164ece0f2fe599c8e5f84a2958d71e79368441"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 419,
+      "sha256": "0d15cb07dfa5290a45eaa6548f623e1197f8ba0f49693d34253fe25294b7a173"
     }
   ]
 }

@@ -81,6 +81,19 @@ swap("draw:()=>{ctx.globalAlpha=clamp(c.life/4,0,.6);", "draw:()=>{if(dl450Corps
 swap("polygon([[0,H],[W,H],[820,h],[620,h]],'#292c2f');", "polygon([[0,H],[W,H],[820,h],[620,h]],'#292c2f');if(vol450)v24Clip([[0,H],[W,H],[820,h],[620,h]],()=>{v25Texture('cracked-asphalt',0,h,W,H-h,.42);const g=ctx.createLinearGradient(0,h,0,H);g.addColorStop(0,'#8b989a66');g.addColorStop(.3,'#0000');ctx.fillStyle=g;ctx.fillRect(0,h,W,H-h);});", 'Asphalt on the motorway in depth views');
 swap("depthBackdrop=function(){if(!isNorthSite())return northDepth();northSky();", "depthBackdrop=function(){if(!isNorthSite())return northDepth();northSky();if(dl450Tier()!=='off')dl450Ground(400,'#39484a','snow-mud',.5);", 'Snow ground around the northern route');
 const marker='\n\n})();\n</script>\n\n<script>\n/* DL_V34_GEOMETRY_CORE */';
+// 0.46.0: richer effects at the original call sites; every hook keeps the previous drawing as its fallback.
+swap("for(const f of fires){for(let i=0;i<10;i++)", "if(!dl460Fires())for(const f of fires){for(let i=0;i<10;i++)", 'Volumetric ground fire in side views');
+swap(" for(const f of fires){const p=worldScreen(", " if(!dl460Fires())for(const f of fires){const p=worldScreen(", 'Volumetric ground fire in depth views');
+swap("for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1)", "if(!dl460Particles())for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1)", 'Streaked particles, smoke and fireballs in side views');
+swap(" for(const p of particles){const q=worldScreen(", " if(!dl460Particles())for(const p of particles){const q=worldScreen(", 'Streaked particles, smoke and fireballs in depth views');
+swap("polygon([[x-35*k,y],[x,y-125*k],[x+35*k,y]],'#27463e');", "if(!dl460Pine(x,y+8*k,190*k,i*2+(side>0?1:0),true))polygon([[x-35*k,y],[x,y-125*k],[x+35*k,y]],'#27463e');", 'Grown conifers beside the motorway');
+swap("if(forest){polygon([[x-25,410],[x+25,170+(i%3)*30],[x+70,410]],'#254439');line(x+25,330,x+25,428,'#3e4f3c',8);}", "if(forest){if(!dl460Pine(x+25,438,300-(i%3)*34,i,true)){polygon([[x-25,410],[x+25,170+(i%3)*30],[x+70,410]],'#254439');line(x+25,330,x+25,428,'#3e4f3c',8);}}", 'Grown conifers in the motorway side view');
+swap("line(p.x+side*48*k,p.y,p.x+side*48*k,p.y-236*k,'#435846',12*k);polygon([[p.x-25*k,p.y-135*k],[p.x+side*48*k,p.y-277*k],[p.x+105*k,p.y-135*k]],'#324c3b');", "if(!dl460Pine(p.x+side*62*k,p.y,320*k,Math.round(x)+(side>0?1:0),true)){line(p.x+side*48*k,p.y,p.x+side*48*k,p.y-236*k,'#435846',12*k);polygon([[p.x-25*k,p.y-135*k],[p.x+side*48*k,p.y-277*k],[p.x+105*k,p.y-135*k]],'#324c3b');}", 'Grown conifers at the sawmill');
+swap(" polygon([[0,235],[155,136],[283,204]", " if(!dl460Ridges(432)){polygon([[0,235],[155,136],[283,204]", 'Snow-loaded ridges on the northern route');
+swap("[1289,227],[1440,281],[1440,435],[0,435]],'#354644');", "[1289,227],[1440,281],[1440,435],[0,435]],'#354644');}", 'Previous northern silhouettes stay as fallback');
+swap("for(const b of buildings){rect(b.x,281-b.h*.55,b.w,b.h*.55,'#172c33');", "for(const b of buildings){if(vol450&&dl460Building(b.x,277,b.w,b.h*.62,Math.round(b.h),2))continue;rect(b.x,281-b.h*.55,b.w,b.h*.55,'#172c33');", 'Detailed city blocks behind the depth views');
+swap("rect(x,370-h,75,h,'#24343b');if(snow||theme==='farm'||theme==='mill'){polygon(", "const wild=snow||theme==='farm'||theme==='mill';if(!vol450||!dl460Building(x-8,412,92,h*1.7,i,1))rect(x,370-h,75,h,'#24343b');if(wild&&!dl460Pine(x+14,426,250-(i%4)*22,i,snow)){polygon(", 'Detailed blocks and conifers in the land side views');
+swap("rect(x,689-(i%5)*17,70,121+(i%5)*17,'#324953');", "if(!vol450||!dl460Building(x,H,80,150+(i%5)*24,i,1))rect(x,689-(i%5)*17,70,121+(i%5)*17,'#324953');", 'Detailed rooftops under the airship');
 // The stored profile is decoded before the injected modules run: its new optional settings must be known by then.
 swap('try {\n  const current = localStorage.getItem(STORE);',`const dl450ValidatePrior=validateSave;
 validateSave=function(input){const out=dl450ValidatePrior(input),v=input.settings?.atmosphere,r=input.settings?.readable450;
@@ -89,10 +102,10 @@ validateSave=function(input){const out=dl450ValidatePrior(input),v=input.setting
  out.settings.atmosphere=v??'auto';out.settings.readable450=r??false;return out;};
 try {
   const current = localStorage.getItem(STORE);`,'0.45.0 optional display settings survive a reload');
-const modules=['spatial.js','combat_v441.js','progression_v442.js','input_v442.js','feedback_v442.js','profile_ui_v442.js','atmosphere_v450.js','scenery_v450.js','actors_v450.js','bible_v450.js'];
+const modules=['spatial.js','combat_v441.js','progression_v442.js','input_v442.js','feedback_v442.js','profile_ui_v442.js','atmosphere_v450.js','scenery_v450.js','actors_v450.js','bible_v450.js','light_v460.js','effects_v460.js'];
 swap(marker,'\n\n'+modules.map(file=>read('src/'+file)).join('\n')+marker,'Native spatial presentation, combat, progression, input, feedback and profile summaries');
 swap("if(flash>0){const m=dl410RearMuzzle();ellipse(", "if(flash>0){const m=dl410RearMuzzle();ctx.globalAlpha*=dl442FlashOpacity();ellipse(", 'Reduce the rear player muzzle flash with the comfort setting');
-h=h.replace(/<title>[\s\S]*?<\/title>/,'<title>Dernière Ligne — Zéro repli 0.45.0</title>');
+h=h.replace(/<title>[\s\S]*?<\/title>/,'<title>Dernière Ligne — Zéro repli 0.46.0</title>');
 h=h.replace('</head>',`<style id="dl42-ui-style">${read('src/ui_v42.css')}</style>\n<style id="dl44-ui-style">${read('src/ui_v44.css')}</style>\n<style id="dl45-ui-style">${read('src/ui_v45.css')}</style>\n</head>`);
 h=h.replace('</body>',`<script id="dl42-ui-script">${read('src/ui_v42.js')}</script>\n<script id="dl44-ui-script">${read('src/ui_v44.js')}</script>\n</body>`);
-fs.mkdirSync(path.join(root,'rapports'),{recursive:true});fs.writeFileSync(path.join(root,'JOUER_DERNIERE_LIGNE.html'),h);fs.writeFileSync(path.join(root,'rapports/PATCHES_0_45_0.json'),JSON.stringify({version:'0.45.0',patches:[...patches,'Poste de commandement UI','Version cohérente et splash unique'],bytes:Buffer.byteLength(h)},null,2));console.log(JSON.stringify({version:'0.45.0',patches:patches.length+2,bytes:Buffer.byteLength(h)}));
+fs.mkdirSync(path.join(root,'rapports'),{recursive:true});fs.writeFileSync(path.join(root,'JOUER_DERNIERE_LIGNE.html'),h);fs.writeFileSync(path.join(root,'rapports/PATCHES_0_46_0.json'),JSON.stringify({version:'0.46.0',patches:[...patches,'Poste de commandement UI','Version cohérente et splash unique'],bytes:Buffer.byteLength(h)},null,2));console.log(JSON.stringify({version:'0.46.0',patches:patches.length+2,bytes:Buffer.byteLength(h)}));

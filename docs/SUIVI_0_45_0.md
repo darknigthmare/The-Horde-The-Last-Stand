@@ -1,5 +1,7 @@
 # Suivi de développement — 0.45.0
 
+> Bilan historique conservé. La livraison courante figure dans le [suivi 0.46.0](SUIVI_0_46_0.md).
+
 Passe du **22 décembre 2026**, à la suite de la [0.44.2](SUIVI_0_44_2.md). Elle applique la [bible du jeu](BIBLE_JEU.md) et la demande de rendu moderne : ciel, nuages, météo, eau, lumière, matériaux et niveaux de détail. Le moteur maison, les règles, les ressources et le schéma de sauvegarde **12** sont conservés.
 
 ![Avant et après](verification/0.45.0/avant-apres.jpg)

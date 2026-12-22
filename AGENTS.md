@@ -2,10 +2,10 @@
 
 ## Projet vérifié
 
-- Jeu navigateur HTML/CSS/JavaScript, Canvas et Web Audio, version courante 0.45.0, import initial 0.44.0.
+- Jeu navigateur HTML/CSS/JavaScript, Canvas et Web Audio, version courante 0.46.0, import initial 0.44.0.
 - Entrée jouable hors ligne : `game/JOUER_DERNIERE_LIGNE.html`.
 - Build : `node game/build.mjs`, dépendances Node intégrées uniquement.
-- Le build part de `game/base/0.40.7.html`, applique ses remplacements contrôlés et injecte `src/spatial.js`, `src/combat_v441.js`, les modules `src/progression_v442.js`, `src/input_v442.js`, `src/feedback_v442.js`, `src/profile_ui_v442.js`, `src/atmosphere_v450.js`, `src/scenery_v450.js`, `src/actors_v450.js`, `src/bible_v450.js`, puis les couches `src/ui_v42.css`, `src/ui_v42.js`, `src/ui_v44.css`, `src/ui_v44.js` et `src/ui_v45.css`. Le rapport courant est `rapports/PATCHES_0_45_0.json`.
+- Le build part de `game/base/0.40.7.html`, applique ses remplacements contrôlés et injecte `src/spatial.js`, `src/combat_v441.js`, les modules `src/progression_v442.js`, `src/input_v442.js`, `src/feedback_v442.js`, `src/profile_ui_v442.js`, `src/atmosphere_v450.js`, `src/scenery_v450.js`, `src/actors_v450.js`, `src/bible_v450.js`, `src/light_v460.js`, `src/effects_v460.js`, puis les couches `src/ui_v42.css`, `src/ui_v42.js`, `src/ui_v44.css`, `src/ui_v44.js` et `src/ui_v45.css`. Le rapport courant est `rapports/PATCHES_0_46_0.json`.
 - Le profil stocké est décodé avant ces modules : la validation d'un nouveau réglage doit être insérée avant cette lecture par `build.mjs`, sinon le réglage est perdu au rechargement.
 - `src/orders.*` et `src/ui_v43.*` sont des sources historiques ; les modifier seuls ne modifie pas la sortie du build actuel. Suivre le chemin d'exécution réel avant toute édition.
 - Les bases `game/base/0.40.6.html` et `0.40.7.html` servent aussi aux comparaisons historiques. Préférer les sources actives et le build pour une correction. Une modification de base doit expliquer son effet sur ces comparaisons.
@@ -65,6 +65,8 @@ Les suites courantes sont `scripts/test-combat-0441.cjs` (contrôle des ennemis,
 La 0.44.2 ajoute `scripts/test-progression-0442.cjs` (fins contrôlées, économie, reprises et pilote de combat natif), `scripts/test-input-0442.cjs` (remappage, changements de périphérique, manette simulée et événements tactiles), `scripts/test-feedback-0442.cjs` (graphe et signaux WebAudio, commandes et rendu) et `scripts/test-storage-0442.cjs` (aperçus, quota, stockage bloqué, profils protégés et deux onglets réels). Distinguer les clôtures forcées du pilote de combat qui utilise les règles natives, et les périphériques émulés d'un contrôle matériel. Les erreurs de stockage sont injectées dans les méthodes du navigateur ; aucune fonction de sauvegarde du jeu n'est remplacée par le test.
 
 La 0.45.0 ajoute `scripts/test-bible-0450.cjs` (`--part atmosphere|bible|threats|route`, parties indépendantes à lancer en parallèle) : niveaux et repli WebGL2, réglages, fiches de route, armurerie, bilan, reprises, menaces annoncées, quatre vues et douze traversées d'Autoroute au pilote automatique. `scripts/benchmark-render-0450.cjs` compare le temps de rendu de deux HTML ; c'est une observation locale. Dans `__DL`, `refresh()` ne redessine pas toujours la scène : appeler `render()` avant une capture. L'atmosphère WebGL2 est seulement visuelle : elle ne doit jamais écrire dans `run`, `wave` ou `enemies`.
+
+La 0.46.0 ajoute `--part lighting` à cette suite : relief, image finale, effets, ombres, décors générés et réverbération. `light_v460.js` relit l'image déjà peinte pour l'éclairer ; un texte doit donc être écrit après son mur (voir `drawDistantPost`). `effects_v460.js` observe `particles`, `flash` et `fires` sans les modifier et tire ses nombres de `dl460Rnd`, jamais de `Math.random` : une même graine doit donner le même combat avec ou sans effets.
 
 ## Provenance des guides
 

@@ -160,7 +160,7 @@ function dl450Draw(name,w,h,uniforms,fbo=null){
  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
  let unit=0;for(const [k,v] of Object.entries({uRes:[w,h],...uniforms})){let loc=q.u.get(k);if(loc===undefined){loc=gl.getUniformLocation(q.p,k);q.u.set(k,loc);}if(!loc)continue;
   if(v&&v.tex){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(v.volume?gl.TEXTURE_3D:gl.TEXTURE_2D,v.tex);gl.uniform1i(loc,unit++);}
-  else if(typeof v==='number')gl.uniform1f(loc,v);else gl['uniform'+v.length+'fv'](loc,v);}
+  else if(typeof v==='number')gl.uniform1f(loc,v);else if(v.n)gl['uniform'+v.n+'fv'](loc,v.v);else gl['uniform'+v.length+'fv'](loc,v);}
  gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0);
 }
 // Each pass keeps its last picture, so slow machines refresh weather less often without dropping it.

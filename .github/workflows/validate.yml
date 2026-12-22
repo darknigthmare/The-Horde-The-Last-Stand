@@ -78,7 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [atmosphere, bible, threats, route]
+        part: [atmosphere, bible, threats, lighting, route]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -88,7 +88,7 @@ jobs:
         run: npm install --no-save --package-lock=false playwright@1.62.1
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Verify the 0.45.0 atmosphere and game-bible requirements
+      - name: Verify atmosphere, lighting and game-bible requirements
         run: node scripts/test-bible-0450.cjs --part ${{ matrix.part }}
       - name: Keep the report
         if: always()

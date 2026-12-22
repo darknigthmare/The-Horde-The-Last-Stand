@@ -77,7 +77,7 @@ La documentation actuelle utilise le **schéma de sauvegarde 12**, avec export/i
 
 La bible ne remplace pas les validations de gameplay. Les comptes d’armes ou de routes décrivent un contenu référencé, pas une certification de finition.
 
-Le [suivi 0.45.0](SUIVI_0_45_0.md) indique, exigence par exigence, ce qui est livré, testé ou encore ouvert.
+Le [suivi 0.46.0](SUIVI_0_46_0.md) décrit la passe de rendu courante. Le [suivi 0.45.0](SUIVI_0_45_0.md) indique, exigence par exigence, ce qui est livré, testé ou encore ouvert.
 
 ## Sources
 

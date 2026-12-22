@@ -1,6 +1,6 @@
 # Suivi de développement — 0.44.2
 
-> Bilan historique conservé. La livraison courante figure dans le [suivi 0.45.0](SUIVI_0_45_0.md).
+> Bilan historique conservé. La livraison courante figure dans le [suivi 0.46.0](SUIVI_0_46_0.md).
 
 Passe du **29 octobre 2026**, à la suite de la [0.44.1](SUIVI_0_44_1.md), référence `6c8b86d`. Cette livraison poursuit les guides sur les reprises de campagne, les commandes, le retour visuel et sonore et la conservation des profils. Elle conserve le moteur, les bases historiques, les ressources et le schéma de sauvegarde **12**.
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 // 0.45.0: volumetric atmosphere and game-bible requirements, in a real browser with the shipped HTML.
-// --part atmosphere | bible | threats | route | all (default). Parts are independent and may run in parallel.
+// 0.46.0 adds the lighting part: relief, final image, effects, cast shadows, procedural scenery and room acoustics.
+// --part atmosphere | bible | threats | lighting | route | all (default). Parts are independent and may run in parallel.
 // The route part automates aim and ticks through the test API; it is not a human playtest.
 const fs = require('node:fs'), path = require('node:path'), { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
@@ -9,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const option = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
 const html = path.resolve(option('--html', path.join(root, 'game/JOUER_DERNIERE_LIGNE.html')));
 const part = option('--part', 'all'), out = path.resolve(option('--out', path.join(root, 'artifacts/bible-0450')));
-if (!['all', 'atmosphere', 'bible', 'threats', 'route'].includes(part)) throw new Error('Unknown --part');
+if (!['all', 'atmosphere', 'bible', 'threats', 'lighting', 'route'].includes(part)) throw new Error('Unknown --part');
 const checks = [], errors = [], measures = {};
 const check = (name, ok, detail = null) => { checks.push({ name, ok: !!ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ' ' + JSON.stringify(detail)?.slice(0, 700)}`); };
 const ROUTES = { campaign: 'startNew', north: 'startNorth', metro: 'startMetro', air: 'startAir', highway: 'startHighway', water: 'startWater', tower: 'startTower', dark: 'startDark' };
@@ -173,10 +174,10 @@ async function threats() {
   const edge = await page.evaluate(() => {
     const o = {}; T.go('highway', 5); T.view('rear'); T.put('roadJumper', z => ({ x: -80, road: { ...z.road, warn: .8 } })); o.off = __DL.bible450.offscreen(); __DL.render(); o.edges = __DL.bible450.cues().edges;
     __DL.setSettings({ threatCues: false }); __DL.render(); const b = __DL.bible450.cues().edges; o.disabled = b; __DL.setSettings({ threatCues: true });
-    T.go('dark', 4); T.view('right'); __DL.setDarkState?.({ circuits: [0, 0, 0, 0, 0, 0], projectors: [0, 0] }); const z = T.put('darkSpitter', z => ({ x: 760, dark: { ...z.dark, spit: .5, mark: 0, revealed: 0 } })); o.lit = __DL.targetVisible(z); o.dark = __DL.bible450.offscreen(); o.listed = __DL.bible450.threats().length; return o;
+    T.go('dark', 4); T.view('right'); __DL.readState().run.dark.circuits.fill(0); const z = T.put('darkSpitter', z => ({ x: 760, dark: { ...z.dark, spit: .5, mark: 0, revealed: 0 } })); o.lit = __DL.targetVisible(z); o.dark = __DL.bible450.offscreen(); o.listed = __DL.bible450.threats().length; return o;
   });
   check('An attack prepared outside the frame raises an edge arrow', edge.off.length === 1 && edge.off[0].side && edge.edges === 1, edge);
-  check('Hidden Zone Noire contacts reveal a lane, never a position or a name', edge.lit === true || (edge.dark.length === 1 && edge.dark[0].x === null && edge.dark[0].side === null && edge.dark[0].action === 'BRUIT DANS LE NOIR' && edge.listed === 0), edge);
+  check('Hidden Zone Noire contacts reveal a lane, never a position or a name', edge.lit === false && (edge.dark.length === 1 && edge.dark[0].x === null && edge.dark[0].side === null && edge.dark[0].action === 'BRUIT DANS LE NOIR' && edge.listed === 0), edge);
 
   const audio = await page.evaluate(async () => {
     __DL.setSettings({ sound: true, audioSubtitles: true }); T.go('highway', 5); T.view('right'); __DL.clearEnemies(); __DL.render(); const from = () => __DL.bible450.cues().sounds.length, o = {};
@@ -223,9 +224,42 @@ async function route() {
   await page.context().close();
 }
 
+async function lighting() {
+  const page = await open();
+  await page.waitForFunction(() => __DL.v24ArtStatus().settled);
+  const r = await page.evaluate(() => {
+    const N = () => __DL.next460.state(), diff = (a, b) => Object.fromEntries(Object.keys(b.counts).map(k => [k, b.counts[k] - a.counts[k]])), o = { tiers: {} };
+    const boom = () => { __DL.explosion(700, 560, 120, 1, false); __DL.render(); };
+    for (const t of ['high', 'medium', 'low', 'off']) { T.go('highway', 7, 3); T.view('front'); __DL.atmosphere450.force(t); __DL.render(); const a = N(); __DL.setTimers({ cooldown: 0, flash: 0 }); __DL.render(); __DL.setScreenAim(700, 330); __DL.fire(); __DL.render(); boom(); const b = N(); o.tiers[t] = { ...diff(a, b), puffs: b.puffs, tier: __DL.atmosphere450.state().tier, colours: T.pixels().colours }; }
+    // The same seeded fight, drawn with every effect or with none, must end in the same state.
+    const seeded = t => { const keep = Math.random; let s = 77; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; try { T.go('campaign', 6, 2); __DL.atmosphere450.force(t); for (let i = 0; i < 24; i++) { __DL.setTimers({ cooldown: 0 }); __DL.setScreenAim(500, 520); __DL.fire(); if (i === 6) __DL.explosion(600, 560, 120, 60, true); __DL.step(.05); __DL.render(); } return JSON.stringify(__DL.readState().enemies.map(z => [z.type, z.x, z.y, z.hp, z.burn])) + __DL.readState().run.cash + '|' + __DL.readState().wave.kills; } finally { Math.random = keep; } };
+    o.off = seeded('off'); o.high = seeded('medium');
+    T.go('highway', 3, 3); T.view('right'); __DL.atmosphere450.force('high'); boom(); __DL.step(.05); __DL.render(); const p0 = N().puffs, w0 = T.world(); for (let i = 0; i < 6; i++) __DL.render(); o.frozen = { p0, p1: N().puffs, same: w0 === T.world() };
+    __DL.setTimers({ flash: .05 }); const lum = () => Math.max(0, ...__DL.next460.gather().map(l => l[4])); __DL.setSettings({ reducedFlashes: false }); const full = lum(); __DL.setSettings({ reducedFlashes: true }); o.flash = { full, calm: lum() }; __DL.setSettings({ reducedFlashes: false });
+    T.go('dark', 4, 1); T.view('right'); __DL.readState().run.dark.circuits.fill(0); const glow = x => { __DL.setTimers({ flash: 0 }); const z = T.put('walker', z => ({ x, burn: 3, dark: { ...z.dark, mark: 0, revealed: 0 } })); return { visible: __DL.targetVisible(z), lights: __DL.next460.gather().length }; }; o.dark = { hidden: glow(300), seen: (__DL.readState().run.dark.circuits.fill(100), glow(300)) };
+    o.art = {}; for (const [k, f] of Object.entries(__DL.next460.art)) o.art[k] = f().getContext('2d').getImageData(0, 0, 150, 140).data.some(v => v > 0);
+    return o;
+  });
+  const T = r.tiers;
+  check('High and medium light the drawing: relief, final image, cast shadows, fire, smoke and casings', ['high', 'medium'].every(t => T[t].tier === t && T[t].relief > 0 && T[t].final > 0 && T[t].shadow > 0 && T[t].fire === 1 && T[t].smoke > 0 && T[t].casing > 0 && T[t].colours > 150), T);
+  check('Low keeps the light path of a modest machine, off keeps the previous Canvas drawing', !T.low.relief && !T.low.final && !T.low.fire && T.low.shadow > 0 && T.low.pine > 0 && Object.entries(T.off).every(([k, v]) => ['puffs', 'tier', 'colours'].includes(k) || !v) && T.off.colours > 100, T);
+  check('The same seeded fight gives the same enemies, damage and money with effects on or off', r.off === r.high && r.off.length > 60, [r.off.slice(0, 300), r.high.slice(0, 300)]);
+  check('Effects freeze with the fight and redrawing never changes it', r.frozen.p0 > 0 && r.frozen.p0 === r.frozen.p1 && r.frozen.same, r.frozen);
+  check('Reduced flashes also dim the light thrown by the muzzle', r.flash.full > 0 && r.flash.calm < r.flash.full * .8, r.flash);
+  check('Zone Noire: a hidden burning enemy emits no light that would reveal it', !r.dark.hidden.visible && r.dark.hidden.lights === 0 && r.dark.seen.visible && r.dark.seen.lights === 1, r.dark);
+  check('Ridges, city blocks and conifers are generated in code', Object.values(r.art).every(Boolean), r.art);
+  const rooms = {};
+  await page.evaluate(() => { __DL.setSettings({ sound: true, masterVolume: .8 }); __DL.atmosphere450.force('low'); });
+  for (const route of ['metro', 'air']) { await page.evaluate(route => { T.go(route, 2, 1); }, route); await page.mouse.click(700, 420); await page.evaluate(() => __DL.next460.mix()); await page.waitForTimeout(700); rooms[route] = await page.evaluate(() => __DL.next460.state()); }
+  await page.evaluate(() => { __DL.setSettings({ sound: false }); __DL.next460.mix(); }); await page.waitForTimeout(300); rooms.mute = await page.evaluate(() => __DL.next460.state());
+  check('Each place has its own reverberation on the common mixer', rooms.metro.room === 'metro' && rooms.air.room === 'air' && rooms.metro.buffer > rooms.air.buffer && rooms.metro.wet > rooms.air.wet, rooms);
+  check('Muting also silences the reverberation', rooms.metro.master > .1 && rooms.mute.master < .01, rooms);
+  await page.context().close();
+}
+
 (async () => {
   let fatal = null; browser = await chromium.launch({ args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'], ...(process.env.HORDE_BROWSER_EXECUTABLE ? { executablePath: process.env.HORDE_BROWSER_EXECUTABLE } : {}) });
-  try { for (const [name, run] of Object.entries({ atmosphere, bible, threats, route })) if (part === 'all' || part === name) await run(); check('No JavaScript or console errors', !errors.length, errors); }
+  try { for (const [name, run] of Object.entries({ atmosphere, bible, threats, lighting, route })) if (part === 'all' || part === name) await run(); check('No JavaScript or console errors', !errors.length, errors); }
   catch (e) { fatal = e; console.error(e); }
   finally { await browser.close(); fs.mkdirSync(out, { recursive: true }); const passed = checks.filter(c => c.ok).length, file = path.join(out, `${part}.json`); fs.writeFileSync(file, JSON.stringify({ part, passed, total: checks.length, fatal: fatal?.stack || null, checks, measures }, null, 2)); console.log(JSON.stringify({ part, passed, total: checks.length, fatal: !!fatal, report: file })); process.exitCode = fatal || passed !== checks.length ? 1 : 0; }
 })();

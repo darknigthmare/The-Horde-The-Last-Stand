@@ -46,11 +46,12 @@ function dl450DrawBody(z,p,depth){
  if(opt.wings)dl450Wings(z,opt.wings,s);
  if(water){ctx.beginPath();ctx.rect(-400*s,-400*s,800*s,383*s);ctx.clip();ctx.translate(0,Math.sin((data.settings.motion===false?0:worldTime)*1.7+z.id)*2.2*s);}
  ctx.scale(flip?-squeeze:squeeze,1);ctx.imageSmoothingQuality='high';const X=-ax*scale,Y=-ay*scale,DW=cw*scale,DH=ch*scale;
+ if(!opt.wings&&!water)dl460Shadow(z.type,[sx,sy,cw,ch],[X,Y,DW,DH]);
  ctx.drawImage(art,sx*k,sy*k,cw*k,ch*k,X,Y,DW,DH);
  if(z.hit>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(.5,z.hit*3)*(.4+.6*dl442FlashOpacity());ctx.drawImage(art,sx*k,sy*k,cw*k,ch*k,X,Y,DW,DH);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
  ctx.restore();
  if(water){const y=p.feet-17*s;ctx.save();ctx.strokeStyle='#d5e9e6aa';ctx.lineWidth=Math.max(1,1.7*s);ctx.beginPath();ctx.ellipse(p.x,y,(boss?48:24)*s,(boss?8:4.6)*s,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#d5e9e645';ctx.beginPath();ctx.ellipse(p.x,y+2*s,(boss?66:35)*s,(boss?12:7.5)*s,0,.2,Math.PI*1.1);ctx.stroke();ctx.restore();}
- if(z.burn>0){const t=worldTime*9+z.id;for(let i=0;i<4;i++){const x=p.x+(-15+i*10)*s,y=p.feet-(18+i%2*20)*s,h=(20+Math.sin(t+i*2)*7)*s;polygon([[x-6*s,y],[x+Math.sin(t+i)*4*s,y-h],[x+7*s,y]],i%2?'#ffb347b8':'#ff7a2f9c');}}
+ if(z.burn>0&&!dl460Burn(p,s,z.id)){const t=worldTime*9+z.id;for(let i=0;i<4;i++){const x=p.x+(-15+i*10)*s,y=p.feet-(18+i%2*20)*s,h=(20+Math.sin(t+i*2)*7)*s;polygon([[x-6*s,y],[x+Math.sin(t+i)*4*s,y-h],[x+7*s,y]],i%2?'#ffb347b8':'#ff7a2f9c');}}
  DL450Actors.draws.sprite++;return true;
 }
 // The original painter still owns every bar, label and status: it is replayed only above the

@@ -17,7 +17,7 @@ catch (error) {
 const root = path.resolve(__dirname, '..');
 const option = (name, fallback) => { const i = process.argv.indexOf(name); return i < 0 ? fallback : process.argv[i + 1]; };
 const game = path.join(path.resolve(option('--game-dir', path.join(root, 'game'))), 'JOUER_DERNIERE_LIGNE.html');
-const version = option('--version', '0.44.2');
+const version = option('--version', '0.45.0');
 const outFlag = process.argv.indexOf('--out');
 const out = path.resolve(outFlag >= 0 ? process.argv[outFlag + 1] : path.join(root, 'artifacts', 'smoke'));
 const checks = [];

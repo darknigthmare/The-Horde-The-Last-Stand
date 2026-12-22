@@ -1,0 +1,415 @@
+{
+  "part": "bible",
+  "passed": 15,
+  "total": 15,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "Eight route sheets state situation, goal, victory rule, constraint and return",
+      "ok": true,
+      "detail": {
+        "campaign": {
+          "own": "campaign",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "north": {
+          "own": "north",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "metro": {
+          "own": "metro",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "air": {
+          "own": "air",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "highway": {
+          "own": "highway",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "water": {
+          "own": "water",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "tower": {
+          "own": "tower",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "dark": {
+          "own": "dark",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        }
+      }
+    },
+    {
+      "name": "Dominant threats on each sheet really appear in that route",
+      "ok": true,
+      "detail": {
+        "campaign": {
+          "own": "campaign",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "north": {
+          "own": "north",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "metro": {
+          "own": "metro",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "air": {
+          "own": "air",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "highway": {
+          "own": "highway",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "water": {
+          "own": "water",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "tower": {
+          "own": "tower",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "dark": {
+          "own": "dark",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        }
+      }
+    },
+    {
+      "name": "Preparation shows the sheet of its own route",
+      "ok": true,
+      "detail": {
+        "campaign": {
+          "own": "campaign",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "north": {
+          "own": "north",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "metro": {
+          "own": "metro",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "air": {
+          "own": "air",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "highway": {
+          "own": "highway",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "water": {
+          "own": "water",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "tower": {
+          "own": "tower",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        },
+        "dark": {
+          "own": "dark",
+          "fields": true,
+          "absent": [],
+          "inPreparation": true,
+          "button": true
+        }
+      }
+    },
+    {
+      "name": "Route sheets open from Dossiers with real clicks",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Escape returns to the menu",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "All 45 weapons show role, state and cost of use from their own data",
+      "ok": true,
+      "detail": {
+        "n": 45,
+        "cards": 45,
+        "costed": 45,
+        "roles": true,
+        "wrong": []
+      }
+    },
+    {
+      "name": "Gunsmith: every weapon/accessory pair is either mounted or refused, without cost or stock change",
+      "ok": true,
+      "detail": {
+        "pairs": 3285,
+        "mounted": 205,
+        "refused": 3080,
+        "bad": []
+      }
+    },
+    {
+      "name": "Report separates engaged expenses, rewards and remaining resources",
+      "ok": true,
+      "detail": {
+        "buy": true,
+        "before": 2130,
+        "b": {
+          "night": 1,
+          "spent": [
+            [
+              "Achats et préparation",
+              320
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              200
+            ],
+            [
+              "Neutralisations",
+              12
+            ],
+            [
+              "Primes d’exécution",
+              80
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 415,
+          "totalRewards": 292,
+          "other": 0,
+          "opening": 2450,
+          "closing": 2327
+        },
+        "phase": "camp",
+        "columns": [
+          "spent",
+          "rewards",
+          "left"
+        ],
+        "cash": 2327,
+        "again": 2327,
+        "text": "BILAN · ÉTAPE 1Dépenses engagéesAchats et préparation320 CRFrais des défenseurs95 CRTotal− 415 CRRécompensesPrime de défense200 CRNeutralisations12 CRPrimes d’exécution80 CRTotal+ 292 CRRessources restantesCrédits2 327 CRDéfense du poste420 / 420Fusil d’assaut30 + 360Mitrailleuse légère70 + 560Grenades · kits · soins3 · 2 · 2Résultat de l’étape : − 123 CR. Ces sommes figurent déjà dans votre solde ; rouvrir le bilan ne verse rien."
+      }
+    },
+    {
+      "name": "Report totals reconcile with the ledger and reopening pays nothing",
+      "ok": true,
+      "detail": {
+        "buy": true,
+        "before": 2130,
+        "b": {
+          "night": 1,
+          "spent": [
+            [
+              "Achats et préparation",
+              320
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              200
+            ],
+            [
+              "Neutralisations",
+              12
+            ],
+            [
+              "Primes d’exécution",
+              80
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 415,
+          "totalRewards": 292,
+          "other": 0,
+          "opening": 2450,
+          "closing": 2327
+        },
+        "phase": "camp",
+        "columns": [
+          "spent",
+          "rewards",
+          "left"
+        ],
+        "cash": 2327,
+        "again": 2327,
+        "text": "BILAN · ÉTAPE 1Dépenses engagéesAchats et préparation320 CRFrais des défenseurs95 CRTotal− 415 CRRécompensesPrime de défense200 CRNeutralisations12 CRPrimes d’exécution80 CRTotal+ 292 CRRessources restantesCrédits2 327 CRDéfense du poste420 / 420Fusil d’assaut30 + 360Mitrailleuse légère70 + 560Grenades · kits · soins3 · 2 · 2Résultat de l’étape : − 123 CR. Ces sommes figurent déjà dans votre solde ; rouvrir le bilan ne verse rien."
+      }
+    },
+    {
+      "name": "Closing and resuming before the night restores route, equipment and stocks",
+      "ok": true,
+      "detail": {
+        "saved": "[\"water\",1,2550,380,100,{\"pistol\":{\"mag\":12,\"reserve\":0,\"level\":0},\"deckCarbine\":{\"mag\":24,\"reserve\":216,\"level\":0},\"marineHarpoon\":{\"mag\":1,\"reserve\":30,\"level\":0}},[\"deckCarbine\",\"marineHarpoon\"],[3,2,2],[{\"id\":\"waterNet\",\"uses\":1},null,{\"id\":\"waterShock\",\"uses\":1},{\"id\":\"waterDepth\",\"uses\":1},null,null],{\"waterGunner\":{\"active\":true},\"waterMechanic\":{\"active\":false}},0]",
+        "loaded": "[\"water\",1,2550,380,100,{\"pistol\":{\"mag\":12,\"reserve\":0,\"level\":0},\"deckCarbine\":{\"mag\":24,\"reserve\":216,\"level\":0},\"marineHarpoon\":{\"mag\":1,\"reserve\":30,\"level\":0}},[\"deckCarbine\",\"marineHarpoon\"],[3,2,2],[{\"id\":\"waterNet\",\"uses\":1},null,{\"id\":\"waterShock\",\"uses\":1},{\"id\":\"waterDepth\",\"uses\":1},null,null],{\"waterGunner\":{\"active\":true},\"waterMechanic\":{\"active\":false}},0]"
+      }
+    },
+    {
+      "name": "Closing and resuming after a purchase restores route, equipment and stocks",
+      "ok": true,
+      "detail": {
+        "saved": "[\"water\",1,2285,380,100,{\"pistol\":{\"mag\":12,\"reserve\":0,\"level\":0},\"deckCarbine\":{\"mag\":24,\"reserve\":288,\"level\":0},\"marineHarpoon\":{\"mag\":1,\"reserve\":40,\"level\":0}},[\"deckCarbine\",\"marineHarpoon\"],[3,2,2],[{\"id\":\"waterNet\",\"uses\":1},null,{\"id\":\"waterShock\",\"uses\":1},{\"id\":\"waterDepth\",\"uses\":1},null,null],{\"waterGunner\":{\"active\":true},\"waterMechanic\":{\"active\":false}},265]",
+        "loaded": "[\"water\",1,2285,380,100,{\"pistol\":{\"mag\":12,\"reserve\":0,\"level\":0},\"deckCarbine\":{\"mag\":24,\"reserve\":288,\"level\":0},\"marineHarpoon\":{\"mag\":1,\"reserve\":40,\"level\":0}},[\"deckCarbine\",\"marineHarpoon\"],[3,2,2],[{\"id\":\"waterNet\",\"uses\":1},null,{\"id\":\"waterShock\",\"uses\":1},{\"id\":\"waterDepth\",\"uses\":1},null,null],{\"waterGunner\":{\"active\":true},\"waterMechanic\":{\"active\":false}},265]"
+      }
+    },
+    {
+      "name": "Closing and resuming after the report restores route, equipment and stocks",
+      "ok": true,
+      "detail": {
+        "saved": "[\"water\",2,2465,380,100,{\"pistol\":{\"mag\":12,\"reserve\":0,\"level\":0},\"deckCarbine\":{\"mag\":24,\"reserve\":288,\"level\":0},\"marineHarpoon\":{\"mag\":1,\"reserve\":40,\"level\":0}},[\"deckCarbine\",\"marineHarpoon\"],[3,2,2],[{\"id\":\"waterNet\",\"uses\":1},null,{\"id\":\"waterShock\",\"uses\":1},{\"id\":\"waterDepth\",\"uses\":1},null,null],{\"waterGunner\":{\"active\":true},\"waterMechanic\":{\"active\":false}},365]",
+        "loaded": "[\"water\",2,2465,380,100,{\"pistol\":{\"mag\":12,\"reserve\":0,\"level\":0},\"deckCarbine\":{\"mag\":24,\"reserve\":288,\"level\":0},\"marineHarpoon\":{\"mag\":1,\"reserve\":40,\"level\":0}},[\"deckCarbine\",\"marineHarpoon\"],[3,2,2],[{\"id\":\"waterNet\",\"uses\":1},null,{\"id\":\"waterShock\",\"uses\":1},{\"id\":\"waterDepth\",\"uses\":1},null,null],{\"waterGunner\":{\"active\":true},\"waterMechanic\":{\"active\":false}},365]"
+      }
+    },
+    {
+      "name": "Atmosphere and readability settings survive a reload",
+      "ok": true,
+      "detail": {
+        "atmosphere": "medium",
+        "readable": true,
+        "cls": true,
+        "old": [
+          12,
+          "auto",
+          false
+        ],
+        "refused": true
+      }
+    },
+    {
+      "name": "A profile without the new settings stays version 12 with safe defaults; an unknown value is refused",
+      "ok": true,
+      "detail": {
+        "atmosphere": "medium",
+        "readable": true,
+        "cls": true,
+        "old": [
+          12,
+          "auto",
+          false
+        ],
+        "refused": true
+      }
+    },
+    {
+      "name": "No JavaScript or console errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measures": {}
+}

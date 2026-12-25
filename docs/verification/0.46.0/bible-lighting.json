@@ -1,0 +1,290 @@
+{
+  "part": "lighting",
+  "passed": 10,
+  "total": 10,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "High and medium light the drawing: relief, final image, cast shadows, fire, smoke and casings",
+      "ok": true,
+      "detail": {
+        "high": {
+          "final": 3,
+          "relief": 6,
+          "fire": 1,
+          "smoke": 1,
+          "casing": 1,
+          "shadow": 12,
+          "pine": 48,
+          "puffs": 9,
+          "tier": "high",
+          "colours": 5000
+        },
+        "medium": {
+          "final": 3,
+          "relief": 6,
+          "fire": 1,
+          "smoke": 1,
+          "casing": 1,
+          "shadow": 12,
+          "pine": 48,
+          "puffs": 11,
+          "tier": "medium",
+          "colours": 5000
+        },
+        "low": {
+          "final": 0,
+          "relief": 0,
+          "fire": 0,
+          "smoke": 0,
+          "casing": 0,
+          "shadow": 12,
+          "pine": 48,
+          "puffs": 11,
+          "tier": "low",
+          "colours": 5000
+        },
+        "off": {
+          "final": 0,
+          "relief": 0,
+          "fire": 0,
+          "smoke": 0,
+          "casing": 0,
+          "shadow": 0,
+          "pine": 0,
+          "puffs": 11,
+          "tier": "off",
+          "colours": 3706
+        }
+      }
+    },
+    {
+      "name": "Low keeps the light path of a modest machine, off keeps the previous Canvas drawing",
+      "ok": true,
+      "detail": {
+        "high": {
+          "final": 3,
+          "relief": 6,
+          "fire": 1,
+          "smoke": 1,
+          "casing": 1,
+          "shadow": 12,
+          "pine": 48,
+          "puffs": 9,
+          "tier": "high",
+          "colours": 5000
+        },
+        "medium": {
+          "final": 3,
+          "relief": 6,
+          "fire": 1,
+          "smoke": 1,
+          "casing": 1,
+          "shadow": 12,
+          "pine": 48,
+          "puffs": 11,
+          "tier": "medium",
+          "colours": 5000
+        },
+        "low": {
+          "final": 0,
+          "relief": 0,
+          "fire": 0,
+          "smoke": 0,
+          "casing": 0,
+          "shadow": 12,
+          "pine": 48,
+          "puffs": 11,
+          "tier": "low",
+          "colours": 5000
+        },
+        "off": {
+          "final": 0,
+          "relief": 0,
+          "fire": 0,
+          "smoke": 0,
+          "casing": 0,
+          "shadow": 0,
+          "pine": 0,
+          "puffs": 11,
+          "tier": "off",
+          "colours": 3706
+        }
+      }
+    },
+    {
+      "name": "The same seeded fight gives the same enemies, damage and money with effects on or off",
+      "ok": true,
+      "detail": [
+        "[[\"armored\",-37.40693031705722,null,195,0],[\"armored\",-33.93128050664163,null,195,0],[\"walker\",-59.23392033613659,null,84.5,0]]950|1",
+        "[[\"armored\",-37.40693031705722,null,195,0],[\"armored\",-33.93128050664163,null,195,0],[\"walker\",-59.23392033613659,null,84.5,0]]950|1"
+      ]
+    },
+    {
+      "name": "Effects freeze with the fight and redrawing never changes it",
+      "ok": true,
+      "detail": {
+        "p0": 7,
+        "p1": 7,
+        "same": true
+      }
+    },
+    {
+      "name": "Reduced flashes also dim the light thrown by the muzzle",
+      "ok": true,
+      "detail": {
+        "full": 1.7,
+        "calm": 0.935
+      }
+    },
+    {
+      "name": "Zone Noire: a hidden burning enemy emits no light that would reveal it",
+      "ok": true,
+      "detail": {
+        "hidden": {
+          "visible": false,
+          "lights": 0
+        },
+        "seen": {
+          "visible": true,
+          "lights": 1
+        }
+      }
+    },
+    {
+      "name": "Ridges, city blocks and conifers are generated in code",
+      "ok": true,
+      "detail": {
+        "ridge": true,
+        "block": true,
+        "pine": true
+      }
+    },
+    {
+      "name": "Each place has its own reverberation on the common mixer",
+      "ok": true,
+      "detail": {
+        "metro": {
+          "counts": {
+            "final": 40,
+            "relief": 72,
+            "fire": 4,
+            "smoke": 2,
+            "casing": 2,
+            "shadow": 132,
+            "pine": 192
+          },
+          "puffs": 7,
+          "lights": 1,
+          "room": "metro",
+          "wet": 0.3383711874485016,
+          "buffer": 2.1,
+          "master": 0.800000011920929,
+          "pines": 19
+        },
+        "air": {
+          "counts": {
+            "final": 40,
+            "relief": 72,
+            "fire": 4,
+            "smoke": 2,
+            "casing": 2,
+            "shadow": 132,
+            "pine": 192
+          },
+          "puffs": 7,
+          "lights": 1,
+          "room": "air",
+          "wet": 0.051961611956357956,
+          "buffer": 0.6,
+          "master": 0.800000011920929,
+          "pines": 19
+        },
+        "mute": {
+          "counts": {
+            "final": 40,
+            "relief": 72,
+            "fire": 4,
+            "smoke": 2,
+            "casing": 2,
+            "shadow": 132,
+            "pine": 192
+          },
+          "puffs": 7,
+          "lights": 1,
+          "room": "air",
+          "wet": 0.05026733875274658,
+          "buffer": 0.6,
+          "master": 0,
+          "pines": 19
+        }
+      }
+    },
+    {
+      "name": "Muting also silences the reverberation",
+      "ok": true,
+      "detail": {
+        "metro": {
+          "counts": {
+            "final": 40,
+            "relief": 72,
+            "fire": 4,
+            "smoke": 2,
+            "casing": 2,
+            "shadow": 132,
+            "pine": 192
+          },
+          "puffs": 7,
+          "lights": 1,
+          "room": "metro",
+          "wet": 0.3383711874485016,
+          "buffer": 2.1,
+          "master": 0.800000011920929,
+          "pines": 19
+        },
+        "air": {
+          "counts": {
+            "final": 40,
+            "relief": 72,
+            "fire": 4,
+            "smoke": 2,
+            "casing": 2,
+            "shadow": 132,
+            "pine": 192
+          },
+          "puffs": 7,
+          "lights": 1,
+          "room": "air",
+          "wet": 0.051961611956357956,
+          "buffer": 0.6,
+          "master": 0.800000011920929,
+          "pines": 19
+        },
+        "mute": {
+          "counts": {
+            "final": 40,
+            "relief": 72,
+            "fire": 4,
+            "smoke": 2,
+            "casing": 2,
+            "shadow": 132,
+            "pine": 192
+          },
+          "puffs": 7,
+          "lights": 1,
+          "room": "air",
+          "wet": 0.05026733875274658,
+          "buffer": 0.6,
+          "master": 0,
+          "pines": 19
+        }
+      }
+    },
+    {
+      "name": "No JavaScript or console errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measures": {}
+}

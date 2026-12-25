@@ -71,3 +71,29 @@ jobs:
           name: browser-regression
           path: artifacts/
           if-no-files-found: ignore
+
+  bible-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [atmosphere, bible, threats, lighting, route]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Install the pinned browser test runner
+        run: npm install --no-save --package-lock=false playwright@1.62.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify atmosphere, lighting and game-bible requirements
+        run: node scripts/test-bible-0450.cjs --part ${{ matrix.part }}
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bible-regression-${{ matrix.part }}
+          path: artifacts/
+          if-no-files-found: ignore

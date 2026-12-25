@@ -1,0 +1,642 @@
+{
+  "part": "threats",
+  "passed": 13,
+  "total": 13,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "Every bestiary entry gives priority, signal and counter-play",
+      "ok": true,
+      "detail": {
+        "n": 69,
+        "bad": []
+      }
+    },
+    {
+      "name": "Fifteen special attacks are announced with action and counter",
+      "ok": true,
+      "detail": {
+        "roadJumper": {
+          "w": {
+            "time": 0.8,
+            "action": "CHANGE DE VOIE",
+            "hint": "Étourdissement, leurre ou élimination"
+          },
+          "stunned": null
+        },
+        "roadSpitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "waterSpitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "metroSpitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "airSpore": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "darkSpitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "darkFuse": {
+          "w": {
+            "time": 0,
+            "action": "VIDE UN CIRCUIT",
+            "hint": "Priorité : étourdissez ou abattez"
+          },
+          "stunned": null
+        },
+        "spitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "flanker": {
+          "w": {
+            "time": 0.8,
+            "action": "CHANGE DE VOIE",
+            "hint": "Étourdissement, leurre ou élimination"
+          },
+          "stunned": null
+        },
+        "bomber": {
+          "w": {
+            "time": null,
+            "action": "EXPLOSION AU CONTACT",
+            "hint": "Abattez-le avant la barricade"
+          },
+          "stunned": null
+        },
+        "ram": {
+          "w": {
+            "time": 2,
+            "action": "CHARGE",
+            "hint": "125 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        },
+        "roadBoss": {
+          "w": {
+            "time": 2,
+            "action": "PERCÉE DE CONVOI",
+            "hint": "165 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        },
+        "waterBoss": {
+          "w": {
+            "time": 2,
+            "action": "PERCUSSION DE QUILLE",
+            "hint": "195 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        },
+        "towerBoss": {
+          "w": {
+            "time": 2,
+            "action": "ARRACHEMENT DES PORTES",
+            "hint": "205 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        },
+        "darkBoss": {
+          "w": {
+            "time": 2,
+            "action": "EXTINCTION TOTALE",
+            "hint": "210 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        }
+      }
+    },
+    {
+      "name": "Stunning the source removes each announcement",
+      "ok": true,
+      "detail": {
+        "roadJumper": {
+          "w": {
+            "time": 0.8,
+            "action": "CHANGE DE VOIE",
+            "hint": "Étourdissement, leurre ou élimination"
+          },
+          "stunned": null
+        },
+        "roadSpitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "waterSpitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "metroSpitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "airSpore": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "darkSpitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "darkFuse": {
+          "w": {
+            "time": 0,
+            "action": "VIDE UN CIRCUIT",
+            "hint": "Priorité : étourdissez ou abattez"
+          },
+          "stunned": null
+        },
+        "spitter": {
+          "w": {
+            "time": 0.5,
+            "action": "PROJECTION",
+            "hint": "Étourdissement ou élimination"
+          },
+          "stunned": null
+        },
+        "flanker": {
+          "w": {
+            "time": 0.8,
+            "action": "CHANGE DE VOIE",
+            "hint": "Étourdissement, leurre ou élimination"
+          },
+          "stunned": null
+        },
+        "bomber": {
+          "w": {
+            "time": null,
+            "action": "EXPLOSION AU CONTACT",
+            "hint": "Abattez-le avant la barricade"
+          },
+          "stunned": null
+        },
+        "ram": {
+          "w": {
+            "time": 2,
+            "action": "CHARGE",
+            "hint": "125 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        },
+        "roadBoss": {
+          "w": {
+            "time": 2,
+            "action": "PERCÉE DE CONVOI",
+            "hint": "165 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        },
+        "waterBoss": {
+          "w": {
+            "time": 2,
+            "action": "PERCUSSION DE QUILLE",
+            "hint": "195 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        },
+        "towerBoss": {
+          "w": {
+            "time": 2,
+            "action": "ARRACHEMENT DES PORTES",
+            "hint": "205 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        },
+        "darkBoss": {
+          "w": {
+            "time": 2,
+            "action": "EXTINCTION TOTALE",
+            "hint": "210 dégâts pour interrompre",
+            "native": true
+          },
+          "stunned": null
+        }
+      }
+    },
+    {
+      "name": "Glissière jumper: unanswered it changes lane, stunned it does not",
+      "ok": true,
+      "detail": {
+        "0": true,
+        "1.5": false
+      }
+    },
+    {
+      "name": "The same encounter gives identical enemies, wall and stocks in all four views",
+      "ok": true,
+      "detail": {
+        "right": {
+          "n": 13,
+          "x": [
+            2446,
+            2272,
+            1544,
+            1830,
+            897,
+            664,
+            1696,
+            1873,
+            192,
+            27,
+            493,
+            39,
+            -88
+          ],
+          "hp": [
+            72,
+            72,
+            81,
+            81,
+            81,
+            81,
+            198,
+            109,
+            186,
+            81,
+            186,
+            72,
+            186
+          ],
+          "wall": 340,
+          "cash": 950,
+          "ammo": {
+            "pistol": {
+              "mag": 12,
+              "reserve": 0,
+              "level": 0
+            }
+          },
+          "seed": 117649
+        },
+        "left": {
+          "n": 13,
+          "x": [
+            2446,
+            2272,
+            1544,
+            1830,
+            897,
+            664,
+            1696,
+            1873,
+            192,
+            27,
+            493,
+            39,
+            -88
+          ],
+          "hp": [
+            72,
+            72,
+            81,
+            81,
+            81,
+            81,
+            198,
+            109,
+            186,
+            81,
+            186,
+            72,
+            186
+          ],
+          "wall": 340,
+          "cash": 950,
+          "ammo": {
+            "pistol": {
+              "mag": 12,
+              "reserve": 0,
+              "level": 0
+            }
+          },
+          "seed": 117649
+        },
+        "front": {
+          "n": 13,
+          "x": [
+            2446,
+            2272,
+            1544,
+            1830,
+            897,
+            664,
+            1696,
+            1873,
+            192,
+            27,
+            493,
+            39,
+            -88
+          ],
+          "hp": [
+            72,
+            72,
+            81,
+            81,
+            81,
+            81,
+            198,
+            109,
+            186,
+            81,
+            186,
+            72,
+            186
+          ],
+          "wall": 340,
+          "cash": 950,
+          "ammo": {
+            "pistol": {
+              "mag": 12,
+              "reserve": 0,
+              "level": 0
+            }
+          },
+          "seed": 117649
+        },
+        "rear": {
+          "n": 13,
+          "x": [
+            2446,
+            2272,
+            1544,
+            1830,
+            897,
+            664,
+            1696,
+            1873,
+            192,
+            27,
+            493,
+            39,
+            -88
+          ],
+          "hp": [
+            72,
+            72,
+            81,
+            81,
+            81,
+            81,
+            198,
+            109,
+            186,
+            81,
+            186,
+            72,
+            186
+          ],
+          "wall": 340,
+          "cash": 950,
+          "ammo": {
+            "pistol": {
+              "mag": 12,
+              "reserve": 0,
+              "level": 0
+            }
+          },
+          "seed": 117649
+        }
+      }
+    },
+    {
+      "name": "An attack prepared outside the frame raises an edge arrow",
+      "ok": true,
+      "detail": {
+        "off": [
+          {
+            "id": 70,
+            "type": "roadJumper",
+            "family": "fast",
+            "lane": 1,
+            "hidden": false,
+            "side": 1,
+            "x": 1773.9702932849887,
+            "time": 0.8,
+            "action": "CHANGE DE VOIE"
+          }
+        ],
+        "edges": 1,
+        "disabled": 1,
+        "lit": false,
+        "dark": [
+          {
+            "id": 71,
+            "type": "darkSpitter",
+            "family": "ranged",
+            "lane": 0,
+            "hidden": true,
+            "side": null,
+            "x": null,
+            "time": 0.5,
+            "action": "BRUIT DANS LE NOIR"
+          }
+        ],
+        "listed": 0
+      }
+    },
+    {
+      "name": "Hidden Zone Noire contacts reveal a lane, never a position or a name",
+      "ok": true,
+      "detail": {
+        "off": [
+          {
+            "id": 70,
+            "type": "roadJumper",
+            "family": "fast",
+            "lane": 1,
+            "hidden": false,
+            "side": 1,
+            "x": 1773.9702932849887,
+            "time": 0.8,
+            "action": "CHANGE DE VOIE"
+          }
+        ],
+        "edges": 1,
+        "disabled": 1,
+        "lit": false,
+        "dark": [
+          {
+            "id": 71,
+            "type": "darkSpitter",
+            "family": "ranged",
+            "lane": 0,
+            "hidden": true,
+            "side": null,
+            "x": null,
+            "time": 0.5,
+            "action": "BRUIT DANS LE NOIR"
+          }
+        ],
+        "listed": 0
+      }
+    },
+    {
+      "name": "A ranged attack has its own sound and caption",
+      "ok": true,
+      "detail": {
+        "ranged": [
+          "threat:ranged"
+        ],
+        "caption": "♪ PROJECTION · VOIE B",
+        "wall": [
+          "defence:half"
+        ],
+        "reload": [
+          "threat:fast",
+          "reloaded:assault",
+          "threat:armoured"
+        ],
+        "mag": 30,
+        "voice": [
+          "Lila — « Crache-carburant, voie B : tireur à distance. »"
+        ],
+        "context": "running"
+      }
+    },
+    {
+      "name": "Crossing half defence sounds an alert",
+      "ok": true,
+      "detail": {
+        "ranged": [
+          "threat:ranged"
+        ],
+        "caption": "♪ PROJECTION · VOIE B",
+        "wall": [
+          "defence:half"
+        ],
+        "reload": [
+          "threat:fast",
+          "reloaded:assault",
+          "threat:armoured"
+        ],
+        "mag": 30,
+        "voice": [
+          "Lila — « Crache-carburant, voie B : tireur à distance. »"
+        ],
+        "context": "running"
+      }
+    },
+    {
+      "name": "A completed reload is confirmed",
+      "ok": true,
+      "detail": {
+        "ranged": [
+          "threat:ranged"
+        ],
+        "caption": "♪ PROJECTION · VOIE B",
+        "wall": [
+          "defence:half"
+        ],
+        "reload": [
+          "threat:fast",
+          "reloaded:assault",
+          "threat:armoured"
+        ],
+        "mag": 30,
+        "voice": [
+          "Lila — « Crache-carburant, voie B : tireur à distance. »"
+        ],
+        "context": "running"
+      }
+    },
+    {
+      "name": "Short comms name the speaker of the route",
+      "ok": true,
+      "detail": {
+        "ranged": [
+          "threat:ranged"
+        ],
+        "caption": "♪ PROJECTION · VOIE B",
+        "wall": [
+          "defence:half"
+        ],
+        "reload": [
+          "threat:fast",
+          "reloaded:assault",
+          "threat:armoured"
+        ],
+        "mag": 30,
+        "voice": [
+          "Lila — « Crache-carburant, voie B : tireur à distance. »"
+        ],
+        "context": "running"
+      }
+    },
+    {
+      "name": "Cues and brackets never write to the fight",
+      "ok": true,
+      "detail": {
+        "same": true,
+        "marks": 9
+      }
+    },
+    {
+      "name": "No JavaScript or console errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measures": {}
+}

@@ -1,8 +1,8 @@
 # The Horde — The Last Stand
 
-## Dernière Ligne — Zéro Repli · 0.44.2
+## Dernière Ligne — Zéro Repli · 0.46.0
 
-La version **0.44.2** poursuit l'application des guides : reprise après défaite sur toutes les routes, commandes de manette et remappage sécurisés, volumes audio réellement appliqués, respect des mouvements désactivés et aperçus complets des sauvegardes. Elle conserve les corrections de combat, de cadence, de journaux et de démarrage de la 0.44.1.
+La version **0.46.0** refait l'éclairage et les effets entièrement en code : relief et reflets sur les armes et les barricades, lumières de tir et d'explosion, feu et fumée volumétriques, ombres portées, décors générés et réverbération par lieu. Elle conserve le contenu de la 0.45.0 et des versions précédentes.
 
 Le jeu conserve son moteur HTML/CSS/JavaScript, ses images intégrées et son audio procédural. Il reste jouable hors ligne. Les anciennes sauvegardes de schéma **12** sont compatibles ; un profil synthétique exporté par la 0.44.0, contenant huit campagnes indépendantes, est inclus dans les tests de transfert.
 
@@ -16,6 +16,26 @@ Aucune installation npm ni compilation n'est nécessaire pour jouer. Le lien HTM
 
 Pour changer de navigateur ou déplacer le dossier, utiliser l'export/import JSON du jeu. GitHub ne transfère pas les profils conservés dans le stockage local du navigateur.
 
+![Comparaison 0.45.0 / 0.46.0](docs/verification/0.46.0/avant-apres.jpg)
+
+### Nouveautés de la 0.46.0
+
+- **Relief et matières** : l'arme, les gants, les barricades et les véhicules reçoivent volume, métal, usure et reflets, calculés depuis leur dessin.
+- **Lumières** : les tirs, explosions, incendies et ennemis en feu éclairent le sol et les personnages. L'image finale ajoute halos, rayons de lune, contraste et teinte propre à chaque route.
+- **Effets** : boules de feu, flammes, fumée, douilles, étincelles et projections suivant leur trajectoire.
+- **Décors** : sapins enneigés, montagnes et immeubles générés par le code à la place des formes plates.
+- **Son** : chaque lieu a sa réverbération, soumise au volume et au bouton son.
+- **Réglage** : ces effets suivent Options → Ciel, eau et lumière. « Légère » garde les ombres et les décors ; « Désactivée » garde le rendu précédent.
+
+### Nouveautés de la 0.45.0
+
+- **Atmosphère** : nuages volumétriques, vagues, pluie, neige, brume, sols mouillés, orages et lumière indirecte approchée dans l'espace écran. Quatre niveaux, plus « Désactivée », dans Options → Ciel, eau et lumière. Sans WebGL2, le jeu garde le rendu précédent.
+- **Décors et ennemis** : sols et barricades texturés, horizons propres à chaque route, zombies peints à la place des silhouettes simples, avec niveaux de détail selon la distance. Seuls le Ver du métro et le Léviathan aérien gardent leur dessin d'origine.
+- **Fiches de route** : Dossiers → Fiches de route, et rappel dans la préparation.
+- **Menaces** : une forme et une couleur par famille, une flèche pour les attaques hors champ, un son et un sous-titre. Étourdir la source annule l'annonce.
+- **Bilan** : dépenses engagées, récompenses, ressources restantes. L'armurerie affiche le coût d'un chargeur.
+- **Lisibilité renforcée** : une option encadre les petites cibles et agrandit les alertes.
+
 ### Corrections de la 0.44.2
 
 - Autoroute, Eaux Noires, Ascension et Zone Noire enregistrent leur défaite et proposent de reprendre la préparation exacte : budget, munitions et consommables d'avant départ, sans reprendre ceux d'une autre route.
@@ -26,7 +46,7 @@ Pour changer de navigateur ou déplacer le dossier, utiliser l'export/import JSO
 - Réduire les flashes atténue aussi les éclats de bouche, explosions, étincelles et vignettes de choc du Canvas. Les repères de tir et avertissements restent disponibles.
 - Les confirmations d'import montrent chaque préparation et son budget ; les listes de secours et de conflit décrivent toutes les routes présentes. Les protections existantes contre les écritures échouées ou concurrentes sont testées par l'interface de production.
 
-Voir le [bilan courant et les points restant à traiter](docs/SUIVI_0_44_2.md). Les [preuves de la 0.44.1](docs/SUIVI_0_44_1.md) restent conservées séparément.
+Voir le [bilan courant et les points restant à traiter](docs/SUIVI_0_46_0.md). Les [preuves de la 0.45.0](docs/SUIVI_0_45_0.md), les [preuves de la 0.44.2](docs/SUIVI_0_44_2.md) et les [preuves de la 0.44.1](docs/SUIVI_0_44_1.md) restent conservées séparément.
 
 ### Corrections conservées de la 0.44.1
 
@@ -46,7 +66,8 @@ Voir le [bilan courant et les points restant à traiter](docs/SUIVI_0_44_2.md). 
 | [`.agents/skills/`](.agents/skills/) | 12 guides gamedev verrouillés et le skill Obscura indépendant. |
 | [`AGENTS.md`](AGENTS.md) | Instructions adaptées au moteur et aux invariants du jeu. |
 | [`docs/DEVELOPPEMENT_GAMEDEV.md`](docs/DEVELOPPEMENT_GAMEDEV.md) | Choix des guides et critères d'acceptation. |
-| [`docs/verification/0.44.2/`](docs/verification/0.44.2/) | Rapports courants, comparaisons avant/après et captures. |
+| [`docs/verification/0.46.0/`](docs/verification/0.46.0/) | Rapports courants et comparaison visuelle. |
+| [`docs/verification/0.44.2/`](docs/verification/0.44.2/) | Preuves conservées de la 0.44.2. |
 | [`docs/verification/0.44.1/`](docs/verification/0.44.1/) | Preuves conservées de la passe précédente. |
 | [`docs/IMPORT_0_44_0.md`](docs/IMPORT_0_44_0.md) | Provenance et résultats historiques de l'import initial. |
 
@@ -66,7 +87,7 @@ Pour reconstruire volontairement :
 node game/build.mjs
 ```
 
-Le build produit `game/JOUER_DERNIERE_LIGNE.html` et `game/rapports/PATCHES_0_44_2.json`. Après une modification du jeu, vérifier le résultat puis actualiser son manifeste ; les rapports historiques restent conservés.
+Le build produit `game/JOUER_DERNIERE_LIGNE.html` et `game/rapports/PATCHES_0_46_0.json`. Après une modification du jeu, vérifier le résultat puis actualiser son manifeste ; les rapports historiques restent conservés.
 
 Les tests navigateur nécessitent Playwright et Chromium :
 
@@ -74,17 +95,18 @@ Les tests navigateur nécessitent Playwright et Chromium :
 npm install --no-save --package-lock=false playwright@1.62.1
 npx playwright install chromium
 node scripts/test-combat-0441.cjs
-node scripts/test-startup-web.cjs --out artifacts/startup-web-0442
+node scripts/test-startup-web.cjs --out artifacts/startup-web-0450
 node scripts/regression-0441.cjs
 node scripts/test-progression-0442.cjs
 node scripts/test-input-0442.cjs
 node scripts/test-feedback-0442.cjs
 node scripts/test-storage-0442.cjs
-node scripts/benchmark-projection-0441.cjs --correctness-only --out artifacts/projection-correctness-0442
-node scripts/smoke_game.cjs --out artifacts/smoke-0442
+node scripts/benchmark-projection-0441.cjs --correctness-only --out artifacts/projection-correctness-0450
+node scripts/smoke_game.cjs --out artifacts/smoke-0450
+node scripts/test-bible-0450.cjs
 ```
 
-La comparaison de projection nécessite l'historique Git contenant le commit `f7a3c3c`. Un Chromium installé peut être choisi avec `HORDE_BROWSER_EXECUTABLE`. La CI exécute huit suites sur le HTML livré et la comparaison isolée de projection, puis publie les rapports et captures. Les noms des suites 0441 restent stables pour conserver leurs régressions ; elles sont aussi rejouées sur la version courante. Le benchmark complet, sans `--correctness-only`, ajoute les mesures CPU ; les chronométrages ne sont pas un seuil de réussite CI.
+La comparaison de projection nécessite l'historique Git contenant le commit `f7a3c3c`. Un Chromium installé peut être choisi avec `HORDE_BROWSER_EXECUTABLE`. La CI exécute neuf suites sur le HTML livré et la comparaison isolée de projection, puis publie les rapports et captures. Les noms des suites 0441 restent stables pour conserver leurs régressions ; elles sont aussi rejouées sur la version courante. Le benchmark complet, sans `--correctness-only`, ajoute les mesures CPU ; les chronométrages ne sont pas un seuil de réussite CI.
 
 ### Guides et provenance
 

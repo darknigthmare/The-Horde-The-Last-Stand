@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-22T14:26:16.824251+00:00",
+  "checks": {
+    "game_manifest": {
+      "version": "0.46.0",
+      "hashed_files": 477,
+      "total_files": 478
+    },
+    "obscura_package": {
+      "files": 6,
+      "client_copies": 2,
+      "repository": "https://github.com/h4ckf0r0day/obscura",
+      "revision": "0d9a2f764ffdb097269da048002c593865e83a9e",
+      "binary_installed": false
+    },
+    "gamedev_guides": {
+      "skills": 12,
+      "upstream_files": 40,
+      "independent_shared_guides": 10,
+      "local_references": 21,
+      "python_scripts_parsed": 2,
+      "revision": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9"
+    },
+    "reproducible_build_and_syntax": {
+      "identical_outputs": [
+        "JOUER_DERNIERE_LIGNE.html",
+        "rapports/PATCHES_0_46_0.json"
+      ],
+      "inline_scripts_parsed": 4,
+      "build": {
+        "version": "0.46.0",
+        "patches": 80,
+        "bytes": 28129562
+      },
+      "node_version": "v22.24.0"
+    }
+  },
+  "ok": true
+}

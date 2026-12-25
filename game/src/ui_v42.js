@@ -1,7 +1,7 @@
 /* DERNIERE LIGNE 0.42.0 — POSTE DE COMMANDEMENT UI */
 (()=>{
 'use strict';
-const VERSION='0.44.2';
+const VERSION='0.46.0';
 const $id=id=>document.getElementById(id);
 const shell=$id('shell');
 if(!shell||shell.dataset.dl42Installed==='1')return;

@@ -34,6 +34,9 @@ SHARED_AGENT_FILES = {
     ".agents/skills/sand3d/SKILL.md": (3344, "ea2a0689667178cb8bd735139cc3e94a008ecf88230405dd379c45129eb85674", "bd32acf413102953b901cde980862ace3b87a078"),
     ".agents/skills/speckit-router/SKILL.md": (1636, "7fc77da62aa67001570fa86f37ae60d0728d6f77425339b83d94bc785657bd81", "d7109b4271cad6cf69fbb0e7664aed07961dc1de"),
     ".agents/skills/speckit-workflow/SKILL.md": (717, "ce6febc8d2a46bf1ce67c49d8dbfb04d43afb70d941751ab8eee68c689e7db32", "61c42ea11afb542c92517dd9d1059545b48aabca"),
+    ".agents/skills/caveman/SKILL.md": (4678, "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b", "9a94044529e5ee1576361c891b4a271504518e6f"),
+    ".agents/skills/claude-mem/SKILL.md": (9473, "121b1af345e8bbd82d1b5a1f3ab433a81b44dea316aeb32e04151cf3eba1da67", "cea79b6b64c7c411e950577a02b8c6d332813382"),
+    ".agents/skills/ponytail/SKILL.md": (3496, "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509", "d64edd32265ba21cbf5270158f04e97d96925f27"),
     ".agents/skills/spritecast/SKILL.md": (4628, "61d636d69674e712e1e0e66f7080410808c20f4d3d32cb947e8f7c2f46f07767", "7b7ed7b1971a921994e8630800d4892ebf069261"),
 }
 
@@ -150,7 +153,7 @@ def verify_build_and_syntax():
         shutil.copytree(GAME / "src", temp / "src")
         build = subprocess.run(["node", str(temp / "build.mjs")], cwd=temp, check=True,
                                capture_output=True, text=True)
-        outputs = ["JOUER_DERNIERE_LIGNE.html", "rapports/PATCHES_0_44_2.json"]
+        outputs = ["JOUER_DERNIERE_LIGNE.html", "rapports/PATCHES_0_46_0.json"]
         for relative in outputs:
             if (temp / relative).read_bytes() != (GAME / relative).read_bytes():
                 raise ValueError(f"Build output differs from the shipped release: {relative}")

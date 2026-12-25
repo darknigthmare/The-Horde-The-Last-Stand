@@ -1,0 +1,21 @@
+/* 0.45.0 — route sheets, three-part report and readable mode. */
+.dl450-routes{display:grid;gap:8px;text-align:left}
+.dl450-route{border:1px solid #71877c55;background:#0a181ddd}
+.dl450-route summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;cursor:pointer;min-height:44px;align-items:center}
+.dl450-route summary b{font-size:16px;color:#f0ddb0;font-weight:600}.dl450-route summary span{font-size:12px;color:#b9c8c0}
+.dl450-route summary:focus-visible{outline:2px solid #ffe2a0;outline-offset:-2px}
+.dl450-route dl{margin:0;padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 22px}
+.dl450-route dt{font-size:12px;color:#e0bf70}.dl450-route dd{margin:3px 0 0;font-size:14px;line-height:1.45;color:#dfe7e1}
+.dl450-chips{display:flex;flex-wrap:wrap;gap:6px}.dl450-chips span{border:1px solid #71877c66;padding:3px 8px;font-size:13px}
+#shell.dl43-ui .dl450-report{grid-column:1/-1}
+.dl450-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.dl450-columns>div{border-top:3px solid #d58a68;padding-top:8px;min-width:0}.dl450-columns>[data-col="rewards"]{border-color:#9ec09a}.dl450-columns>[data-col="left"]{border-color:#8fb1ce}
+.dl450-columns h3{margin:0 0 6px;font-size:16px}
+.dl450-cost{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0;font-size:12px;color:#d6dfd8}
+#shell.dl450-readable :is(.hudstat small,#objective,#assaultStatus,.threat-row,#bossAction,.other-threats,#toast,#audioCaption,.card p,.stats,.tag,.section-label,.summaryline,.test-info,.camp-heading p,.command-tabs button,.v28-ready-line,.menu-footer){font-size:14px!important;line-height:1.4!important;color:#f4f7f1!important}
+#shell.dl450-readable :is(#bossPanel,#toast,#audioCaption){background:#030808f5!important;border:2px solid #ffd27a!important}
+#shell.dl450-readable #bossName{font-size:18px!important;color:#fff!important}
+.dl450-route summary b{margin-right:auto}
+#shell[data-phase="fiches"] :is(#hud,#waveStrip,#objective,#assaultStatus,#bossPanel){display:none!important}
+#shell.dl42-ui #menuScreen[data-dl403] .menu-hero{container-type:inline-size}
+#shell.dl42-ui #menuScreen[data-dl403] .menu-hero h1{font-size:min(17.5cqw,86px)!important}

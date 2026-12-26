@@ -2,7 +2,7 @@
 'use strict';
 // 0.45.0: volumetric atmosphere and game-bible requirements, in a real browser with the shipped HTML.
 // 0.46.0 adds the lighting part: relief, final image, effects, cast shadows, procedural scenery and room acoustics.
-// --part atmosphere | bible | threats | lighting | route | all (default). Parts are independent and may run in parallel.
+// --part atmosphere | bible | threats | lighting | arsenal | route | all (default). Parts are independent and may run in parallel.
 // The route part automates aim and ticks through the test API; it is not a human playtest.
 const fs = require('node:fs'), path = require('node:path'), { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const option = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
 const html = path.resolve(option('--html', path.join(root, 'game/JOUER_DERNIERE_LIGNE.html')));
 const part = option('--part', 'all'), out = path.resolve(option('--out', path.join(root, 'artifacts/bible-0450')));
-if (!['all', 'atmosphere', 'bible', 'threats', 'lighting', 'route'].includes(part)) throw new Error('Unknown --part');
+if (!['all', 'atmosphere', 'bible', 'threats', 'lighting', 'arsenal', 'route'].includes(part)) throw new Error('Unknown --part');
 const checks = [], errors = [], measures = {};
 const check = (name, ok, detail = null) => { checks.push({ name, ok: !!ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ' ' + JSON.stringify(detail)?.slice(0, 700)}`); };
 const ROUTES = { campaign: 'startNew', north: 'startNorth', metro: 'startMetro', air: 'startAir', highway: 'startHighway', water: 'startWater', tower: 'startTower', dark: 'startDark' };
@@ -97,7 +97,7 @@ async function bible() {
     T.camp('campaign'); __DL.setTab('arsenal'); const defs = __DL.getDefs(), W = defs.weapons || defs.WEAPONS, cards = [...document.querySelectorAll('[data-weapon-card]')];
     return { n: W.length, cards: cards.length, costed: cards.filter(c => /Usage/.test(c.querySelector('.dl450-cost')?.textContent || '')).length, roles: W.every(w => w.role && w.desc), wrong: W.filter(w => { const c = __DL.bible450.cost(w.id); return w.id !== 'pistol' && Math.abs(c.magazine - w.ammoPrice / w.pack * w.mag) > 1e-9; }).map(w => w.id) };
   });
-  check('All 45 weapons show role, state and cost of use from their own data', shop.n === 45 && shop.cards === 45 && shop.costed === 45 && shop.roles && !shop.wrong.length, shop);
+  check('All 53 weapons show role, state and cost of use from their own data', shop.n === 53 && shop.cards === 53 && shop.costed === 53 && shop.roles && !shop.wrong.length, shop);
   const mods = await page.evaluate(() => {
     T.camp('campaign'); __DL.setMeta({ xp: 9000 }); const G = DL36Gunsmith, d = __DL.getDefs(), W = d.weapons || d.WEAPONS, bad = []; let pairs = 0, mounted = 0, refused = 0;
     for (const w of W) {
@@ -257,9 +257,56 @@ async function lighting() {
   await page.context().close();
 }
 
+// 0.47.0: painted weapons, finishes, the eight added weapons and the surface-map passes.
+async function arsenal() {
+  const page = await open();
+  await page.waitForFunction(() => __DL.v24ArtStatus().settled);
+  const own = await page.evaluate(() => {
+    const A = __DL.arsenal470, D = __DL.getDefs(), W = D.weapons || D.WEAPONS, NEW = ['autoPistol', 'cryoProjector', 'sawThrower', 'dragonShotgun', 'teslaProjector', 'rotaryMachine', 'plasmaLauncher', 'railSniper'];
+    T.camp('north'); __DL.setMeta({ xp: 9000 }); __DL.setRun({ cash: 60000 }); __DL.setTab('arsenal'); const bought = NEW.map(id => { const w = W.find(v => v.id === id), c = __DL.readState().run.cash; __DL.setTab('arsenal'); document.querySelector(`[data-weapon-card="${id}"] [data-action="weapon"], [data-weapon-card="${id}"] button`)?.click(); const r = __DL.readState().run; return { id, price: w?.price, paid: c - r.cash, mag: r.weapons[id]?.mag, full: w?.mag }; });
+    return { looks: W.filter(w => !A.looks().includes(w.id)).map(w => w.id), n: W.length, bought, thumbs: new Set(W.map(w => A.thumb(w.id))).size };
+  });
+  check('Every weapon has its own painted silhouette and icon', own.n === 53 && !own.looks.length && own.thumbs === 53, { ...own, bought: undefined });
+  check('The eight added weapons are bought at the displayed price with one magazine', own.bought.every(b => b.price > 0 && b.paid === b.price && b.mag === b.full), own.bought);
+  const skins = await page.evaluate(() => {
+    const A = __DL.arsenal470, o = {}; __DL.setMeta({ xp: 0, weaponMastery: {} }); T.camp('campaign'); const stock = () => { const r = __DL.readState().run; return JSON.stringify([r.cash, r.weapons, r.inventory]); }, s0 = stock();
+    o.locked = A.choose('assault', 'magma') === false && A.of('assault') === null; o.unknown = A.choose('assault', 'nope') === false && A.choose('ghost', 'maquis') === false;
+    o.free = A.choose('assault', 'maquis') && A.of('assault') === 'maquis'; __DL.setMeta({ weaponMastery: { assault: { kills: 250 } } }); o.earned = A.choose('assault', 'magma') && A.of('assault') === 'magma' && A.choose('pistol', 'magma') === false; o.stock = stock() === s0;
+    // A finish that is no longer earned is ignored, never applied.
+    A.set('smg', 'or'); o.unearned = A.of('smg') === null; A.set('smg', null);
+    __DL.setMeta({ xp: 90000, waterBest: 9, darkBest: 9, northBest: 9, weaponMastery: { assault: { kills: 999 } } }); const looks = A.skins().map(k => { A.set('assault', k); return A.thumb('assault'); }); o.distinct = new Set(looks).size === A.skins().length && looks.length >= 17; A.set('assault', null); A.choose('assault', 'magma'); return o;
+  });
+  check('Finishes: free, earned and locked ones follow their rule and never touch money or stock', Object.values(skins).every(Boolean), skins);
+  await page.reload(); await page.locator('#dl42Boot').waitFor({ state: 'detached' });
+  const kept = await page.evaluate(() => { __DL.stopLoop(); return __DL.arsenal470.of('assault'); });
+  check('A finish survives a page reload', kept === 'magma', kept);
+  await page.context().close();
+  const p2 = await open(); await p2.waitForFunction(() => __DL.v24ArtStatus().settled);
+  const traits = await p2.evaluate(() => {
+    const o = {}, arm = id => { __DL.setRun({ weapons: { ...__DL.readState().run.weapons, [id]: { mag: 9, reserve: 0, level: 0 } }, activeId: id }); __DL.setTimers({ cooldown: 0, reload: 0 }); };
+    const line = xs => { __DL.clearEnemies(); xs.forEach(x => __DL.spawn('walker')); const E = __DL.readState().enemies; E.forEach((z, i) => __DL.setEnemy(i, { x: xs[i], feet: 620, lane: 1, hp: 900, maxHp: 900, burn: 0, stun: 0 })); return __DL.readState().enemies; };
+    const shoot = (id, xs) => { T.go('campaign', 1); T.view('right'); arm(id); line(xs); const z = __DL.readState().enemies[0], p = __DL.projectedEnemy(z); __DL.setScreenAim(p.x, p.body); __DL.fire(); return __DL.readState().enemies.map(e => ({ lost: 900 - e.hp, burn: e.burn > 0, chill: !!__DL.arsenal470.chilled(e) })); };
+    o.tesla = shoot('teslaProjector', [900, 820, 700, 300]); o.dragon = shoot('dragonShotgun', [960]); o.cryo = shoot('cryoProjector', [960]); o.assault = shoot('assault', [960]); return o;
+  });
+  check('Tesla arcs to two neighbours for half damage and stops there', traits.tesla[0].lost > 0 && traits.tesla.filter(e => e.lost > 0).length >= 2 && traits.tesla[3].lost === 0 && traits.tesla.slice(1).every(e => e.lost <= traits.tesla[0].lost), traits.tesla);
+  check('Dragon rounds ignite, the cryogenic jet slows, ordinary rounds do neither', traits.dragon[0].burn && traits.cryo[0].chill && !traits.cryo[0].burn && !traits.assault[0].burn && !traits.assault[0].chill && traits.assault[0].lost > 0, traits);
+  const maps = await p2.evaluate(() => {
+    const M = () => __DL.materials470.state(), o = { passes: __DL.materials470.passes() };
+    for (const t of ['high', 'medium', 'low', 'off']) { T.go('campaign', 3, 4); __DL.atmosphere450.force(t); const a = M(), w = T.world(); for (const v of ['front', 'right', 'rear']) { T.view(v); __DL.render(); } const view = T.world() === w; T.view('front'); const b = M(); o[t] = { ...Object.fromEntries(Object.keys(b).map(k => [k, b[k] - a[k]])), colours: T.pixels().colours, view }; }
+    // Only the view field may differ; put it back before comparing.
+    const same = {}; for (const t of ['high', 'off']) { T.go('water', 4, 3); __DL.atmosphere450.force(t); T.view('front'); const w = T.world(); for (let i = 0; i < 4; i++) __DL.render(); same[t] = w === T.world(); } o.same = same; return o;
+  });
+  check('High and medium build ground relief, lit bodies, soft shadows, reflections and an emissive mask', ['terrain', 'actor'].every(n => maps.passes.includes(n)) && ['high', 'medium'].every(t => maps[t].terrain > 0 && maps[t].mirror > 0 && maps[t].emit > 0 && maps[t].colours > 150) && maps.high.actor + maps.medium.actor > 0 && maps.high.soft + maps.medium.soft > 0, maps);
+  check('Low and off skip those passes and still draw the game', ['low', 'off'].every(t => !maps[t].terrain && !maps[t].actor && !maps[t].mirror && !maps[t].emit && maps[t].colours > 100), maps);
+  check('Surface maps never write to the fight', maps.same.high && maps.same.off, maps.same);
+  const warm = await p2.evaluate(() => { const o = {}; for (const r of ['campaign', 'tower', 'metro', 'highway']) { __DL.atmosphere450.force('low'); T.go(r, 3); const at = __DL.props470.state().made, view = __DL.readState().wave.fronts.view, bg = []; for (const v of ['right', 'front', 'rear']) { T.view(v); __DL.render(); bg.push(__DL.props470.state().made - at); } o[r] = { at, view, late: bg.at(-1) }; } return o; });
+  check('Scenery is painted at departure: opening another view adds at most small pieces', Object.values(warm).every(w => w.at > 0 && w.late <= 6), warm);
+  await p2.context().close();
+}
+
 (async () => {
   let fatal = null; browser = await chromium.launch({ args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'], ...(process.env.HORDE_BROWSER_EXECUTABLE ? { executablePath: process.env.HORDE_BROWSER_EXECUTABLE } : {}) });
-  try { for (const [name, run] of Object.entries({ atmosphere, bible, threats, lighting, route })) if (part === 'all' || part === name) await run(); check('No JavaScript or console errors', !errors.length, errors); }
+  try { for (const [name, run] of Object.entries({ atmosphere, bible, threats, lighting, arsenal, route })) if (part === 'all' || part === name) await run(); check('No JavaScript or console errors', !errors.length, errors); }
   catch (e) { fatal = e; console.error(e); }
   finally { await browser.close(); fs.mkdirSync(out, { recursive: true }); const passed = checks.filter(c => c.ok).length, file = path.join(out, `${part}.json`); fs.writeFileSync(file, JSON.stringify({ part, passed, total: checks.length, fatal: fatal?.stack || null, checks, measures }, null, 2)); console.log(JSON.stringify({ part, passed, total: checks.length, fatal: !!fatal, report: file })); process.exitCode = fatal || passed !== checks.length ? 1 : 0; }
 })();

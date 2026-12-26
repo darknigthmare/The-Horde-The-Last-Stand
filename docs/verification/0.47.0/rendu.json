@@ -1,0 +1,51 @@
+{
+  "method": "step + render + 1px readback, median of 3 alternated rounds of 12 frames (2 for medium and high), software WebGL; two consecutive runs on the same machine",
+  "browser": "159.0.8154.112",
+  "rows": [
+    {
+      "scene": "startHighway/7/front",
+      "0.46.0": {
+        "off": 25.9,
+        "low": 68,
+        "medium": 814.8,
+        "high": 1294.8
+      },
+      "0.47.0": {
+        "off": 26.4,
+        "low": 49.3,
+        "medium": 1095.6,
+        "high": 1972.1
+      }
+    },
+    {
+      "scene": "startWater/10/right",
+      "0.46.0": {
+        "off": 17.7,
+        "low": 44.4,
+        "medium": 829.9,
+        "high": 1672.7
+      },
+      "0.47.0": {
+        "off": 33.8,
+        "low": 60.9,
+        "medium": 1055.8,
+        "high": 2284.1
+      }
+    },
+    {
+      "scene": "startNew/14/rear",
+      "0.46.0": {
+        "off": 45.1,
+        "low": 47.4,
+        "medium": 729.6,
+        "high": 1192.9
+      },
+      "0.47.0": {
+        "off": 38.2,
+        "low": 48.4,
+        "medium": 818.7,
+        "high": 1551.4
+      }
+    }
+  ]
+}

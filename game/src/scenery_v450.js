@@ -39,6 +39,7 @@ function dl450Material(paint,{texture='hazard-metal',alpha=.34,light=.3,gun=fals
   g.setTransform(view);g.globalAlpha=1;g.globalCompositeOperation='source-atop';v25Texture(texture,0,0,W,H,alpha);
   const shade=g.createLinearGradient(0,H*.35,0,H);shade.addColorStop(0,`rgba(206,222,226,${light*.32})`);shade.addColorStop(.45,'rgba(20,30,34,0)');shade.addColorStop(1,`rgba(4,9,12,${light})`);g.fillStyle=shade;g.fillRect(0,0,W,H);
  }finally{ctx=real;DL450_PROP.busy=false;}
+ if(!gun)dl470PropShadow(real,c);
  const lit=dl460Relief(c,{texture,gun});
  real.save();real.setTransform(1,0,0,1,0,0);real.globalAlpha=1;real.globalCompositeOperation='source-over';real.drawImage(lit?DL450.surface:c,0,0);real.restore();DL450_PROP.count++;return out;
 }

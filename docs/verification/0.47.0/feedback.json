@@ -1,0 +1,3298 @@
+{
+  "started": "2026-12-26T16:23:43.469Z",
+  "finished": "2026-12-26T16:24:31.650Z",
+  "html": "/home/user/The-Horde-The-Last-Stand/game/JOUER_DERNIERE_LIGNE.html",
+  "htmlSha256": "32347d67db5ffb9d083b0db715cab3bc16b38db783789b6dfacb7e11769f434d",
+  "browser": "159.0.8154.112",
+  "viewport": [
+    1440,
+    900
+  ],
+  "protocol": "file:",
+  "offline": true,
+  "originalImages": true,
+  "testAPI": true,
+  "inputMethods": [
+    "Test API for reproducible route and combat setup",
+    "Production AUDIO button",
+    "Production range inputs driven with Home/End keys",
+    "Native Canvas calls and pixel readback around the actual effect draw"
+  ],
+  "passed": 54,
+  "total": 54,
+  "checks": [
+    {
+      "name": "Audio graph runs and synthesizes a measurable signal",
+      "ok": true,
+      "detail": {
+        "graph": {
+          "contexts": 1,
+          "activeSources": 8,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 0.8199999928474426,
+          "masterAutomations": 2,
+          "sfx": 0.8799999952316284,
+          "ambience": 0.41999998688697815,
+          "music": 0.25999999046325684,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0.017812255769968033,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        },
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.006973814020496355
+          }
+        ],
+        "audio": {
+          "enabled": true,
+          "scene": "ground",
+          "context": "running",
+          "source": "procedural",
+          "settings": {
+            "masterVolume": 0.82,
+            "sfxVolume": 0.88,
+            "ambienceVolume": 0.42,
+            "musicVolume": 0.26,
+            "nightMix": false,
+            "audioSubtitles": true
+          }
+        },
+        "phase": "combat",
+        "soundButton": {
+          "pressed": "true",
+          "title": "Audio activé"
+        },
+        "waveTime": 0.966666666666668
+      }
+    },
+    {
+      "name": "Audio button exposes its actual enabled state",
+      "ok": true,
+      "detail": {
+        "pressed": "true",
+        "title": "Audio activé"
+      }
+    },
+    {
+      "name": "Highway motor passes through the unified mixer",
+      "ok": true,
+      "detail": {
+        "contexts": 1,
+        "activeSources": 8,
+        "outputs": [
+          "DynamicsCompressorNode"
+        ],
+        "master": 0.8199999928474426,
+        "masterAutomations": 2,
+        "sfx": 0.8799999952316284,
+        "ambience": 0.41999998688697815,
+        "music": 0.25999999046325684,
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0.017812255769968033,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "HUD AUDIO OFF reaches true master zero during an active game loop",
+      "ok": true,
+      "detail": {
+        "graph": {
+          "contexts": 1,
+          "activeSources": 8,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 0,
+          "masterAutomations": 4,
+          "sfx": 0.8799999952316284,
+          "ambience": 0.41999998688697815,
+          "music": 0.25999999046325684,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0.0014047113945707679,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        },
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0
+          }
+        ],
+        "audio": {
+          "enabled": false,
+          "scene": "ground",
+          "context": "running",
+          "source": "procedural",
+          "settings": {
+            "masterVolume": 0.82,
+            "sfxVolume": 0.88,
+            "ambienceVolume": 0.42,
+            "musicVolume": 0.26,
+            "nightMix": false,
+            "audioSubtitles": true
+          }
+        },
+        "phase": "combat",
+        "soundButton": {
+          "pressed": "false",
+          "title": "Audio désactivé"
+        },
+        "waveTime": 1.649999999999999
+      }
+    },
+    {
+      "name": "Audio button exposes its actual muted state",
+      "ok": true,
+      "detail": {
+        "pressed": "false",
+        "title": "Audio désactivé"
+      }
+    },
+    {
+      "name": "HUD AUDIO OFF silences the real output signal",
+      "ok": true,
+      "detail": [
+        {
+          "source": "DynamicsCompressorNode",
+          "rms": 0
+        }
+      ]
+    },
+    {
+      "name": "Muting audio leaves the combat simulation advancing",
+      "ok": true,
+      "detail": {
+        "before": 1.183333333333334,
+        "after": 1.649999999999999
+      }
+    },
+    {
+      "name": "Rapid off/on toggles restore the configured master level",
+      "ok": true,
+      "detail": {
+        "graph": {
+          "contexts": 1,
+          "activeSources": 8,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 0.8199622631072998,
+          "masterAutomations": 10,
+          "sfx": 0.8799999952316284,
+          "ambience": 0.41999998688697815,
+          "music": 0.25999999046325684,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0.01778891682624817,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        },
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.0075325922709026695
+          }
+        ],
+        "audio": {
+          "enabled": true,
+          "scene": "ground",
+          "context": "running",
+          "source": "procedural",
+          "settings": {
+            "masterVolume": 0.82,
+            "sfxVolume": 0.88,
+            "ambienceVolume": 0.42,
+            "musicVolume": 0.26,
+            "nightMix": false,
+            "audioSubtitles": true
+          }
+        },
+        "phase": "combat",
+        "soundButton": {
+          "pressed": "true",
+          "title": "Audio activé"
+        },
+        "waveTime": 2.33333333333333
+      }
+    },
+    {
+      "name": "Unchanged master level does not restart audio automation",
+      "ok": true,
+      "detail": {
+        "before": 10,
+        "after": 10
+      }
+    },
+    {
+      "name": "Rapid toggles ending OFF leave no delayed unmute",
+      "ok": true,
+      "detail": {
+        "graph": {
+          "contexts": 1,
+          "activeSources": 8,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 0,
+          "masterAutomations": 16,
+          "sfx": 0.8799999952316284,
+          "ambience": 0.41999998688697815,
+          "music": 0.25999999046325684,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0.002436211099848151,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        },
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0
+          }
+        ],
+        "audio": {
+          "enabled": false,
+          "scene": "ground",
+          "context": "running",
+          "source": "procedural",
+          "settings": {
+            "masterVolume": 0.82,
+            "sfxVolume": 0.88,
+            "ambienceVolume": 0.42,
+            "musicVolume": 0.26,
+            "nightMix": false,
+            "audioSubtitles": true
+          }
+        },
+        "phase": "combat",
+        "soundButton": {
+          "pressed": "false",
+          "title": "Audio désactivé"
+        },
+        "waveTime": 3.3333333333333264
+      }
+    },
+    {
+      "name": "General volume slider zero silences highway ambience",
+      "ok": true,
+      "detail": {
+        "graph": {
+          "contexts": 1,
+          "activeSources": 8,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 0,
+          "masterAutomations": 20,
+          "sfx": 0.8799999952316284,
+          "ambience": 0.41999998688697815,
+          "music": 0.25999999046325684,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0.01799815148115158,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        },
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0
+          }
+        ],
+        "audio": {
+          "enabled": true,
+          "scene": "ground",
+          "context": "running",
+          "source": "procedural",
+          "settings": {
+            "masterVolume": 0,
+            "sfxVolume": 0.88,
+            "ambienceVolume": 0.42,
+            "musicVolume": 0.26,
+            "nightMix": false,
+            "audioSubtitles": true
+          }
+        },
+        "phase": "combat",
+        "soundButton": {
+          "pressed": "true",
+          "title": "Audio activé"
+        },
+        "waveTime": 3.9666666666666575
+      }
+    },
+    {
+      "name": "Ambience slider zero controls route motors as well as procedural wind",
+      "ok": true,
+      "detail": {
+        "graph": {
+          "contexts": 1,
+          "activeSources": 8,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 1,
+          "masterAutomations": 22,
+          "sfx": 0,
+          "ambience": 0,
+          "music": 0,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0.01799815148115158,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        },
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0
+          }
+        ],
+        "audio": {
+          "enabled": true,
+          "scene": "ground",
+          "context": "running",
+          "source": "procedural",
+          "settings": {
+            "masterVolume": 1,
+            "sfxVolume": 0,
+            "ambienceVolume": 0,
+            "musicVolume": 0,
+            "nightMix": false,
+            "audioSubtitles": true
+          }
+        },
+        "phase": "combat",
+        "soundButton": {
+          "pressed": "true",
+          "title": "Audio activé"
+        },
+        "waveTime": 3.9666666666666575
+      }
+    },
+    {
+      "name": "SFX and music sliders also reach exact zero",
+      "ok": true,
+      "detail": {
+        "contexts": 1,
+        "activeSources": 8,
+        "outputs": [
+          "DynamicsCompressorNode"
+        ],
+        "master": 1,
+        "masterAutomations": 22,
+        "sfx": 0,
+        "ambience": 0,
+        "music": 0,
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0.01799815148115158,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ambience resumes at the selected volume without resetting other sliders",
+      "ok": true,
+      "detail": {
+        "graph": {
+          "contexts": 1,
+          "activeSources": 8,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 1,
+          "masterAutomations": 22,
+          "sfx": 0,
+          "ambience": 1,
+          "music": 0,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0.01799815148115158,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        },
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.020341951631124986
+          }
+        ],
+        "audio": {
+          "enabled": true,
+          "scene": "ground",
+          "context": "running",
+          "source": "procedural",
+          "settings": {
+            "masterVolume": 1,
+            "sfxVolume": 0,
+            "ambienceVolume": 1,
+            "musicVolume": 0,
+            "nightMix": false,
+            "audioSubtitles": true
+          }
+        },
+        "phase": "combat",
+        "soundButton": {
+          "pressed": "true",
+          "title": "Audio activé"
+        },
+        "waveTime": 3.9666666666666575
+      }
+    },
+    {
+      "name": "metro: route ambience uses the mixer",
+      "ok": true,
+      "detail": {
+        "contexts": 1,
+        "activeSources": 9,
+        "outputs": [
+          "DynamicsCompressorNode"
+        ],
+        "master": 1,
+        "masterAutomations": 22,
+        "sfx": 0,
+        "ambience": 1,
+        "music": 0,
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0.02800000086426735,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "metro: previous route motors fade out and the current ambience is active",
+      "ok": true,
+      "detail": {
+        "scene": "metro",
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0.02800000086426735,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ],
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.12089057072255614
+          }
+        ]
+      }
+    },
+    {
+      "name": "air: route ambience uses the mixer",
+      "ok": true,
+      "detail": {
+        "contexts": 1,
+        "activeSources": 9,
+        "outputs": [
+          "DynamicsCompressorNode"
+        ],
+        "master": 1,
+        "masterAutomations": 22,
+        "sfx": 0,
+        "ambience": 1,
+        "music": 0,
+        "engineThroughAmbience": 0.07232500612735748,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "air: previous route motors fade out and the current ambience is active",
+      "ok": true,
+      "detail": {
+        "scene": "air",
+        "engineThroughAmbience": 0.07232500612735748,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ],
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.045822386618368745
+          }
+        ]
+      }
+    },
+    {
+      "name": "highway: route ambience uses the mixer",
+      "ok": true,
+      "detail": {
+        "contexts": 1,
+        "activeSources": 9,
+        "outputs": [
+          "DynamicsCompressorNode"
+        ],
+        "master": 1,
+        "masterAutomations": 22,
+        "sfx": 0,
+        "ambience": 1,
+        "music": 0,
+        "engineThroughAmbience": 0.0011175564723089337,
+        "legacy": [
+          {
+            "gain": 0.0179915688931942,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "highway: previous route motors fade out and the current ambience is active",
+      "ok": true,
+      "detail": {
+        "scene": "ground",
+        "engineThroughAmbience": 0.0011175564723089337,
+        "legacy": [
+          {
+            "gain": 0.0179915688931942,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ],
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.03231088261082107
+          }
+        ]
+      }
+    },
+    {
+      "name": "water: route ambience uses the mixer",
+      "ok": true,
+      "detail": {
+        "contexts": 1,
+        "activeSources": 10,
+        "outputs": [
+          "DynamicsCompressorNode"
+        ],
+        "master": 1,
+        "masterAutomations": 22,
+        "sfx": 0,
+        "ambience": 1,
+        "music": 0,
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0.014994741417467594,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "water: previous route motors fade out and the current ambience is active",
+      "ok": true,
+      "detail": {
+        "scene": "ground",
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0.014994741417467594,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ],
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.0260368280277094
+          }
+        ]
+      }
+    },
+    {
+      "name": "tower: route ambience uses the mixer",
+      "ok": true,
+      "detail": {
+        "contexts": 1,
+        "activeSources": 11,
+        "outputs": [
+          "DynamicsCompressorNode"
+        ],
+        "master": 1,
+        "masterAutomations": 22,
+        "sfx": 0,
+        "ambience": 1,
+        "music": 0,
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0.014000000432133675,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "tower: previous route motors fade out and the current ambience is active",
+      "ok": true,
+      "detail": {
+        "scene": "ground",
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0.014000000432133675,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ],
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.030353460241607202
+          }
+        ]
+      }
+    },
+    {
+      "name": "dark: route ambience uses the mixer",
+      "ok": true,
+      "detail": {
+        "contexts": 1,
+        "activeSources": 12,
+        "outputs": [
+          "DynamicsCompressorNode"
+        ],
+        "master": 1,
+        "masterAutomations": 22,
+        "sfx": 0,
+        "ambience": 1,
+        "music": 0,
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0.007996493950486183,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "dark: previous route motors fade out and the current ambience is active",
+      "ok": true,
+      "detail": {
+        "scene": "ground",
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0.007996493950486183,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ],
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.02341863220621523
+          }
+        ]
+      }
+    },
+    {
+      "name": "Returning to menu silences every route-specific motor",
+      "ok": true,
+      "detail": {
+        "contexts": 1,
+        "activeSources": 12,
+        "outputs": [
+          "DynamicsCompressorNode"
+        ],
+        "master": 1,
+        "masterAutomations": 22,
+        "sfx": 0,
+        "ambience": 1,
+        "music": 0,
+        "engineThroughAmbience": 0,
+        "legacy": [
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0,
+            "routedToAmbience": true,
+            "direct": false
+          },
+          {
+            "gain": 0.00010648114403011277,
+            "routedToAmbience": true,
+            "direct": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Six routes reuse one AudioContext and the same five legacy motors",
+      "ok": true,
+      "detail": {
+        "first": {
+          "contexts": 1,
+          "activeSources": 12,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 1,
+          "masterAutomations": 22,
+          "sfx": 0,
+          "ambience": 1,
+          "music": 0,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0.007996613159775734,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        },
+        "second": {
+          "contexts": 1,
+          "activeSources": 12,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 1,
+          "masterAutomations": 22,
+          "sfx": 0,
+          "ambience": 1,
+          "music": 0,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0.007905148901045322,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Persistent audio sources stay at twelve after repeated route changes",
+      "ok": true,
+      "detail": {
+        "before": 12,
+        "after": 12
+      }
+    },
+    {
+      "name": "Pause fades the route motors and preserves chosen mixer levels",
+      "ok": true,
+      "detail": {
+        "graph": {
+          "contexts": 1,
+          "activeSources": 12,
+          "outputs": [
+            "DynamicsCompressorNode"
+          ],
+          "master": 1,
+          "masterAutomations": 22,
+          "sfx": 0,
+          "ambience": 1,
+          "music": 0,
+          "engineThroughAmbience": 0,
+          "legacy": [
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0,
+              "routedToAmbience": true,
+              "direct": false
+            },
+            {
+              "gain": 0.00019941999926231802,
+              "routedToAmbience": true,
+              "direct": false
+            }
+          ]
+        },
+        "signals": [
+          {
+            "source": "DynamicsCompressorNode",
+            "rms": 0.024603913872848472
+          }
+        ],
+        "audio": {
+          "enabled": true,
+          "scene": "ground",
+          "context": "running",
+          "source": "procedural",
+          "settings": {
+            "masterVolume": 1,
+            "sfxVolume": 0,
+            "ambienceVolume": 1,
+            "musicVolume": 0,
+            "nightMix": false,
+            "audioSubtitles": true
+          }
+        },
+        "phase": "paused",
+        "soundButton": {
+          "pressed": "true",
+          "title": "Audio activé"
+        },
+        "waveTime": 0
+      }
+    },
+    {
+      "name": "Motion OFF suppresses the later CSS recoil transform",
+      "ok": true,
+      "detail": {
+        "afterShot": 7,
+        "disabled": "",
+        "enabled": "translate(-0.85px, 0.89px) rotate(0.023deg) scale(1)",
+        "cameraDisabled": "",
+        "simulationUnchanged": true
+      }
+    },
+    {
+      "name": "Motion ON retains existing recoil and the separate camera-impact switch works",
+      "ok": true,
+      "detail": {
+        "afterShot": 7,
+        "disabled": "",
+        "enabled": "translate(-0.85px, 0.89px) rotate(0.023deg) scale(1)",
+        "cameraDisabled": "",
+        "simulationUnchanged": true
+      }
+    },
+    {
+      "name": "Feedback preferences leave ammunition and simulation rules intact",
+      "ok": true,
+      "detail": {
+        "afterShot": 7,
+        "disabled": "",
+        "enabled": "translate(-0.85px, 0.89px) rotate(0.023deg) scale(1)",
+        "cameraDisabled": "",
+        "simulationUnchanged": true
+      }
+    },
+    {
+      "name": "muzzle1: reduced flashes attenuate actual sprite pixels",
+      "ok": true,
+      "detail": {
+        "normal": {
+          "kind": "sprite:muzzle1",
+          "alpha": 1,
+          "pixels": {
+            "region": [
+              129,
+              149,
+              162,
+              162
+            ],
+            "rgbDelta": 92012,
+            "changedPixels": 2018
+          }
+        },
+        "reduced": {
+          "kind": "sprite:muzzle1",
+          "alpha": 0.25,
+          "pixels": {
+            "region": [
+              129,
+              149,
+              162,
+              162
+            ],
+            "rgbDelta": 23341,
+            "changedPixels": 1636
+          }
+        },
+        "pixelDeltaRatio": 0.2536734338999261
+      }
+    },
+    {
+      "name": "muzzle2: reduced flashes attenuate actual sprite pixels",
+      "ok": true,
+      "detail": {
+        "normal": {
+          "kind": "sprite:muzzle2",
+          "alpha": 1,
+          "pixels": {
+            "region": [
+              469,
+              149,
+              162,
+              162
+            ],
+            "rgbDelta": 108204,
+            "changedPixels": 2671
+          }
+        },
+        "reduced": {
+          "kind": "sprite:muzzle2",
+          "alpha": 0.25,
+          "pixels": {
+            "region": [
+              469,
+              149,
+              162,
+              162
+            ],
+            "rgbDelta": 28144,
+            "changedPixels": 2201
+          }
+        },
+        "pixelDeltaRatio": 0.26010129015563194
+      }
+    },
+    {
+      "name": "sparks: reduced flashes attenuate actual sprite pixels",
+      "ok": true,
+      "detail": {
+        "normal": {
+          "kind": "sprite:sparks",
+          "alpha": 1,
+          "pixels": {
+            "region": [
+              808,
+              148,
+              164,
+              164
+            ],
+            "rgbDelta": 258446,
+            "changedPixels": 2422
+          }
+        },
+        "reduced": {
+          "kind": "sprite:sparks",
+          "alpha": 0.25,
+          "pixels": {
+            "region": [
+              808,
+              148,
+              164,
+              164
+            ],
+            "rgbDelta": 64165,
+            "changedPixels": 2126
+          }
+        },
+        "pixelDeltaRatio": 0.24827236637440703
+      }
+    },
+    {
+      "name": "explosion: reduced flashes attenuate actual sprite pixels",
+      "ok": true,
+      "detail": {
+        "normal": {
+          "kind": "sprite:explosion",
+          "alpha": 1,
+          "pixels": {
+            "region": [
+              1148,
+              148,
+              164,
+              164
+            ],
+            "rgbDelta": 519953,
+            "changedPixels": 9627
+          }
+        },
+        "reduced": {
+          "kind": "sprite:explosion",
+          "alpha": 0.25,
+          "pixels": {
+            "region": [
+              1148,
+              148,
+              164,
+              164
+            ],
+            "rgbDelta": 136569,
+            "changedPixels": 8434
+          }
+        },
+        "pixelDeltaRatio": 0.2626564324083138
+      }
+    },
+    {
+      "name": "Blood, smoke, tracer and debris sprites retain their opacity and pixel contribution",
+      "ok": true,
+      "detail": [
+        {
+          "name": "blood",
+          "normal": {
+            "kind": "sprite:blood",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                127,
+                407,
+                166,
+                166
+              ],
+              "rgbDelta": 145437,
+              "changedPixels": 4509
+            }
+          },
+          "reduced": {
+            "kind": "sprite:blood",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                127,
+                407,
+                166,
+                166
+              ],
+              "rgbDelta": 145437,
+              "changedPixels": 4509
+            }
+          }
+        },
+        {
+          "name": "smoke",
+          "normal": {
+            "kind": "sprite:smoke",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                467,
+                407,
+                166,
+                166
+              ],
+              "rgbDelta": 391128,
+              "changedPixels": 15569
+            }
+          },
+          "reduced": {
+            "kind": "sprite:smoke",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                467,
+                407,
+                166,
+                166
+              ],
+              "rgbDelta": 391128,
+              "changedPixels": 15569
+            }
+          }
+        },
+        {
+          "name": "tracer",
+          "normal": {
+            "kind": "sprite:tracer",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                806,
+                406,
+                168,
+                168
+              ],
+              "rgbDelta": 36692,
+              "changedPixels": 896
+            }
+          },
+          "reduced": {
+            "kind": "sprite:tracer",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                806,
+                406,
+                168,
+                168
+              ],
+              "rgbDelta": 36692,
+              "changedPixels": 896
+            }
+          }
+        },
+        {
+          "name": "debris",
+          "normal": {
+            "kind": "sprite:debris",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                1146,
+                406,
+                168,
+                168
+              ],
+              "rgbDelta": 99378,
+              "changedPixels": 2801
+            }
+          },
+          "reduced": {
+            "kind": "sprite:debris",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                1146,
+                406,
+                168,
+                168
+              ],
+              "rgbDelta": 99378,
+              "changedPixels": 2801
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Restoring normal flashes restores the exact frozen Canvas frame",
+      "ok": true,
+      "detail": {
+        "changedChannels": 0
+      }
+    },
+    {
+      "name": "right: procedural explosion sparks and rings respect reduced flashes",
+      "ok": true,
+      "detail": {
+        "normalSparks": [
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          }
+        ],
+        "reducedSparks": [
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          }
+        ],
+        "normalRings": [
+          {
+            "kind": "ring",
+            "alpha": 0.5
+          }
+        ],
+        "reducedRings": [
+          {
+            "kind": "ring",
+            "alpha": 0.125
+          }
+        ]
+      }
+    },
+    {
+      "name": "right: blast vignette dims its actual Canvas pixel contribution",
+      "ok": true,
+      "detail": {
+        "normal": [
+          {
+            "kind": "vignette",
+            "alpha": 1,
+            "gradientAlpha": 0.1056,
+            "pixels": {
+              "region": [
+                0,
+                0,
+                1440,
+                810
+              ],
+              "rgbDelta": 10764982,
+              "changedPixels": 1022883
+            }
+          }
+        ],
+        "reduced": [
+          {
+            "kind": "vignette",
+            "alpha": 1,
+            "gradientAlpha": 0.0264,
+            "pixels": {
+              "region": [
+                0,
+                0,
+                1440,
+                810
+              ],
+              "rgbDelta": 2694509,
+              "changedPixels": 804318
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "right: damage, ammunition, hit markers and simulation survive the comfort setting",
+      "ok": true,
+      "detail": {
+        "normalRules": {
+          "hit": 20,
+          "blast": 30,
+          "shot": 25,
+          "ammo": 7,
+          "hp": 925
+        },
+        "reducedRules": {
+          "hit": 20,
+          "blast": 30,
+          "shot": 25,
+          "ammo": 7,
+          "hp": 925
+        },
+        "renderUnchanged": true,
+        "markers": [
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          }
+        ],
+        "reducedMarkers": [
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          }
+        ]
+      }
+    },
+    {
+      "name": "left: procedural explosion sparks and rings respect reduced flashes",
+      "ok": true,
+      "detail": {
+        "normalSparks": [
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          }
+        ],
+        "reducedSparks": [
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          }
+        ],
+        "normalRings": [
+          {
+            "kind": "ring",
+            "alpha": 0.5
+          }
+        ],
+        "reducedRings": [
+          {
+            "kind": "ring",
+            "alpha": 0.125
+          }
+        ]
+      }
+    },
+    {
+      "name": "left: blast vignette dims its actual Canvas pixel contribution",
+      "ok": true,
+      "detail": {
+        "normal": [
+          {
+            "kind": "vignette",
+            "alpha": 1,
+            "gradientAlpha": 0.1056,
+            "pixels": {
+              "region": [
+                0,
+                0,
+                1440,
+                810
+              ],
+              "rgbDelta": 10696213,
+              "changedPixels": 1021941
+            }
+          }
+        ],
+        "reduced": [
+          {
+            "kind": "vignette",
+            "alpha": 1,
+            "gradientAlpha": 0.0264,
+            "pixels": {
+              "region": [
+                0,
+                0,
+                1440,
+                810
+              ],
+              "rgbDelta": 2672368,
+              "changedPixels": 789397
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "left: damage, ammunition, hit markers and simulation survive the comfort setting",
+      "ok": true,
+      "detail": {
+        "normalRules": {
+          "hit": 20,
+          "blast": 30,
+          "shot": 25,
+          "ammo": 7,
+          "hp": 925
+        },
+        "reducedRules": {
+          "hit": 20,
+          "blast": 30,
+          "shot": 25,
+          "ammo": 7,
+          "hp": 925
+        },
+        "renderUnchanged": true,
+        "markers": [
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          }
+        ],
+        "reducedMarkers": [
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          }
+        ]
+      }
+    },
+    {
+      "name": "front: procedural explosion sparks and rings respect reduced flashes",
+      "ok": true,
+      "detail": {
+        "normalSparks": [
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          }
+        ],
+        "reducedSparks": [
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          }
+        ],
+        "normalRings": [
+          {
+            "kind": "ring",
+            "alpha": 0.5
+          }
+        ],
+        "reducedRings": [
+          {
+            "kind": "ring",
+            "alpha": 0.125
+          }
+        ]
+      }
+    },
+    {
+      "name": "front: blast vignette dims its actual Canvas pixel contribution",
+      "ok": true,
+      "detail": {
+        "normal": [
+          {
+            "kind": "vignette",
+            "alpha": 1,
+            "gradientAlpha": 0.1056,
+            "pixels": {
+              "region": [
+                0,
+                0,
+                1440,
+                810
+              ],
+              "rgbDelta": 10566875,
+              "changedPixels": 1016555
+            }
+          }
+        ],
+        "reduced": [
+          {
+            "kind": "vignette",
+            "alpha": 1,
+            "gradientAlpha": 0.0264,
+            "pixels": {
+              "region": [
+                0,
+                0,
+                1440,
+                810
+              ],
+              "rgbDelta": 2645747,
+              "changedPixels": 790930
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "front: damage, ammunition, hit markers and simulation survive the comfort setting",
+      "ok": true,
+      "detail": {
+        "normalRules": {
+          "hit": 20,
+          "blast": 30,
+          "shot": 25,
+          "ammo": 7,
+          "hp": 925
+        },
+        "reducedRules": {
+          "hit": 20,
+          "blast": 30,
+          "shot": 25,
+          "ammo": 7,
+          "hp": 925
+        },
+        "renderUnchanged": true,
+        "markers": [
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          }
+        ],
+        "reducedMarkers": [
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          }
+        ]
+      }
+    },
+    {
+      "name": "front: procedural muzzle flash dims while remaining visible",
+      "ok": true,
+      "detail": {
+        "normal": [
+          {
+            "kind": "fps-muzzle",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                907,
+                586,
+                123,
+                123
+              ],
+              "rgbDelta": 897580,
+              "changedPixels": 5814
+            }
+          }
+        ],
+        "reduced": [
+          {
+            "kind": "fps-muzzle",
+            "alpha": 0.25,
+            "pixels": {
+              "region": [
+                907,
+                586,
+                123,
+                123
+              ],
+              "rgbDelta": 223735,
+              "changedPixels": 5739
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rear: procedural explosion sparks and rings respect reduced flashes",
+      "ok": true,
+      "detail": {
+        "normalSparks": [
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.5
+          }
+        ],
+        "reducedSparks": [
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          },
+          {
+            "kind": "spark",
+            "alpha": 0.125
+          }
+        ],
+        "normalRings": [
+          {
+            "kind": "ring",
+            "alpha": 0.5
+          }
+        ],
+        "reducedRings": [
+          {
+            "kind": "ring",
+            "alpha": 0.125
+          }
+        ]
+      }
+    },
+    {
+      "name": "rear: blast vignette dims its actual Canvas pixel contribution",
+      "ok": true,
+      "detail": {
+        "normal": [
+          {
+            "kind": "vignette",
+            "alpha": 1,
+            "gradientAlpha": 0.1056,
+            "pixels": {
+              "region": [
+                0,
+                0,
+                1440,
+                810
+              ],
+              "rgbDelta": 10415748,
+              "changedPixels": 1026809
+            }
+          }
+        ],
+        "reduced": [
+          {
+            "kind": "vignette",
+            "alpha": 1,
+            "gradientAlpha": 0.0264,
+            "pixels": {
+              "region": [
+                0,
+                0,
+                1440,
+                810
+              ],
+              "rgbDelta": 2597480,
+              "changedPixels": 791636
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rear: damage, ammunition, hit markers and simulation survive the comfort setting",
+      "ok": true,
+      "detail": {
+        "normalRules": {
+          "hit": 20,
+          "blast": 30,
+          "shot": 25,
+          "ammo": 7,
+          "hp": 925
+        },
+        "reducedRules": {
+          "hit": 20,
+          "blast": 30,
+          "shot": 25,
+          "ammo": 7,
+          "hp": 925
+        },
+        "renderUnchanged": true,
+        "markers": [
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          }
+        ],
+        "reducedMarkers": [
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          },
+          {
+            "kind": "impact-marker",
+            "alpha": 0.8300000000000001
+          }
+        ]
+      }
+    },
+    {
+      "name": "rear: procedural muzzle flash dims while remaining visible",
+      "ok": true,
+      "detail": {
+        "normal": [
+          {
+            "kind": "rear-muzzle",
+            "alpha": 1,
+            "pixels": {
+              "region": [
+                732,
+                288,
+                5,
+                3
+              ],
+              "rgbDelta": 1666,
+              "changedPixels": 10
+            }
+          }
+        ],
+        "reduced": [
+          {
+            "kind": "rear-muzzle",
+            "alpha": 0.25,
+            "pixels": {
+              "region": [
+                732,
+                288,
+                5,
+                3
+              ],
+              "rgbDelta": 396,
+              "changedPixels": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "failure": null,
+  "limitations": [
+    "WebAudio gains, connections and actual synthesized sample signals measured in headless Chromium.",
+    "No subjective listening or loudness certification on headphones/speakers.",
+    "Short repeated-route lifecycle coverage; not a multi-hour physical-device endurance test.",
+    "Reduced-flash checks measure opacity and composite RGB change in frozen rendered scenes, not display luminance, frequency thresholds or photosensitivity certification."
+  ]
+}

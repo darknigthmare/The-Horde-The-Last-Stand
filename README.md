@@ -1,8 +1,8 @@
 # The Horde — The Last Stand
 
-## Dernière Ligne — Zéro Repli · 0.46.0
+## Dernière Ligne — Zéro Repli · 0.47.0
 
-La version **0.46.0** refait l'éclairage et les effets entièrement en code : relief et reflets sur les armes et les barricades, lumières de tir et d'explosion, feu et fumée volumétriques, ombres portées, décors générés et réverbération par lieu. Elle conserve le contenu de la 0.45.0 et des versions précédentes.
+La version **0.47.0** redessine les 53 armes, dont huit nouvelles, ajoute 17 finitions à débloquer et refait les matières du jeu en code : relief et ombres du sol, corps éclairés, reflets, caustiques, brume en volume, courbe de film ACES et halos réservés aux vraies sources de lumière. Les règles, les coûts et la sauvegarde existante sont conservés.
 
 Le jeu conserve son moteur HTML/CSS/JavaScript, ses images intégrées et son audio procédural. Il reste jouable hors ligne. Les anciennes sauvegardes de schéma **12** sont compatibles ; un profil synthétique exporté par la 0.44.0, contenant huit campagnes indépendantes, est inclus dans les tests de transfert.
 
@@ -16,7 +16,16 @@ Aucune installation npm ni compilation n'est nécessaire pour jouer. Le lien HTM
 
 Pour changer de navigateur ou déplacer le dossier, utiliser l'export/import JSON du jeu. GitHub ne transfère pas les profils conservés dans le stockage local du navigateur.
 
-![Comparaison 0.45.0 / 0.46.0](docs/verification/0.46.0/avant-apres.jpg)
+![Comparaison 0.46.0 / 0.47.0](docs/verification/0.47.0/avant-apres.jpg)
+
+### Nouveautés de la 0.47.0
+
+- **Huit armes** : pistolet automatique, projecteur cryogénique, lance-disques, fusil dragon, projecteur Tesla, mitrailleuse rotative, lance-plasma et fusil à rail. Le cryogénique ralentit, le dragon enflamme, le Tesla saute vers deux voisins.
+- **Armes et bras redessinés** : une silhouette propre à chacune des 53 armes, accessoires compris, avec la même image dans l'arsenal.
+- **17 finitions** (Équipement → Atelier → Finitions) : libres, liées au rang, aux éliminations de l'arme ou à une route. Aspect seulement, aucune statistique.
+- **Matières** : sols en relief avec ombres et occlusion, corps éclairés avec diffusion sous la peau et liseré, ombres douces, reflets dans l'eau et les flaques, caustiques, brume éclairée par les tirs, courbe ACES.
+- **Décors** : bus, hangars, péage, scierie, kiosques, tourelles et intérieurs redessinés en code.
+- **Réglage** : les matières demandent le niveau « Moyenne » ou « Élevée » dans Options → Ciel, eau et lumière. Les armes, finitions et décors redessinés apparaissent à tous les niveaux.
 
 ### Nouveautés de la 0.46.0
 
@@ -46,7 +55,7 @@ Pour changer de navigateur ou déplacer le dossier, utiliser l'export/import JSO
 - Réduire les flashes atténue aussi les éclats de bouche, explosions, étincelles et vignettes de choc du Canvas. Les repères de tir et avertissements restent disponibles.
 - Les confirmations d'import montrent chaque préparation et son budget ; les listes de secours et de conflit décrivent toutes les routes présentes. Les protections existantes contre les écritures échouées ou concurrentes sont testées par l'interface de production.
 
-Voir le [bilan courant et les points restant à traiter](docs/SUIVI_0_46_0.md). Les [preuves de la 0.45.0](docs/SUIVI_0_45_0.md), les [preuves de la 0.44.2](docs/SUIVI_0_44_2.md) et les [preuves de la 0.44.1](docs/SUIVI_0_44_1.md) restent conservées séparément.
+Voir le [bilan courant et les points restant à traiter](docs/SUIVI_0_47_0.md). Les [preuves de la 0.46.0](docs/SUIVI_0_46_0.md), les [preuves de la 0.45.0](docs/SUIVI_0_45_0.md), les [preuves de la 0.44.2](docs/SUIVI_0_44_2.md) et les [preuves de la 0.44.1](docs/SUIVI_0_44_1.md) restent conservées séparément.
 
 ### Corrections conservées de la 0.44.1
 
@@ -66,7 +75,7 @@ Voir le [bilan courant et les points restant à traiter](docs/SUIVI_0_46_0.md). 
 | [`.agents/skills/`](.agents/skills/) | 12 guides gamedev verrouillés et le skill Obscura indépendant. |
 | [`AGENTS.md`](AGENTS.md) | Instructions adaptées au moteur et aux invariants du jeu. |
 | [`docs/DEVELOPPEMENT_GAMEDEV.md`](docs/DEVELOPPEMENT_GAMEDEV.md) | Choix des guides et critères d'acceptation. |
-| [`docs/verification/0.46.0/`](docs/verification/0.46.0/) | Rapports courants et comparaison visuelle. |
+| [`docs/verification/0.47.0/`](docs/verification/0.47.0/) | Rapports courants et comparaison visuelle. |
 | [`docs/verification/0.44.2/`](docs/verification/0.44.2/) | Preuves conservées de la 0.44.2. |
 | [`docs/verification/0.44.1/`](docs/verification/0.44.1/) | Preuves conservées de la passe précédente. |
 | [`docs/IMPORT_0_44_0.md`](docs/IMPORT_0_44_0.md) | Provenance et résultats historiques de l'import initial. |
@@ -87,7 +96,7 @@ Pour reconstruire volontairement :
 node game/build.mjs
 ```
 
-Le build produit `game/JOUER_DERNIERE_LIGNE.html` et `game/rapports/PATCHES_0_46_0.json`. Après une modification du jeu, vérifier le résultat puis actualiser son manifeste ; les rapports historiques restent conservés.
+Le build produit `game/JOUER_DERNIERE_LIGNE.html` et `game/rapports/PATCHES_0_47_0.json`. Après une modification du jeu, vérifier le résultat puis actualiser son manifeste ; les rapports historiques restent conservés.
 
 Les tests navigateur nécessitent Playwright et Chromium :
 

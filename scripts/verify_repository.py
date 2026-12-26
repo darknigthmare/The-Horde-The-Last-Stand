@@ -30,6 +30,7 @@ OBSCURA_AGENT_FILES = {path for path in OBSCURA_FILES if path.startswith(".agent
 SHARED_AGENT_FILES = {
     ".agents/skills/3dviz-pro-max/SKILL.md": (768, "b913006a0b9dcfde5c0449d4e75daf04b08fd8436884ef832f5c3e00f4128d3f", "930e615542452413d1c4f977a7bae02cdbf576c1"),
     ".agents/skills/codegraph/SKILL.md": (2694, "2a82ade99baa4d26146de2cf6ffc0bc76c75092eaf684ac468e13d2b0b3aa450", "65cdb95664c67a821214b50701d22201a9a57d60"),
+    ".agents/skills/fidelity-followers/SKILL.md": (1757, "a7ca4e1aea84f70be81ff6b65665bf30c273e51db7407648f9f628aed8c17a93", "bbfe573779dd6c2d0684631bea600d39c50d0cfb"),
     ".agents/skills/gamedev-router/SKILL.md": (2138, "10c030d50d73e791cc76ea981114b08c05c31546559cb61b64bb64ad54dda385", "3c6062670d61c9fc55b956165f787f84ed017fe5"),
     ".agents/skills/sand3d/SKILL.md": (3344, "ea2a0689667178cb8bd735139cc3e94a008ecf88230405dd379c45129eb85674", "bd32acf413102953b901cde980862ace3b87a078"),
     ".agents/skills/speckit-router/SKILL.md": (1636, "7fc77da62aa67001570fa86f37ae60d0728d6f77425339b83d94bc785657bd81", "d7109b4271cad6cf69fbb0e7664aed07961dc1de"),
@@ -153,7 +154,7 @@ def verify_build_and_syntax():
         shutil.copytree(GAME / "src", temp / "src")
         build = subprocess.run(["node", str(temp / "build.mjs")], cwd=temp, check=True,
                                capture_output=True, text=True)
-        outputs = ["JOUER_DERNIERE_LIGNE.html", "rapports/PATCHES_0_46_0.json"]
+        outputs = ["JOUER_DERNIERE_LIGNE.html", "rapports/PATCHES_0_47_0.json"]
         for relative in outputs:
             if (temp / relative).read_bytes() != (GAME / relative).read_bytes():
                 raise ValueError(f"Build output differs from the shipped release: {relative}")

@@ -1,5 +1,7 @@
 # Suivi de développement — 0.46.0
 
+> Remplacé par le [suivi 0.47.0](SUIVI_0_47_0.md).
+
 Passe du **22 décembre 2026**, à la suite de la [0.45.0](SUIVI_0_45_0.md). But : rapprocher l'image et le son d'un jeu moderne **uniquement par le code**, sans nouvelle image ni bibliothèque. Les règles, les ressources et le schéma de sauvegarde **12** sont inchangés.
 
 ![Avant et après](verification/0.46.0/avant-apres.jpg)

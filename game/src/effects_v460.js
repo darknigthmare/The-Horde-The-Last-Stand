@@ -46,7 +46,7 @@ function dl460DrawPuffs(){
 }
 // Same particles, positions and durations as before; sparks become streaks and droplets follow their velocity.
 function dl460Particles(){
- if(!dl460Rich())return false;dl460Tick();dl460DrawPuffs();ctx.save();ctx.lineCap='round';
+ dl470Shots();if(!dl460Rich())return false;dl460Tick();dl460DrawPuffs();ctx.save();ctx.lineCap='round';
  for(const p of particles){const q=dl460Place(p.x,p.y,p.ground),life=clamp(p.life/p.max,0,1),s=q.scale||1;
   if(p.type==='ring'){const r=Math.max(.1,p.size*(1-life)*s);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=life*.7*dl442FlashOpacity();ctx.strokeStyle=p.color;for(const w of [9,3]){ctx.lineWidth=w*life*Math.max(.5,s);ctx.beginPath();ctx.ellipse(q.x,q.y,r,r*(isDepth()?.35:.42),0,0,Math.PI*2);ctx.stroke();}continue;}
   const e=dl460Place(p.x-p.vx*.035,p.y-p.vy*.035,p.ground),spark=p.type==='spark';ctx.globalCompositeOperation=spark?'lighter':'source-over';ctx.globalAlpha=life*(spark?dl442FlashOpacity():.95);
@@ -66,9 +66,9 @@ function dl460Burn(p,s,seed){if(!dl460Rich())return false;for(let i=0;i<3;i++)dl
 // The painted silhouette, laid on the ground away from the key light.
 function dl460Shadow(type,cell,box){
  if(dl450Tier()==='off')return false;const art=dl450Atlas(type,2);if(!art)return false;const key='shadow|'+type;let c=DL450Actors.cache.get(key);
- if(!c){c=document.createElement('canvas');c.width=art.width;c.height=art.height;const g=c.getContext('2d');g.drawImage(art,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#03070a';g.fillRect(0,0,c.width,c.height);DL450Actors.cache.set(key,c);}
+ if(!c){c=document.createElement('canvas');c.width=art.width;c.height=art.height;const g=c.getContext('2d');g.drawImage(art,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#03070a';g.fillRect(0,0,c.width,c.height);dl470Penumbra(c,Math.max(1,Math.round(c.height/(cell[3]*.25))));DL450Actors.cache.set(key,c);}
  const climate=dl450Climate(),yaw=DL450_YAW[currentView()]??0,vx=climate.open?Math.sin(climate.moon-yaw):.3,[sx,sy,cw,ch]=cell.map(v=>v*.25),[X,Y,DW,DH]=box;
- ctx.save();ctx.globalAlpha=climate.open?(climate.storm||climate.rain?.26:.40):.28;ctx.transform(1,0,vx*.62*(ctx.getTransform().a<0?-1:1),-.30,0,0);ctx.drawImage(c,sx,sy,cw,ch,X,Y,DW,DH);ctx.restore();DL460.counts.shadow++;return true;
+ ctx.save();ctx.globalAlpha=climate.open?(climate.storm||climate.rain?.32:.50):.34;ctx.transform(1,0,vx*.62*(ctx.getTransform().a<0?-1:1),-.30,0,0);ctx.drawImage(c,sx,sy,cw,ch,X,Y,DW,DH);ctx.restore();DL460.counts.shadow++;return true;
 }
 // Conifers grown once from whorls of drooping, needled branches; only the finished picture is reused.
 function dl460PineArt(seed,snow){

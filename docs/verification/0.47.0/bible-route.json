@@ -1,0 +1,1609 @@
+{
+  "part": "route",
+  "passed": 3,
+  "total": 3,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "Motorway: an automated player finishes all twelve crossings with native rules",
+      "ok": true,
+      "detail": [
+        [
+          1,
+          "camp",
+          181,
+          "22/22",
+          2006,
+          420
+        ],
+        [
+          2,
+          "camp",
+          191,
+          "26/26",
+          2585,
+          420
+        ],
+        [
+          3,
+          "camp",
+          199,
+          "30/30",
+          3006,
+          420
+        ],
+        [
+          4,
+          "camp",
+          276,
+          "35/35",
+          3678,
+          470
+        ],
+        [
+          5,
+          "camp",
+          287,
+          "38/38",
+          3921,
+          454
+        ],
+        [
+          6,
+          "camp",
+          299,
+          "42/42",
+          3925,
+          452
+        ],
+        [
+          7,
+          "camp",
+          282,
+          "46/46",
+          4415,
+          540
+        ],
+        [
+          8,
+          "camp",
+          292,
+          "51/51",
+          5320,
+          540
+        ],
+        [
+          9,
+          "camp",
+          304,
+          "54/54",
+          6054,
+          540
+        ],
+        [
+          10,
+          "camp",
+          424,
+          "58/58",
+          6816,
+          340
+        ],
+        [
+          11,
+          "camp",
+          439,
+          "62/62",
+          6601,
+          312
+        ],
+        [
+          12,
+          "highwayEnding",
+          452,
+          "67/67",
+          6930,
+          312
+        ]
+      ]
+    },
+    {
+      "name": "Motorway: no debt in any crossing, prepared attacks announced in at least half of them",
+      "ok": true,
+      "detail": [
+        {
+          "night": 1,
+          "phase": "camp",
+          "seconds": 181,
+          "total": 22,
+          "kills": 22,
+          "bought": [],
+          "spent": 960,
+          "cash": 2006,
+          "minWall": 420,
+          "health": 100,
+          "cues": 0,
+          "report": {
+            "night": 1,
+            "spent": [
+              [
+                "Achats et préparation",
+                960
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                200
+              ],
+              [
+                "Neutralisations",
+                331
+              ],
+              [
+                "Primes d’exécution",
+                80
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 1055,
+            "totalRewards": 611,
+            "other": 0,
+            "opening": 2450,
+            "closing": 2006
+          }
+        },
+        {
+          "night": 2,
+          "phase": "camp",
+          "seconds": 191,
+          "total": 26,
+          "kills": 26,
+          "bought": [],
+          "spent": 0,
+          "cash": 2585,
+          "minWall": 420,
+          "health": 100,
+          "cues": 0,
+          "report": {
+            "night": 2,
+            "spent": [
+              [
+                "Achats et préparation",
+                0
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                220
+              ],
+              [
+                "Neutralisations",
+                374
+              ],
+              [
+                "Primes d’exécution",
+                80
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 95,
+            "totalRewards": 674,
+            "other": 0,
+            "opening": 2006,
+            "closing": 2585
+          }
+        },
+        {
+          "night": 3,
+          "phase": "camp",
+          "seconds": 199,
+          "total": 30,
+          "kills": 30,
+          "bought": [],
+          "spent": 320,
+          "cash": 3006,
+          "minWall": 420,
+          "health": 100,
+          "cues": 5,
+          "report": {
+            "night": 3,
+            "spent": [
+              [
+                "Achats et préparation",
+                320
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                240
+              ],
+              [
+                "Neutralisations",
+                516
+              ],
+              [
+                "Primes d’exécution",
+                80
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 415,
+            "totalRewards": 836,
+            "other": 0,
+            "opening": 2585,
+            "closing": 3006
+          }
+        },
+        {
+          "night": 4,
+          "phase": "camp",
+          "seconds": 276,
+          "total": 35,
+          "kills": 35,
+          "bought": [],
+          "spent": 320,
+          "cash": 3678,
+          "minWall": 470,
+          "health": 100,
+          "cues": 193,
+          "report": {
+            "night": 4,
+            "spent": [
+              [
+                "Achats et préparation",
+                320
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                260
+              ],
+              [
+                "Neutralisations",
+                770
+              ],
+              [
+                "Primes d’exécution",
+                57
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 415,
+            "totalRewards": 1087,
+            "other": 0,
+            "opening": 3006,
+            "closing": 3678
+          }
+        },
+        {
+          "night": 5,
+          "phase": "camp",
+          "seconds": 287,
+          "total": 38,
+          "kills": 38,
+          "bought": [
+            "RÉPARER · 360 CR"
+          ],
+          "spent": 680,
+          "cash": 3921,
+          "minWall": 454,
+          "health": 100,
+          "cues": 19,
+          "report": {
+            "night": 5,
+            "spent": [
+              [
+                "Achats et préparation",
+                680
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                280
+              ],
+              [
+                "Neutralisations",
+                683
+              ],
+              [
+                "Primes d’exécution",
+                55
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 775,
+            "totalRewards": 1018,
+            "other": 0,
+            "opening": 3678,
+            "closing": 3921
+          }
+        },
+        {
+          "night": 6,
+          "phase": "camp",
+          "seconds": 299,
+          "total": 42,
+          "kills": 42,
+          "bought": [
+            "RÉPARER · 392 CR"
+          ],
+          "spent": 1032,
+          "cash": 3925,
+          "minWall": 452,
+          "health": 100,
+          "cues": 0,
+          "report": {
+            "night": 6,
+            "spent": [
+              [
+                "Achats et préparation",
+                1032
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                300
+              ],
+              [
+                "Neutralisations",
+                776
+              ],
+              [
+                "Primes d’exécution",
+                55
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 1127,
+            "totalRewards": 1131,
+            "other": 0,
+            "opening": 3921,
+            "closing": 3925
+          }
+        },
+        {
+          "night": 7,
+          "phase": "camp",
+          "seconds": 282,
+          "total": 46,
+          "kills": 46,
+          "bought": [
+            "RÉPARER · 328 CR"
+          ],
+          "spent": 648,
+          "cash": 4415,
+          "minWall": 540,
+          "health": 100,
+          "cues": 18,
+          "report": {
+            "night": 7,
+            "spent": [
+              [
+                "Achats et préparation",
+                648
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                320
+              ],
+              [
+                "Neutralisations",
+                833
+              ],
+              [
+                "Primes d’exécution",
+                80
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 743,
+            "totalRewards": 1233,
+            "other": 0,
+            "opening": 3925,
+            "closing": 4415
+          }
+        },
+        {
+          "night": 8,
+          "phase": "camp",
+          "seconds": 292,
+          "total": 51,
+          "kills": 51,
+          "bought": [],
+          "spent": 640,
+          "cash": 5320,
+          "minWall": 540,
+          "health": 100,
+          "cues": 239,
+          "report": {
+            "night": 8,
+            "spent": [
+              [
+                "Achats et préparation",
+                640
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                340
+              ],
+              [
+                "Neutralisations",
+                1220
+              ],
+              [
+                "Primes d’exécution",
+                80
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 735,
+            "totalRewards": 1640,
+            "other": 0,
+            "opening": 4415,
+            "closing": 5320
+          }
+        },
+        {
+          "night": 9,
+          "phase": "camp",
+          "seconds": 304,
+          "total": 54,
+          "kills": 54,
+          "bought": [],
+          "spent": 640,
+          "cash": 6054,
+          "minWall": 540,
+          "health": 100,
+          "cues": 23,
+          "report": {
+            "night": 9,
+            "spent": [
+              [
+                "Achats et préparation",
+                640
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                360
+              ],
+              [
+                "Neutralisations",
+                1029
+              ],
+              [
+                "Primes d’exécution",
+                80
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 735,
+            "totalRewards": 1469,
+            "other": 0,
+            "opening": 5320,
+            "closing": 6054
+          }
+        },
+        {
+          "night": 10,
+          "phase": "camp",
+          "seconds": 424,
+          "total": 58,
+          "kills": 58,
+          "bought": [],
+          "spent": 640,
+          "cash": 6816,
+          "minWall": 340,
+          "health": 100,
+          "cues": 10,
+          "report": {
+            "night": 10,
+            "spent": [
+              [
+                "Achats et préparation",
+                640
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                380
+              ],
+              [
+                "Neutralisations",
+                1082
+              ],
+              [
+                "Primes d’exécution",
+                35
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 735,
+            "totalRewards": 1497,
+            "other": 0,
+            "opening": 6054,
+            "closing": 6816
+          }
+        },
+        {
+          "night": 11,
+          "phase": "camp",
+          "seconds": 439,
+          "total": 62,
+          "kills": 62,
+          "bought": [
+            "RÉPARER · 840 CR"
+          ],
+          "spent": 1800,
+          "cash": 6601,
+          "minWall": 312,
+          "health": 100,
+          "cues": 83,
+          "report": {
+            "night": 11,
+            "spent": [
+              [
+                "Achats et préparation",
+                1800
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                400
+              ],
+              [
+                "Neutralisations",
+                1248
+              ],
+              [
+                "Primes d’exécution",
+                32
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 1895,
+            "totalRewards": 1680,
+            "other": 0,
+            "opening": 6816,
+            "closing": 6601
+          }
+        },
+        {
+          "night": 12,
+          "phase": "highwayEnding",
+          "seconds": 452,
+          "total": 67,
+          "kills": 67,
+          "bought": [
+            "RÉPARER · 896 CR"
+          ],
+          "spent": 1536,
+          "cash": 6930,
+          "minWall": 312,
+          "health": 100,
+          "cues": 396,
+          "report": {
+            "night": 12,
+            "spent": [
+              [
+                "Achats et préparation",
+                1536
+              ],
+              [
+                "Frais des défenseurs",
+                95
+              ]
+            ],
+            "rewards": [
+              [
+                "Prime de défense",
+                420
+              ],
+              [
+                "Neutralisations",
+                1508
+              ],
+              [
+                "Primes d’exécution",
+                32
+              ],
+              [
+                "Contrat",
+                0
+              ],
+              [
+                "Évacuation risquée",
+                0
+              ],
+              [
+                "Objectif secondaire",
+                0
+              ],
+              [
+                "Fouille",
+                0
+              ]
+            ],
+            "totalSpent": 1631,
+            "totalRewards": 1960,
+            "other": 0,
+            "opening": 6601,
+            "closing": 6930
+          }
+        }
+      ]
+    },
+    {
+      "name": "No JavaScript or console errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measures": {
+    "route": [
+      {
+        "night": 1,
+        "phase": "camp",
+        "seconds": 181,
+        "total": 22,
+        "kills": 22,
+        "bought": [],
+        "spent": 960,
+        "cash": 2006,
+        "minWall": 420,
+        "health": 100,
+        "cues": 0,
+        "report": {
+          "night": 1,
+          "spent": [
+            [
+              "Achats et préparation",
+              960
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              200
+            ],
+            [
+              "Neutralisations",
+              331
+            ],
+            [
+              "Primes d’exécution",
+              80
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 1055,
+          "totalRewards": 611,
+          "other": 0,
+          "opening": 2450,
+          "closing": 2006
+        }
+      },
+      {
+        "night": 2,
+        "phase": "camp",
+        "seconds": 191,
+        "total": 26,
+        "kills": 26,
+        "bought": [],
+        "spent": 0,
+        "cash": 2585,
+        "minWall": 420,
+        "health": 100,
+        "cues": 0,
+        "report": {
+          "night": 2,
+          "spent": [
+            [
+              "Achats et préparation",
+              0
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              220
+            ],
+            [
+              "Neutralisations",
+              374
+            ],
+            [
+              "Primes d’exécution",
+              80
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 95,
+          "totalRewards": 674,
+          "other": 0,
+          "opening": 2006,
+          "closing": 2585
+        }
+      },
+      {
+        "night": 3,
+        "phase": "camp",
+        "seconds": 199,
+        "total": 30,
+        "kills": 30,
+        "bought": [],
+        "spent": 320,
+        "cash": 3006,
+        "minWall": 420,
+        "health": 100,
+        "cues": 5,
+        "report": {
+          "night": 3,
+          "spent": [
+            [
+              "Achats et préparation",
+              320
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              240
+            ],
+            [
+              "Neutralisations",
+              516
+            ],
+            [
+              "Primes d’exécution",
+              80
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 415,
+          "totalRewards": 836,
+          "other": 0,
+          "opening": 2585,
+          "closing": 3006
+        }
+      },
+      {
+        "night": 4,
+        "phase": "camp",
+        "seconds": 276,
+        "total": 35,
+        "kills": 35,
+        "bought": [],
+        "spent": 320,
+        "cash": 3678,
+        "minWall": 470,
+        "health": 100,
+        "cues": 193,
+        "report": {
+          "night": 4,
+          "spent": [
+            [
+              "Achats et préparation",
+              320
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              260
+            ],
+            [
+              "Neutralisations",
+              770
+            ],
+            [
+              "Primes d’exécution",
+              57
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 415,
+          "totalRewards": 1087,
+          "other": 0,
+          "opening": 3006,
+          "closing": 3678
+        }
+      },
+      {
+        "night": 5,
+        "phase": "camp",
+        "seconds": 287,
+        "total": 38,
+        "kills": 38,
+        "bought": [
+          "RÉPARER · 360 CR"
+        ],
+        "spent": 680,
+        "cash": 3921,
+        "minWall": 454,
+        "health": 100,
+        "cues": 19,
+        "report": {
+          "night": 5,
+          "spent": [
+            [
+              "Achats et préparation",
+              680
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              280
+            ],
+            [
+              "Neutralisations",
+              683
+            ],
+            [
+              "Primes d’exécution",
+              55
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 775,
+          "totalRewards": 1018,
+          "other": 0,
+          "opening": 3678,
+          "closing": 3921
+        }
+      },
+      {
+        "night": 6,
+        "phase": "camp",
+        "seconds": 299,
+        "total": 42,
+        "kills": 42,
+        "bought": [
+          "RÉPARER · 392 CR"
+        ],
+        "spent": 1032,
+        "cash": 3925,
+        "minWall": 452,
+        "health": 100,
+        "cues": 0,
+        "report": {
+          "night": 6,
+          "spent": [
+            [
+              "Achats et préparation",
+              1032
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              300
+            ],
+            [
+              "Neutralisations",
+              776
+            ],
+            [
+              "Primes d’exécution",
+              55
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 1127,
+          "totalRewards": 1131,
+          "other": 0,
+          "opening": 3921,
+          "closing": 3925
+        }
+      },
+      {
+        "night": 7,
+        "phase": "camp",
+        "seconds": 282,
+        "total": 46,
+        "kills": 46,
+        "bought": [
+          "RÉPARER · 328 CR"
+        ],
+        "spent": 648,
+        "cash": 4415,
+        "minWall": 540,
+        "health": 100,
+        "cues": 18,
+        "report": {
+          "night": 7,
+          "spent": [
+            [
+              "Achats et préparation",
+              648
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              320
+            ],
+            [
+              "Neutralisations",
+              833
+            ],
+            [
+              "Primes d’exécution",
+              80
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 743,
+          "totalRewards": 1233,
+          "other": 0,
+          "opening": 3925,
+          "closing": 4415
+        }
+      },
+      {
+        "night": 8,
+        "phase": "camp",
+        "seconds": 292,
+        "total": 51,
+        "kills": 51,
+        "bought": [],
+        "spent": 640,
+        "cash": 5320,
+        "minWall": 540,
+        "health": 100,
+        "cues": 239,
+        "report": {
+          "night": 8,
+          "spent": [
+            [
+              "Achats et préparation",
+              640
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              340
+            ],
+            [
+              "Neutralisations",
+              1220
+            ],
+            [
+              "Primes d’exécution",
+              80
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 735,
+          "totalRewards": 1640,
+          "other": 0,
+          "opening": 4415,
+          "closing": 5320
+        }
+      },
+      {
+        "night": 9,
+        "phase": "camp",
+        "seconds": 304,
+        "total": 54,
+        "kills": 54,
+        "bought": [],
+        "spent": 640,
+        "cash": 6054,
+        "minWall": 540,
+        "health": 100,
+        "cues": 23,
+        "report": {
+          "night": 9,
+          "spent": [
+            [
+              "Achats et préparation",
+              640
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              360
+            ],
+            [
+              "Neutralisations",
+              1029
+            ],
+            [
+              "Primes d’exécution",
+              80
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 735,
+          "totalRewards": 1469,
+          "other": 0,
+          "opening": 5320,
+          "closing": 6054
+        }
+      },
+      {
+        "night": 10,
+        "phase": "camp",
+        "seconds": 424,
+        "total": 58,
+        "kills": 58,
+        "bought": [],
+        "spent": 640,
+        "cash": 6816,
+        "minWall": 340,
+        "health": 100,
+        "cues": 10,
+        "report": {
+          "night": 10,
+          "spent": [
+            [
+              "Achats et préparation",
+              640
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              380
+            ],
+            [
+              "Neutralisations",
+              1082
+            ],
+            [
+              "Primes d’exécution",
+              35
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 735,
+          "totalRewards": 1497,
+          "other": 0,
+          "opening": 6054,
+          "closing": 6816
+        }
+      },
+      {
+        "night": 11,
+        "phase": "camp",
+        "seconds": 439,
+        "total": 62,
+        "kills": 62,
+        "bought": [
+          "RÉPARER · 840 CR"
+        ],
+        "spent": 1800,
+        "cash": 6601,
+        "minWall": 312,
+        "health": 100,
+        "cues": 83,
+        "report": {
+          "night": 11,
+          "spent": [
+            [
+              "Achats et préparation",
+              1800
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              400
+            ],
+            [
+              "Neutralisations",
+              1248
+            ],
+            [
+              "Primes d’exécution",
+              32
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 1895,
+          "totalRewards": 1680,
+          "other": 0,
+          "opening": 6816,
+          "closing": 6601
+        }
+      },
+      {
+        "night": 12,
+        "phase": "highwayEnding",
+        "seconds": 452,
+        "total": 67,
+        "kills": 67,
+        "bought": [
+          "RÉPARER · 896 CR"
+        ],
+        "spent": 1536,
+        "cash": 6930,
+        "minWall": 312,
+        "health": 100,
+        "cues": 396,
+        "report": {
+          "night": 12,
+          "spent": [
+            [
+              "Achats et préparation",
+              1536
+            ],
+            [
+              "Frais des défenseurs",
+              95
+            ]
+          ],
+          "rewards": [
+            [
+              "Prime de défense",
+              420
+            ],
+            [
+              "Neutralisations",
+              1508
+            ],
+            [
+              "Primes d’exécution",
+              32
+            ],
+            [
+              "Contrat",
+              0
+            ],
+            [
+              "Évacuation risquée",
+              0
+            ],
+            [
+              "Objectif secondaire",
+              0
+            ],
+            [
+              "Fouille",
+              0
+            ]
+          ],
+          "totalSpent": 1631,
+          "totalRewards": 1960,
+          "other": 0,
+          "opening": 6601,
+          "closing": 6930
+        }
+      }
+    ]
+  }
+}

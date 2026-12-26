@@ -1,6 +1,6 @@
 /* 0.45.0 — The embedded painted poses now serve every camera and every infected family.
    Hit shapes, positions and signals stay in the engine; only the body picture changes. */
-const DL450Actors={cache:new Map(),site:'',limit:28,draws:{sprite:0,fallback:0},lod:[0,0,0]};
+const DL450Actors={cache:new Map(),site:'',limit:40,draws:{sprite:0,fallback:0},lod:[0,0,0]};
 // [atlas, tint strength, options]. The tint is each enemy's own identity colour from ENEMIES.
 const DL450_BODY={
  alpha:['brute',.30],ram:['brute',.16,{plate:1}],iron:['shield',.34],mortar:['bomber',.32],conductor:['screamer',.34],chainwarden:['brute',.42],
@@ -16,16 +16,16 @@ const DL450_BODY={
 for(const id of ['foreman','demolisher'])DL450_BODY[id]=['@'+id,0];
 function dl450Body(type){return DL450_BODY[type]||(V24_ART_DATA.actors[type]?[type,0]:null);}
 // Three texture levels per type, built on first appearance and released with the site.
-function dl450Atlas(type,level){
+function dl450Atlas(type,level,flip=false){
  const site=siteFor().id;if(DL450Actors.site!==site){DL450Actors.site=site;DL450Actors.cache.clear();}
- const key=type+'|'+level,hit=DL450Actors.cache.get(key);if(hit){DL450Actors.cache.delete(key);DL450Actors.cache.set(key,hit);return hit;}
+ const lit=!!DL450_TIERS[dl450Tier()]?.light&&!DL450.failed,key=[type,level,lit?currentView()+flip:''].join('|'),hit=DL450Actors.cache.get(key);if(hit){DL450Actors.cache.delete(key);DL450Actors.cache.set(key,hit);return hit;}
  const [atlas,strength]=dl450Body(type),asset=atlas[0]==='@'?'v26-boss-'+atlas.slice(1):V24_ART_DATA.actors[atlas]?.asset,im=asset&&v24Image(asset);if(!im)return null;
  const k=[1,.5,.25][level],w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas'),e=document.createElement('canvas');c.width=e.width=w;c.height=e.height=h;
  const g=c.getContext('2d'),r=e.getContext('2d');g.imageSmoothingQuality=r.imageSmoothingQuality='high';g.drawImage(im,0,0,w,h);
  // Lift shadow detail, then add the family tint and a cold moon rim cut from the real silhouette.
  g.globalCompositeOperation='lighter';g.globalAlpha=.42;g.drawImage(im,0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-atop';
  if(strength){g.globalAlpha=strength;g.fillStyle=ENEMIES[type].color;g.fillRect(0,0,w,h);g.globalCompositeOperation='multiply';g.globalAlpha=.55;g.drawImage(c,0,0);g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(im,0,0,w,h);g.globalCompositeOperation='source-atop';}
- const d=Math.max(1,Math.round(5*k));r.drawImage(im,0,0,w,h);r.globalCompositeOperation='destination-out';r.drawImage(im,-d,d,w,h);r.globalCompositeOperation='source-in';r.fillStyle='#b9d2dc';r.fillRect(0,0,w,h);g.globalAlpha=.5;g.drawImage(e,0,0);g.globalAlpha=1;
+ const d=Math.max(1,Math.round(5*k));r.drawImage(im,0,0,w,h);r.globalCompositeOperation='destination-out';r.drawImage(im,-d,d,w,h);r.globalCompositeOperation='source-in';r.fillStyle='#b9d2dc';r.fillRect(0,0,w,h);g.globalAlpha=lit?.26:.5;g.drawImage(e,0,0);g.globalAlpha=1;if(lit)dl470Skin(c,level,flip);
  DL450Actors.cache.set(key,c);while(DL450Actors.cache.size>DL450Actors.limit)DL450Actors.cache.delete(DL450Actors.cache.keys().next().value);return c;
 }
 function dl450Lod(px){const n=px*(v20Perf?.renderScale||1),l=n>300?0:n>120?1:2;DL450Actors.lod[l]++;return l;}
@@ -37,7 +37,7 @@ function dl450DrawBody(z,p,depth){
  let im,sx=0,sy=0,cw,ch,scale,ax,ay;
  if(boss){im=v24Image('v26-boss-'+atlas.slice(1));if(!im)return false;cw=im.width;ch=im.height;scale=96*s/ch;ax=cw/2;ay=ch;}
  else{const a=v24ActorFrame({...z,type:atlas});if(!a)return false;[cw,ch]=a.cell;scale=(V24_ART_DATA.actors[z.type]||atlas!=='crawler'?(atlas==='crawler'?32:80):32)*s/(a.baseline-a.head[1]);ax=a.head[0];ay=a.baseline;sx=a.index%4*cw;sy=Math.floor(a.index/4)*ch;}
- const level=dl450Lod(ch*scale),art=dl450Atlas(z.type,level);if(!art)return false;const k=[1,.5,.25][level];
+ const level=dl450Lod(ch*scale),turned=depth?(p.x<720)!==rear:currentView()==='left',art=dl450Atlas(z.type,level,turned);if(!art)return false;const k=[1,.5,.25][level];
  // Depth cameras see the march at an angle: foreshortened, turned toward its own lane.
  const flip=depth?(p.x<720)!==rear:false,squeeze=depth?.84:1;
  ctx.save();ctx.translate(p.x,p.feet);
@@ -46,8 +46,10 @@ function dl450DrawBody(z,p,depth){
  if(opt.wings)dl450Wings(z,opt.wings,s);
  if(water){ctx.beginPath();ctx.rect(-400*s,-400*s,800*s,383*s);ctx.clip();ctx.translate(0,Math.sin((data.settings.motion===false?0:worldTime)*1.7+z.id)*2.2*s);}
  ctx.scale(flip?-squeeze:squeeze,1);ctx.imageSmoothingQuality='high';const X=-ax*scale,Y=-ay*scale,DW=cw*scale,DH=ch*scale;
+ const wet=DL450_TIERS[dl450Tier()]?.light&&!opt.wings?water?.55:dl450Climate().wet*.42:0;if(wet>.05)dl470Mirror(art,[sx*k,sy*k,cw*k,ch*k],[X,Y,DW,DH],wet);
  if(!opt.wings&&!water)dl460Shadow(z.type,[sx,sy,cw,ch],[X,Y,DW,DH]);
  ctx.drawImage(art,sx*k,sy*k,cw*k,ch*k,X,Y,DW,DH);
+ if(dl470Chilled(z)){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.22;ctx.drawImage(art,sx*k,sy*k,cw*k,ch*k,X,Y,DW,DH);ctx.restore();ctx.save();ctx.strokeStyle='#c4f3ff';ctx.lineWidth=1.6*s;ctx.globalAlpha=.8;ctx.beginPath();ctx.ellipse(0,0,26*s,6*s,0,0,7);ctx.stroke();ctx.restore();}
  if(z.hit>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(.5,z.hit*3)*(.4+.6*dl442FlashOpacity());ctx.drawImage(art,sx*k,sy*k,cw*k,ch*k,X,Y,DW,DH);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}
  ctx.restore();
  if(water){const y=p.feet-17*s;ctx.save();ctx.strokeStyle='#d5e9e6aa';ctx.lineWidth=Math.max(1,1.7*s);ctx.beginPath();ctx.ellipse(p.x,y,(boss?48:24)*s,(boss?8:4.6)*s,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#d5e9e645';ctx.beginPath();ctx.ellipse(p.x,y+2*s,(boss?66:35)*s,(boss?12:7.5)*s,0,.2,Math.PI*1.1);ctx.stroke();ctx.restore();}
@@ -64,8 +66,8 @@ function dl450Signals(z,p,prior){const s=p.size,top=p.head-20*s;ctx.save();ctx.b
 function dl450Paintable(z){return z&&!z.dead&&v24Enabled()&&data.settings.artCreatures!==false&&v26ActorsEnabled()&&data.settings.performanceMode!=='ultra'&&!z.engagement?.collapsed&&!['metroWorm','airLeviathan'].includes(z.type)&&!!dl450Body(z.type);}
 const dl450SidePrior=drawZombie;
 drawZombie=function(z,ghost=false){
- // Profile types with their own atlas keep their existing pass.
- if(ghost||!dl450Paintable(z)||isDepth()||V24_ART_DATA.actors[z.type]||['foreman','demolisher'].includes(z.type)||dl401Dark()&&!darkEnemyLit(z))return dl450SidePrior(z,ghost);
+ // Types with their own profile atlas join the lit pass on the levels that have one; bosses keep their staged poses.
+ if(ghost||!dl450Paintable(z)||isDepth()||V24_ART_DATA.actors[z.type]&&!DL450_TIERS[dl450Tier()]?.light||['foreman','demolisher'].includes(z.type)||dl401Dark()&&!darkEnemyLit(z))return dl450SidePrior(z,ghost);
  if(z.x<-160||z.x>W+160)return;const p={x:z.x,feet:z.feet,size:z.size,scale:1,head:z.feet-frontHead(z)*z.size,body:z.feet-frontBody(z)*z.size};
  if(!dl450DrawBody(z,p,false)){DL450Actors.draws.fallback++;return dl450SidePrior(z,ghost);}
  dl450Signals(z,p,()=>dl450SidePrior(z,ghost));

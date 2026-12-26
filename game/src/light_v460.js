@@ -5,25 +5,26 @@ const DL460_LIT=`
 uniform sampler3D uNoise;uniform vec3 uKey,uKeyC,uSkyC,uGroundC;uniform vec4 uLp[8];uniform vec3 uLc[8];uniform float uLn,uT;uniform vec2 uRes;out vec4 o;
 float lum(vec3 c){return dot(c,vec3(.30,.59,.11));}`;
 DL450_FS.relief=`#version 300 es
-precision highp float;precision highp sampler3D;uniform sampler2D uLayer;uniform float uMetal,uAng,uDet;uniform vec2 uOrg;${DL460_LIT}
+precision highp float;precision highp sampler3D;uniform sampler2D uLayer;uniform float uMetal,uAng,uDet,uCaus;uniform vec2 uOrg;${DL460_LIT}${DL470_CAUSTIC}
 // Height = rounded silhouette (alpha mips) + painted steps (luminance): flat vector parts become machined volumes.
 float ht(vec2 u,float s){float a=textureLod(uLayer,u,1.).a*.8+textureLod(uLayer,u,2.6).a*1.5+textureLod(uLayer,u,4.)  .a*2.4;vec4 c=textureLod(uLayer,u,.7);return a*s+lum(c.rgb)*uDet;}
 void main(){vec2 u=gl_FragCoord.xy/uRes,e=1.4/uRes;vec4 c=texture(uLayer,u);if(c.a<.01){o=vec4(0.);return;}
- vec3 al=c.rgb/c.a;al=mix(al,lum(al)*vec3(1.02,1.,.97),.45*step(.6,uMetal));vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*1440./uRes.x;vec2 q=p-uOrg;float ca=cos(uAng),sa=sin(uAng);q=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);
+ vec3 al=c.rgb/c.a;float gun=step(.6,uMetal),cloth=gun*smoothstep(.012,.05,al.g-max(al.r,al.b)),mt=uMetal*(1.-cloth*.92);al=mix(al,lum(al)*vec3(1.02,1.,.97),.22*gun*(1.-cloth));vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*1440./uRes.x;vec2 q=p-uOrg;float ca=cos(uAng),sa=sin(uAng);q=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);
  vec2 g=vec2(ht(u+vec2(e.x,0.),2.2)-ht(u-vec2(e.x,0.),2.2),ht(u+vec2(0.,e.y),2.2)-ht(u-vec2(0.,e.y),2.2));
  float grain=texture(uNoise,vec3(q*.021,.3)).a-.5,brush=texture(uNoise,vec3(q.x*.012,q.y*.11,.6)).a-.5,blot=texture(uNoise,vec3(q*.0045,.8)).r;
- g+=vec2(grain,brush)*mix(.35,.16,uMetal);vec3 N=normalize(vec3(-g*1.5,1.));
+ g+=vec2(grain,brush)*mix(.35,.16,mt);vec3 N=normalize(vec3(-g*1.5,1.));
  float wide=lum(textureLod(uLayer,u,3.5).rgb)/max(textureLod(uLayer,u,3.5).a,.05),l=lum(al);
  float cav=clamp(1.+(l-wide)*.9,.62,1.12),edge=smoothstep(.10,.42,length(g))*step(.0,g.y*uKey.y+g.x*uKey.x-0.02);
  vec3 base=mix(al,al*vec3(.93,.99,1.03)*(.62+.72*blot),.75);base=mix(base,base*.55+vec3(.10,.075,.05)*blot,smoothstep(.62,.86,blot)*.5);
- float rough=mix(.72,.34,uMetal)+grain*.25;float pw=2./(rough*rough*rough+.02);
+ float rough=mix(.72,.34,mt)+grain*.25;float pw=2./(rough*rough*rough+.02);
  vec3 V=vec3(0.,0.,1.),H=normalize(uKey+V);float nl=max(dot(N,uKey),0.);
- vec3 F0=mix(vec3(.04),base*1.5+.12,uMetal);
+ vec3 F0=mix(vec3(.04),base*1.5+.12,mt),Fr=F0+(1.-F0)*pow(1.-clamp(N.z,0.,1.),4.)*(1.-rough*.75);
  vec3 R=reflect(-V,N);vec3 env=mix(uGroundC,uSkyC,smoothstep(-.35,.55,R.y))+uKeyC*.35*pow(max(dot(R,uKey),0.),6.);
- vec3 lit=base*(1.-.55*uMetal)*(mix(uGroundC,uSkyC,N.y*.5+.5)*1.15+.34+uKeyC*nl*1.15);
- lit+=env*F0*(.55+.9*pow(1.-N.z,2.));lit+=uKeyC*F0*pow(max(dot(N,H),0.),pw)*(pw*.05+.6)*nl;
- lit+=base*(.6+uMetal)*edge*.55*(.4+blot);
+ vec3 lit=base*(1.-.48*mt)*(mix(uGroundC,uSkyC,N.y*.5+.5)*1.15+.34+.24*gun+uKeyC*nl*1.15);
+ lit+=env*(F0*.55+Fr*.60);lit+=uKeyC*F0*pow(max(dot(N,H),0.),pw)*(pw*.05+.6)*nl;
+ lit+=base*(.6+mt)*edge*.55*(.4+blot);
  for(int i=0;i<8;i++){if(float(i)>=uLn)break;vec3 d=vec3(uLp[i].x-p.x,p.y-uLp[i].y,uLp[i].w);float r=length(d),w=max(1.-r/uLp[i].z,0.);w*=w;vec3 D=d/r;float n=max(dot(N,D),0.);lit+=uLc[i]*w*.55*(base*n*1.8+F0*pow(max(dot(N,normalize(D+V)),0.),pw)*1.6);}
+ if(uCaus>0.)lit+=base*vec3(.75,1.25,1.15)*caustic(p*.011,uT*.8)*uCaus;
  lit*=cav;o=vec4(clamp(mix(al,lit,.9),0.,1.)*c.a,c.a);}`;
 // Halos and moon shafts are smooth: a small pass gathers them once, the full-size pass reads them back in one fetch.
 DL450_FS.glow=`#version 300 es
@@ -33,6 +34,8 @@ void main(){vec2 u=gl_FragCoord.xy/uRes;vec3 c=cone(u,1.)*.14+cone(u,2.)*.18+con
  if(uRay.z>0.){vec2 s=u,st=(uRay.xy-u)/20.;float d=1.;for(int i=0;i<20;i++){s+=st;a+=dot(textureLod(uLight,s,1.5).rgb,vec3(.33))*d;d*=.93;}a/=20.;}o=vec4(c*.5,a);}`;
 DL450_FS.final=`#version 300 es
 precision highp float;precision highp sampler3D;uniform sampler2D uScene,uGlow2;uniform vec3 uRay,uLow,uHigh;uniform float uGain,uDark,uWetS,uRelief,uGrain,uLens;${DL460_LIT}
+// Narkowicz fit of the ACES curve, with a small lift so the night keeps its contacts.
+vec3 aces(vec3 x){x=pow(max(x,0.),vec3(2.2))*.74+.0075;return pow(clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.),vec3(1./2.2));}
 float L(vec2 u,float l){return lum(textureLod(uScene,u,l).rgb);}
 void main(){vec2 u=gl_FragCoord.xy/uRes,px=1./uRes;vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*1440./uRes.x;
  vec2 c0=u-.5;float r2=dot(c0,c0);vec3 a=texture(uScene,u).rgb;
@@ -44,7 +47,7 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,px=1./uRes;vec2 p=vec2(gl_FragCoord.x,uR
  sum=sum/(1.+sum*.35);col+=(a+.03)*sum*1.9+sp*(.05+.35*uWetS)*smoothstep(.02,.35,l0);
  vec4 gl0=texture(uGlow2,u);vec3 far=gl0.rgb*2.;col+=(far*(a*2.1+.05))*uGain+(a*.35+.65)*vec3(.80,.90,1.)*gl0.a*uRay.z*(1.-uDark*.6);
  // Filmic shoulder, then a split-tone per route. Contrast is lower in the blackout so contacts stay legible.
- float l=lum(col);col=max(vec3(0.),mix(vec3(l),col,1.10));vec3 sc=clamp(col,0.,1.);col=mix(col,sc*sc*(3.-2.*sc),.24*(1.-uDark));col=mix(col,1.-exp(-col*1.7),smoothstep(.55,1.2,l)*.75);
+ float l=lum(col);col=max(vec3(0.),mix(vec3(l),col,1.12));vec3 film=aces(mix(col,vec3(l),smoothstep(.9,2.4,l)*.55));col=mix(film,min(col,vec3(1.)),.45*uDark);
  col*=mix(uLow,uHigh,smoothstep(.04,.62,l));col*=1.-smoothstep(.16,.62,r2)*.38;
  float n=fract(52.98*fract(dot(gl_FragCoord.xy+floor(uT*24.)*vec2(5.6,3.3),vec2(.0671,.00584))))-.5;col+=n*uGrain*(1.-.6*l);
  o=vec4(clamp(col,0.,1.),1.);}`;
@@ -82,7 +85,7 @@ function dl460Upload(slot,source){
 // Called by dl450Material with its finished layer; false keeps the 2D finish.
 function dl460Relief(layer,{texture='cargo-metal',gun=false}={}){
  return dl450Guard(tier=>{if(!tier.light)return false;const climate=dl450Climate(),t=dl460Upload('layer',layer),pose=gun?window.DL35Weapon?.state?.lastPose:null;dl460Gather();
-  dl450Draw('relief',layer.width,layer.height,{...dl460Lit(climate).u,...(gun?{}:{uLn:0}),uLayer:{tex:t.tex},uMetal:/wood/.test(texture)?0:/concrete/.test(texture)?.05:gun?.7:.45,uOrg:pose?[pose.anchorX,pose.anchorY]:[0,0],uAng:pose?.angle||0,uDet:gun?2.2:.9});
+  dl450Draw('relief',layer.width,layer.height,{...dl460Lit(climate).u,...(gun?{}:{uLn:0}),uLayer:{tex:t.tex},uMetal:/wood/.test(texture)?0:/concrete/.test(texture)?.05:gun?.7:.45,uOrg:pose?[pose.anchorX,pose.anchorY]:[0,0],uAng:pose?.angle||0,uDet:gun?2.2:.9,uCaus:climate.family==='water'||climate.id==='metroFlood'?gun?.10:.38:0});
   DL460.counts.relief++;});
 }
 // Replaces the additive low-resolution light with one complete image pass at the game resolution.
@@ -92,7 +95,7 @@ dl450Light=function(){
   const gl=DL450.gl,w=canvas.width,h=canvas.height,lw=tier.light,lh=Math.round(lw*H/W),climate=dl450Climate(),dark=dl401Dark();
   dl460Gather();const lit=dl460Lit(climate),scene=dl460Upload('full',canvas);
   if(!DL450.lightFbo||DL450.lightFbo.w!==lw||DL460.lightGl!==gl){if(DL460.lightGl===gl){dl450Free(DL450.lightFbo);dl450Free(DL460.glow);}DL460.glow=dl450Target(gl,lw,lh);DL450.lightFbo=dl450Target(gl,lw,lh,true);DL460.lightGl=gl;}
-  dl450Draw('bright',lw,lh,{uScene:{tex:scene.tex}},DL450.lightFbo.fbo);gl.bindTexture(gl.TEXTURE_2D,DL450.lightFbo.tex);gl.generateMipmap(gl.TEXTURE_2D);
+  const emit=dl470Emissive(lw,lh);dl450Draw('bright',lw,lh,{uScene:{tex:scene.tex},uEmit:{tex:emit.tex},uEmis:1},DL450.lightFbo.fbo);gl.bindTexture(gl.TEXTURE_2D,DL450.lightFbo.tex);gl.generateMipmap(gl.TEXTURE_2D);
   const sky=DL450.lastSky,ray=climate.open&&sky&&lit.vz>.12&&!climate.storm?[(720+lit.vx/lit.vz*900)/W,1-(sky.horizon-Math.tan(.30)/Math.max(.2,lit.vz)*900)/H,.55]:[0,0,0];ray[1]=Math.min(ray[1],1.05);
   dl450Draw('glow',lw,lh,{uLight:{tex:DL450.lightFbo.tex},uRay:ray},DL460.glow.fbo);
   const [low,high]=DL460_GRADE[climate.family]||DL460_GRADE.land;

@@ -1,0 +1,332 @@
+{
+  "part": "arsenal",
+  "passed": 11,
+  "total": 11,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "Every weapon has its own painted silhouette and icon",
+      "ok": true,
+      "detail": {
+        "looks": [],
+        "n": 53,
+        "thumbs": 53
+      }
+    },
+    {
+      "name": "The eight added weapons are bought at the displayed price with one magazine",
+      "ok": true,
+      "detail": [
+        {
+          "id": "autoPistol",
+          "price": 540,
+          "paid": 540,
+          "mag": 20,
+          "full": 20
+        },
+        {
+          "id": "cryoProjector",
+          "price": 1240,
+          "paid": 1240,
+          "mag": 56,
+          "full": 56
+        },
+        {
+          "id": "sawThrower",
+          "price": 1320,
+          "paid": 1320,
+          "mag": 5,
+          "full": 5
+        },
+        {
+          "id": "dragonShotgun",
+          "price": 1420,
+          "paid": 1420,
+          "mag": 6,
+          "full": 6
+        },
+        {
+          "id": "teslaProjector",
+          "price": 1620,
+          "paid": 1620,
+          "mag": 14,
+          "full": 14
+        },
+        {
+          "id": "rotaryMachine",
+          "price": 2280,
+          "paid": 2280,
+          "mag": 120,
+          "full": 120
+        },
+        {
+          "id": "plasmaLauncher",
+          "price": 2360,
+          "paid": 2360,
+          "mag": 8,
+          "full": 8
+        },
+        {
+          "id": "railSniper",
+          "price": 2950,
+          "paid": 2950,
+          "mag": 2,
+          "full": 2
+        }
+      ]
+    },
+    {
+      "name": "Finishes: free, earned and locked ones follow their rule and never touch money or stock",
+      "ok": true,
+      "detail": {
+        "locked": true,
+        "unknown": true,
+        "free": true,
+        "earned": true,
+        "stock": true,
+        "unearned": true,
+        "distinct": true
+      }
+    },
+    {
+      "name": "A finish survives a page reload",
+      "ok": true,
+      "detail": "magma"
+    },
+    {
+      "name": "Tesla arcs to two neighbours for half damage and stops there",
+      "ok": true,
+      "detail": [
+        {
+          "lost": 44,
+          "burn": false,
+          "chill": false
+        },
+        {
+          "lost": 22,
+          "burn": false,
+          "chill": false
+        },
+        {
+          "lost": 0,
+          "burn": false,
+          "chill": false
+        },
+        {
+          "lost": 0,
+          "burn": false,
+          "chill": false
+        }
+      ]
+    },
+    {
+      "name": "Dragon rounds ignite, the cryogenic jet slows, ordinary rounds do neither",
+      "ok": true,
+      "detail": {
+        "tesla": [
+          {
+            "lost": 44,
+            "burn": false,
+            "chill": false
+          },
+          {
+            "lost": 22,
+            "burn": false,
+            "chill": false
+          },
+          {
+            "lost": 0,
+            "burn": false,
+            "chill": false
+          },
+          {
+            "lost": 0,
+            "burn": false,
+            "chill": false
+          }
+        ],
+        "dragon": [
+          {
+            "lost": 111.64999999999998,
+            "burn": true,
+            "chill": false
+          }
+        ],
+        "cryo": [
+          {
+            "lost": 13,
+            "burn": false,
+            "chill": true
+          }
+        ],
+        "assault": [
+          {
+            "lost": 30,
+            "burn": false,
+            "chill": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "High and medium build ground relief, lit bodies, soft shadows, reflections and an emissive mask",
+      "ok": true,
+      "detail": {
+        "passes": [
+          "noise",
+          "sky",
+          "water",
+          "front",
+          "bright",
+          "light",
+          "relief",
+          "glow",
+          "final",
+          "effects",
+          "terrain",
+          "actor"
+        ],
+        "high": {
+          "terrain": 3,
+          "actor": 8,
+          "mirror": 11,
+          "soft": 2,
+          "emit": 3,
+          "colours": 5000,
+          "view": true
+        },
+        "medium": {
+          "terrain": 3,
+          "actor": 2,
+          "mirror": 12,
+          "soft": 0,
+          "emit": 3,
+          "colours": 5000,
+          "view": true
+        },
+        "low": {
+          "terrain": 0,
+          "actor": 0,
+          "mirror": 0,
+          "soft": 0,
+          "emit": 0,
+          "colours": 5000,
+          "view": true
+        },
+        "off": {
+          "terrain": 0,
+          "actor": 0,
+          "mirror": 0,
+          "soft": 0,
+          "emit": 0,
+          "colours": 2761,
+          "view": true
+        },
+        "same": {
+          "high": true,
+          "off": true
+        }
+      }
+    },
+    {
+      "name": "Low and off skip those passes and still draw the game",
+      "ok": true,
+      "detail": {
+        "passes": [
+          "noise",
+          "sky",
+          "water",
+          "front",
+          "bright",
+          "light",
+          "relief",
+          "glow",
+          "final",
+          "effects",
+          "terrain",
+          "actor"
+        ],
+        "high": {
+          "terrain": 3,
+          "actor": 8,
+          "mirror": 11,
+          "soft": 2,
+          "emit": 3,
+          "colours": 5000,
+          "view": true
+        },
+        "medium": {
+          "terrain": 3,
+          "actor": 2,
+          "mirror": 12,
+          "soft": 0,
+          "emit": 3,
+          "colours": 5000,
+          "view": true
+        },
+        "low": {
+          "terrain": 0,
+          "actor": 0,
+          "mirror": 0,
+          "soft": 0,
+          "emit": 0,
+          "colours": 5000,
+          "view": true
+        },
+        "off": {
+          "terrain": 0,
+          "actor": 0,
+          "mirror": 0,
+          "soft": 0,
+          "emit": 0,
+          "colours": 2761,
+          "view": true
+        },
+        "same": {
+          "high": true,
+          "off": true
+        }
+      }
+    },
+    {
+      "name": "Surface maps never write to the fight",
+      "ok": true,
+      "detail": {
+        "high": true,
+        "off": true
+      }
+    },
+    {
+      "name": "Scenery is painted at departure: opening another view adds at most small pieces",
+      "ok": true,
+      "detail": {
+        "campaign": {
+          "at": 20,
+          "view": "front",
+          "late": 0
+        },
+        "tower": {
+          "at": 29,
+          "view": "left",
+          "late": 0
+        },
+        "metro": {
+          "at": 39,
+          "view": "left",
+          "late": 0
+        },
+        "highway": {
+          "at": 44,
+          "view": "left",
+          "late": 0
+        }
+      }
+    },
+    {
+      "name": "No JavaScript or console errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measures": {}
+}

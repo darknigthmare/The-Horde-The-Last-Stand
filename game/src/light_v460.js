@@ -3,13 +3,15 @@
 const DL460={full:null,layer:null,puffs:[],lights:[],seen:new WeakSet(),atlas:null,atlasFor:null,pines:new Map(),counts:{final:0,relief:0,fire:0,smoke:0,casing:0,shadow:0,pine:0},space:null};
 const DL460_LIT=`
 uniform sampler3D uNoise;uniform vec3 uKey,uKeyC,uSkyC,uGroundC;uniform vec4 uLp[8];uniform vec3 uLc[8];uniform float uLn,uT;uniform vec2 uRes;out vec4 o;
-float lum(vec3 c){return dot(c,vec3(.30,.59,.11));}`;
+float lum(vec3 c){return dot(c,vec3(.30,.59,.11));}
+// Albedo: the painted light is the broad part of the luminance; dividing it out leaves the material colour.
+vec3 albedo(vec3 c,vec3 near,vec3 mean,float k){float e=pow(clamp((lum(mean)+.05)/(lum(near)+.05),.35,2.6),k);c*=clamp(e,.78,1.38);return max(vec3(0.),mix(vec3(lum(c)),c,1.+.22*k));}`;
 DL450_FS.relief=`#version 300 es
 precision highp float;precision highp sampler3D;uniform sampler2D uLayer;uniform float uMetal,uAng,uDet,uCaus;uniform vec2 uOrg;${DL460_LIT}${DL470_CAUSTIC}
 // Height = rounded silhouette (alpha mips) + painted steps (luminance): flat vector parts become machined volumes.
 float ht(vec2 u,float s){float a=textureLod(uLayer,u,1.).a*.8+textureLod(uLayer,u,2.6).a*1.5+textureLod(uLayer,u,4.)  .a*2.4;vec4 c=textureLod(uLayer,u,.7);return a*s+lum(c.rgb)*uDet;}
 void main(){vec2 u=gl_FragCoord.xy/uRes,e=1.4/uRes;vec4 c=texture(uLayer,u);if(c.a<.01){o=vec4(0.);return;}
- vec3 al=c.rgb/c.a;float gun=step(.6,uMetal),cloth=gun*smoothstep(.012,.05,al.g-max(al.r,al.b)),mt=uMetal*(1.-cloth*.92);al=mix(al,lum(al)*vec3(1.02,1.,.97),.22*gun*(1.-cloth));vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*1440./uRes.x;vec2 q=p-uOrg;float ca=cos(uAng),sa=sin(uAng);q=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);
+ vec4 na=textureLod(uLayer,u,4.5),me=textureLod(uLayer,u,8.);vec3 al=albedo(c.rgb/c.a,na.rgb/max(na.a,.05),me.rgb/max(me.a,.05),.38);float gun=step(.6,uMetal),cloth=gun*smoothstep(.012,.05,al.g-max(al.r,al.b)),mt=uMetal*(1.-cloth*.92);al=mix(al,lum(al)*vec3(1.02,1.,.97),.22*gun*(1.-cloth));vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*1440./uRes.x;vec2 q=p-uOrg;float ca=cos(uAng),sa=sin(uAng);q=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);
  vec2 g=vec2(ht(u+vec2(e.x,0.),2.2)-ht(u-vec2(e.x,0.),2.2),ht(u+vec2(0.,e.y),2.2)-ht(u-vec2(0.,e.y),2.2));
  float grain=texture(uNoise,vec3(q*.021,.3)).a-.5,brush=texture(uNoise,vec3(q.x*.012,q.y*.11,.6)).a-.5,blot=texture(uNoise,vec3(q*.0045,.8)).r;
  g+=vec2(grain,brush)*mix(.35,.16,mt);vec3 N=normalize(vec3(-g*1.5,1.));
@@ -33,7 +35,7 @@ vec3 cone(vec2 u,float l){vec2 e=exp2(l)/vec2(textureSize(uLight,0));return .25*
 void main(){vec2 u=gl_FragCoord.xy/uRes;vec3 c=cone(u,1.)*.14+cone(u,2.)*.18+cone(u,3.)*.5+cone(u,4.)*.75+cone(u,5.)*.9+cone(u,6.)*.8;float a=0.;
  if(uRay.z>0.){vec2 s=u,st=(uRay.xy-u)/20.;float d=1.;for(int i=0;i<20;i++){s+=st;a+=dot(textureLod(uLight,s,1.5).rgb,vec3(.33))*d;d*=.93;}a/=20.;}o=vec4(c*.5,a);}`;
 DL450_FS.final=`#version 300 es
-precision highp float;precision highp sampler3D;uniform sampler2D uScene,uGlow2;uniform vec3 uRay,uLow,uHigh;uniform float uGain,uDark,uWetS,uRelief,uGrain,uLens;${DL460_LIT}
+precision highp float;precision highp sampler3D;uniform sampler2D uScene,uGlow2;uniform vec3 uRay,uLow,uHigh;uniform float uExpo,uGain,uDark,uWetS,uRelief,uGrain,uLens;${DL460_LIT}
 // Narkowicz fit of the ACES curve, with a small lift so the night keeps its contacts.
 vec3 aces(vec3 x){x=pow(max(x,0.),vec3(2.2))*.74+.0075;return pow(clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.),vec3(1./2.2));}
 float L(vec2 u,float l){return lum(textureLod(uScene,u,l).rgb);}
@@ -46,6 +48,8 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,px=1./uRes;vec2 p=vec2(gl_FragCoord.x,uR
  vec3 sum=vec3(0.),sp=vec3(0.);for(int i=0;i<8;i++){if(float(i)>=uLn)break;vec3 d=vec3(uLp[i].x-p.x,(p.y-uLp[i].y)*1.35,uLp[i].w);float r=length(d),q=max(1.-r/uLp[i].z,0.);q=q*q/(1.+r*r/(uLp[i].z*uLp[i].z*.10));vec3 D=d/r;sum+=uLc[i]*q*(.25+.75*max(dot(N,D),0.));sp+=uLc[i]*q*pow(max(dot(N,normalize(D+vec3(0.,0.,1.))),0.),26.);}
  sum=sum/(1.+sum*.35);col+=(a+.03)*sum*1.9+sp*(.05+.35*uWetS)*smoothstep(.02,.35,l0);
  vec4 gl0=texture(uGlow2,u);vec3 far=gl0.rgb*2.;col+=(far*(a*2.1+.05))*uGain+(a*.35+.65)*vec3(.80,.90,1.)*gl0.a*uRay.z*(1.-uDark*.6);
+ // Eye adaptation: the exposure follows the mean of the picture, within a third of a stop.
+ col*=mix(1.,clamp(pow(.17/max(L(u*0.+.5,9.),.02),.28),.90,1.16),uExpo);
  // Filmic shoulder, then a split-tone per route. Contrast is lower in the blackout so contacts stay legible.
  float l=lum(col);col=max(vec3(0.),mix(vec3(l),col,1.12));vec3 film=aces(mix(col,vec3(l),smoothstep(.9,2.4,l)*.55));col=mix(film,min(col,vec3(1.)),.45*uDark);
  col*=mix(uLow,uHigh,smoothstep(.04,.62,l));col*=1.-smoothstep(.16,.62,r2)*.38;
@@ -97,9 +101,11 @@ dl450Light=function(){
   if(!DL450.lightFbo||DL450.lightFbo.w!==lw||DL460.lightGl!==gl){if(DL460.lightGl===gl){dl450Free(DL450.lightFbo);dl450Free(DL460.glow);}DL460.glow=dl450Target(gl,lw,lh);DL450.lightFbo=dl450Target(gl,lw,lh,true);DL460.lightGl=gl;}
   const emit=dl470Emissive(lw,lh);dl450Draw('bright',lw,lh,{uScene:{tex:scene.tex},uEmit:{tex:emit.tex},uEmis:1},DL450.lightFbo.fbo);gl.bindTexture(gl.TEXTURE_2D,DL450.lightFbo.tex);gl.generateMipmap(gl.TEXTURE_2D);
   const sky=DL450.lastSky,ray=climate.open&&sky&&lit.vz>.12&&!climate.storm?[(720+lit.vx/lit.vz*900)/W,1-(sky.horizon-Math.tan(.30)/Math.max(.2,lit.vz)*900)/H,.55]:[0,0,0];ray[1]=Math.min(ray[1],1.05);
+  // Without a moon in frame, the strongest lamp casts the shafts.
+  const near=DL460.lights[0];if(!ray[2]&&near){ray[0]=near[0]/W;ray[1]=1-near[1]/H;ray[2]=.26*Math.min(1,near[4]);}
   dl450Draw('glow',lw,lh,{uLight:{tex:DL450.lightFbo.tex},uRay:ray},DL460.glow.fbo);
   const [low,high]=DL460_GRADE[climate.family]||DL460_GRADE.land;
-  dl450Draw('final',w,h,{...lit.u,uScene:{tex:scene.tex},uGlow2:{tex:DL460.glow.tex},uGain:(dark?.45:1)*(.55+.45*dl442FlashOpacity()),uRay:ray,uLow:low,uHigh:high,uDark:dark?1:0,uWetS:climate.wet||0,uRelief:dark?.35:.6,uGrain:data.settings.motion===false?0:.022,uLens:tier.sky>=1000?1:0});
+  dl450Draw('final',w,h,{...lit.u,uScene:{tex:scene.tex},uGlow2:{tex:DL460.glow.tex},uGain:(dark?.45:1)*(.55+.45*dl442FlashOpacity()),uRay:ray,uLow:low,uHigh:high,uDark:dark?1:0,uExpo:dark?0:1,uWetS:climate.wet||0,uRelief:dark?.35:.6,uGrain:data.settings.motion===false?0:.022,uLens:tier.sky>=1000?1:0});
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='copy';ctx.drawImage(DL450.surface,0,0);ctx.restore();DL450.counts.light++;DL460.counts.final++;
  });
 };

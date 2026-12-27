@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const option = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
 const html = path.resolve(option('--html', path.join(root, 'game/JOUER_DERNIERE_LIGNE.html')));
 const part = option('--part', 'all'), out = path.resolve(option('--out', path.join(root, 'artifacts/bible-0450')));
-if (!['all', 'atmosphere', 'bible', 'threats', 'lighting', 'arsenal', 'route'].includes(part)) throw new Error('Unknown --part');
+if (!['all', 'atmosphere', 'bible', 'threats', 'lighting', 'arsenal', 'particles', 'route'].includes(part)) throw new Error('Unknown --part');
 const checks = [], errors = [], measures = {};
 const check = (name, ok, detail = null) => { checks.push({ name, ok: !!ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : ' ' + JSON.stringify(detail)?.slice(0, 700)}`); };
 const ROUTES = { campaign: 'startNew', north: 'startNorth', metro: 'startMetro', air: 'startAir', highway: 'startHighway', water: 'startWater', tower: 'startTower', dark: 'startDark' };
@@ -304,9 +304,44 @@ async function arsenal() {
   await p2.context().close();
 }
 
+// 0.48.0: shadow map, scattered air, instanced particles.
+async function particles() {
+  const page = await open();
+  await page.waitForFunction(() => __DL.v24ArtStatus().settled);
+  const r = await page.evaluate(() => {
+    const L = __DL.lighting480, o = { tiers: {}, routes: {} }, diff = (a, b) => Object.fromEntries(Object.keys(b).filter(k => typeof b[k] === 'number').map(k => [k, b[k] - a[k]]));
+    const cover = ch => { const m = L.read('map'); let n = 0; for (let i = ch; i < m.d.length; i += 4) if (m.d[i] > 127) n++; return n; };
+    for (const t of ['high', 'medium', 'low', 'off']) { T.go('campaign', 3, 4); __DL.atmosphere450.force(t); T.view('right'); __DL.fire(); const w = T.world(), a = L.state(); __DL.render(); o.tiers[t] = { ...diff(a, L.state()), same: T.world() === w, error: L.state().error, colours: T.pixels().colours }; }
+    __DL.atmosphere450.force('medium');
+    for (const route of ['campaign', 'north', 'metro', 'air', 'highway', 'water', 'tower', 'dark']) { T.go(route, 4, 3); const a = L.state(); for (const v of ['front', 'right', 'left', 'rear']) { T.view(v); __DL.render(); } o.routes[route] = { ...diff(a, L.state()), error: L.state().error }; }
+    // The map holds one silhouette per visible body, on the side away from the moon, and nothing for an empty road.
+    T.go('campaign', 1, 1); T.view('right'); __DL.clearEnemies(); __DL.advance(.3); __DL.render(); o.empty = [cover(1), cover(3)];
+    T.put('walker', () => ({ x: 700, feet: 620, lane: 1 })); __DL.advance(.05); __DL.render(); o.moon = [cover(1), cover(3)];
+    __DL.setTimers({ cooldown: 0, reload: 0 }); __DL.setScreenAim(700, 560); __DL.fire(); __DL.render(); o.shot = [cover(1), cover(3)];
+    T.go('dark', 4, 1); T.view('right'); const D = c => { __DL.readState().run.dark.circuits.fill(c); __DL.setTimers({ flash: 0 }); T.put('walker', z => ({ x: 300, dark: { ...z.dark, mark: 0, revealed: 0 } })); const a = L.state().casters; __DL.render(); return L.state().casters - a; }; o.dark = { hidden: D(0), seen: D(100) };
+    return o;
+  });
+  const R = r.tiers;
+  check('High and medium cast a shadow map and draw instanced particles without a GPU error', ['high', 'medium'].every(t => R[t].map === 1 && R[t].stage === 1 && R[t].casters > 0 && R[t].drawn > 500 && R[t].error === 0 && R[t].colours > 150), R);
+  check('Hundreds of instances take a handful of draw calls', ['high', 'medium'].every(t => R[t].calls <= 24 && R[t].drawn / R[t].calls > 60), R);
+  check('Low and off skip the shadow map and the particles', ['low', 'off'].every(t => !R[t].map && !R[t].stage && !R[t].drawn && R[t].colours > 100), R);
+  check('Shadows, air and particles never write to the fight', Object.values(R).every(t => t.same), R);
+  check('Eight routes and four views run every pass that applies (no ground shadow over water or open sky) without a GPU error', Object.entries(r.routes).every(([k, v]) => v.error === 0 && v.drawn > 0 && (['water', 'air'].includes(k) ? v.stage === 0 && v.spray > 0 : v.stage === 4)), r.routes);
+  check('An empty road has no shadow, a body has one, a shot adds a second one', r.empty.every(v => v === 0) && r.moon[0] > 20 && r.moon[1] === 0 && r.shot[1] > 20, r);
+  check('Zone Noire: a hidden enemy casts no shadow that would reveal it', r.dark.hidden === 0 && r.dark.seen === 1, r.dark);
+  const air = await page.evaluate(() => { T.go('campaign', 14, 1); T.view('front'); __DL.render(); const m = __DL.lighting480.read('air'), at = (x, y) => m.d.slice((y * m.w + x) * 4, (y * m.w + x) * 4 + 3), n = __DL.lighting480.state().air; for (let i = 0; i < 5; i++) { __DL.advance(.1); __DL.render(); } return { zenith: at(64, 50), horizon: at(100, 2), moon: at(2, 20), away: at(120, 20), again: __DL.lighting480.state().air - n }; });
+  check('Scattered air: blue overhead, pale at the horizon, brighter toward the moon, computed once per weather', air.zenith[2] > air.zenith[0] * 1.2 && air.horizon[0] / air.horizon[2] > air.zenith[0] / air.zenith[2] && air.moon[0] > air.away[0] && air.again <= 1, air);
+  const calm = await page.evaluate(() => {
+    const L = __DL.lighting480, spray = () => { const a = L.state().spray; __DL.advance(.05); __DL.render(); return L.state().spray - a; }, o = {}; T.go('water', 4, 2); __DL.clearEnemies(); T.view('right'); __DL.advance(1.5); o.on = spray(); __DL.setSettings({ motion: false }); o.off = spray(); __DL.setSettings({ motion: true });
+    for (let i = 0; i < 90; i++) L.burst('hit', 500, 500, 620); o.cap = L.state().bursts; __DL.advance(1.4); __DL.render(); o.gone = L.state().bursts; return o;
+  });
+  check('Reduced motion stops the endless sprays; bursts are capped and expire', calm.on > 0 && calm.off === 0 && calm.cap <= 24 && calm.gone <= 6, calm);
+  await page.context().close();
+}
+
 (async () => {
   let fatal = null; browser = await chromium.launch({ args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'], ...(process.env.HORDE_BROWSER_EXECUTABLE ? { executablePath: process.env.HORDE_BROWSER_EXECUTABLE } : {}) });
-  try { for (const [name, run] of Object.entries({ atmosphere, bible, threats, lighting, arsenal, route })) if (part === 'all' || part === name) await run(); check('No JavaScript or console errors', !errors.length, errors); }
+  try { for (const [name, run] of Object.entries({ atmosphere, bible, threats, lighting, arsenal, particles, route })) if (part === 'all' || part === name) await run(); check('No JavaScript or console errors', !errors.length, errors); }
   catch (e) { fatal = e; console.error(e); }
   finally { await browser.close(); fs.mkdirSync(out, { recursive: true }); const passed = checks.filter(c => c.ok).length, file = path.join(out, `${part}.json`); fs.writeFileSync(file, JSON.stringify({ part, passed, total: checks.length, fatal: fatal?.stack || null, checks, measures }, null, 2)); console.log(JSON.stringify({ part, passed, total: checks.length, fatal: !!fatal, report: file })); process.exitCode = fatal || passed !== checks.length ? 1 : 0; }
 })();

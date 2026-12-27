@@ -37,6 +37,7 @@ function dl450DrawBody(z,p,depth){
  let im,sx=0,sy=0,cw,ch,scale,ax,ay;
  if(boss){im=v24Image('v26-boss-'+atlas.slice(1));if(!im)return false;cw=im.width;ch=im.height;scale=96*s/ch;ax=cw/2;ay=ch;}
  else{const a=v24ActorFrame({...z,type:atlas});if(!a)return false;[cw,ch]=a.cell;scale=(V24_ART_DATA.actors[z.type]||atlas!=='crawler'?(atlas==='crawler'?32:80):32)*s/(a.baseline-a.head[1]);ax=a.head[0];ay=a.baseline;sx=a.index%4*cw;sy=Math.floor(a.index/4)*ch;}
+ if(DL480.casters){if(!opt.wings&&!water)dl480Cast(z.type,p.x,p.feet,[-ax*scale,-ay*scale,cw*scale,ch*scale],[sx,sy,sx+cw,sy+ch],depth&&(p.x<720)!==rear);return true;}
  const level=dl450Lod(ch*scale),turned=depth?(p.x<720)!==rear:currentView()==='left',art=dl450Atlas(z.type,level,turned);if(!art)return false;const k=[1,.5,.25][level];
  // Depth cameras see the march at an angle: foreshortened, turned toward its own lane.
  const flip=depth?(p.x<720)!==rear:false,squeeze=depth?.84:1;
@@ -64,11 +65,17 @@ function dl450Signals(z,p,prior){const s=p.size,top=p.head-20*s;ctx.save();ctx.b
  if(z.v20Elite){ctx.save();ctx.strokeStyle='#dec177b0';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.feet-45*s,30*s,56*s,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
 }
 function dl450Paintable(z){return z&&!z.dead&&v24Enabled()&&data.settings.artCreatures!==false&&v26ActorsEnabled()&&data.settings.performanceMode!=='ultra'&&!z.engagement?.collapsed&&!['metroWorm','airLeviathan'].includes(z.type)&&!!dl450Body(z.type);}
+// Where a body will be painted by this module, or null when another painter keeps it.
+function dl450Seen(z){
+ if(!dl450Paintable(z)||dl401Dark()&&!darkEnemyLit(z))return null;
+ if(isDepth()){const p=projectedEnemy(z);return p.feet<-40||p.feet-120*p.size>760||p.x<-160||p.x>W+160?null:p;}
+ // Types with their own profile atlas join the lit pass on the levels that have one; bosses keep their staged poses.
+ if(V24_ART_DATA.actors[z.type]&&!DL450_TIERS[dl450Tier()]?.light||['foreman','demolisher'].includes(z.type)||z.x<-160||z.x>W+160)return null;
+ return {x:z.x,feet:z.feet,size:z.size,scale:1,head:z.feet-frontHead(z)*z.size,body:z.feet-frontBody(z)*z.size};
+}
 const dl450SidePrior=drawZombie;
 drawZombie=function(z,ghost=false){
- // Types with their own profile atlas join the lit pass on the levels that have one; bosses keep their staged poses.
- if(ghost||!dl450Paintable(z)||isDepth()||V24_ART_DATA.actors[z.type]&&!DL450_TIERS[dl450Tier()]?.light||['foreman','demolisher'].includes(z.type)||dl401Dark()&&!darkEnemyLit(z))return dl450SidePrior(z,ghost);
- if(z.x<-160||z.x>W+160)return;const p={x:z.x,feet:z.feet,size:z.size,scale:1,head:z.feet-frontHead(z)*z.size,body:z.feet-frontBody(z)*z.size};
+ const p=ghost||isDepth()?null:dl450Seen(z);if(!p)return dl450SidePrior(z,ghost);
  if(!dl450DrawBody(z,p,false)){DL450Actors.draws.fallback++;return dl450SidePrior(z,ghost);}
  dl450Signals(z,p,()=>dl450SidePrior(z,ghost));
 };

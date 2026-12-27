@@ -10,7 +10,7 @@
 <meta name="application-name" content="Dernière Ligne">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Dernière Ligne — Zéro repli 0.47.0</title>
+<title>Dernière Ligne — Zéro repli 0.48.0</title>
 <style>
 :root{--ink:#e8e8db;--muted:#97a3a0;--accent:#ecc481;--red:#e66d55;--green:#9fbfa5;--line:#62736c44;--panel:#10191bf5;--sans:Arial,Helvetica,sans-serif;--display:Impact,'Arial Narrow',sans-serif;--mono:'Courier New',monospace}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080e11;color:var(--ink);font-family:var(--sans)}body{display:flex;align-items:center;justify-content:center}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);color:var(--ink);background:#263233;padding:11px 15px;font-size:12px;letter-spacing:.04em;transition:background .15s,border-color .15s,transform .15s;border-radius:2px;min-height:40px}button:hover:not(:disabled){background:#344342;border-color:var(--accent)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.38;cursor:not-allowed}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button.primary{background:var(--accent);color:#142021;border-color:var(--accent);font-weight:800}button.primary:hover{background:#f8dbaa}button.danger{border-color:#da735b88;color:#f3a28b}button.small{min-height:32px;padding:7px 10px;font-size:11px}button.icon{padding:8px 11px}.hidden{display:none!important}#shell{position:relative;width:100%;height:100dvh;max-width:1920px;max-height:1200px;overflow:hidden;background:#080e11;isolation:isolate}#game{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:none;user-select:none}#vignette{position:absolute;inset:0;box-shadow:inset 0 0 120px #02070966;pointer-events:none}#hud{z-index:7;position:absolute;left:3%;right:3%;top:max(18px,env(safe-area-inset-top));display:flex;gap:32px;align-items:flex-start;pointer-events:none}#hud>*{pointer-events:auto}.brand{font-family:var(--display);font-size:20px;letter-spacing:2px;border-right:1px solid var(--line);padding-right:24px}.brand small{display:block;font:9px var(--mono);color:var(--muted);letter-spacing:3px;margin-top:5px}.hudstat .label{color:var(--muted);font:10px var(--mono);letter-spacing:1.3px;display:block;margin-bottom:7px}.hudstat strong{font:22px var(--mono)}.hudstat .meter{width:128px;height:4px;background:#ffffff15;margin-top:7px}.hudstat .meter i{display:block;width:100%;height:100%;background:var(--green);transition:width .15s}.hudstat.health .meter i{background:var(--red)}.hudstat.cash strong{color:var(--accent)}.hud-end{margin-left:auto;display:flex;gap:7px}#waveStrip{position:absolute;top:104px;left:3%;right:3%;height:2px;background:#ffffff13;pointer-events:none}#waveStrip i{height:100%;display:block;background:var(--accent);width:0;transition:width .25s}#objective{position:absolute;right:3%;top:124px;text-align:right;font:11px var(--mono);color:#ced3c6;letter-spacing:1px;pointer-events:none}#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:130px;z-index:12;background:#111c20ef;border:1px solid #dbb97a66;border-left:3px solid var(--accent);font-size:13px;padding:13px 20px;max-width:85%;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}#toast.visible{opacity:1}#bigAnnouncement{position:absolute;left:50%;top:26%;transform:translateX(-50%);text-align:center;pointer-events:none;width:90%;font:45px var(--display);letter-spacing:4px;text-shadow:0 3px 25px #000;opacity:0;transition:opacity .3s}#bigAnnouncement small{display:block;font:11px var(--mono);letter-spacing:3px;margin-top:10px;color:var(--accent)}#bigAnnouncement.visible{opacity:1}#combatBar{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:3%;right:3%;display:flex;align-items:end;gap:12px}#weaponReadout{background:#111b1fdc;border-left:3px solid var(--accent);padding:13px 19px;min-width:240px}#weaponReadout .label{font:10px var(--mono);color:var(--accent);letter-spacing:2px}#weaponName{font:19px var(--display);letter-spacing:1px;margin-top:4px}#ammo{font:28px var(--mono);margin-left:10px;float:right}#ammo small{font-size:14px;color:var(--muted)}#reloadTrack{height:3px;background:#ffffff15;margin-top:8px}#reloadTrack i{display:block;height:100%;background:var(--accent);width:0}#actions{display:flex;gap:6px;flex-wrap:wrap;max-width:760px}#actions button{background:#122023e8;text-align:left;min-width:92px;font-size:11px;padding:10px 12px}#actions button b{font:10px var(--mono);color:var(--accent);display:block;margin-bottom:4px}#actions button.active{border-color:var(--accent)}#actions button span{color:var(--muted)}#combatTip{margin-left:auto;font:10px/1.8 var(--mono);color:var(--muted);text-align:right}.screen{position:absolute;inset:0;z-index:5}.scrim{position:absolute;inset:0;background:linear-gradient(90deg,#080f12f5 0%,#0a121acc 39%,#101a1d38 75%,transparent)}.menu-content{position:absolute;left:8%;top:21%;max-width:610px;width:68%}.eyebrow{font:11px var(--mono);letter-spacing:4px;color:var(--accent);text-transform:uppercase}.menu-content h1{font-family:var(--display);font-weight:normal;line-height:.88;font-size:clamp(58px,7.8vw,116px);letter-spacing:1px;margin:24px 0 9px}.subtitle{font:18px var(--mono);letter-spacing:11px;color:var(--accent)}.menu-desc{font:14px/1.8 var(--sans);max-width:380px;color:#b1bfbc;margin:25px 0}.menu-buttons{display:flex;flex-wrap:wrap;gap:9px;max-width:460px}.menu-buttons button{min-height:48px;padding:14px 21px}.menu-footer{position:absolute;left:8%;bottom:6%;font:10px/1.9 var(--mono);color:var(--muted);letter-spacing:1px}#menuProgress{margin-top:23px;font:11px/1.8 var(--mono);color:var(--green)}.version-tag{position:absolute;right:3%;bottom:5%;font:10px var(--mono);color:#899896;writing-mode:vertical-rl;letter-spacing:2px}.camp-shade{position:absolute;inset:0;background:#071116b8;backdrop-filter:blur(3px)}.camp-wrap{position:absolute;left:4%;top:135px;bottom:6%;width:65%;max-width:1000px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 90px #0005}.camp-heading{display:flex;align-items:center;justify-content:space-between;padding:20px 23px 17px;border-bottom:1px solid var(--line);gap:12px}.camp-heading h2{font:29px var(--display);letter-spacing:1px;margin:0}.camp-heading p{font:11px var(--mono);color:var(--muted);margin:7px 0 0}.camp-heading .budget{color:var(--accent);font:26px var(--mono);white-space:nowrap}.tabs{display:flex;padding:0 14px;border-bottom:1px solid var(--line);flex:none;overflow-x:auto}.tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:11px;padding:15px 12px;color:var(--muted);white-space:nowrap}.tabs button.selected{border-bottom-color:var(--accent);color:var(--accent)}#shopBody{overflow-y:auto;padding:18px 21px;flex:1;overscroll-behavior:contain;scrollbar-color:#53635d #172022}.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{position:relative;border:1px solid var(--line);background:linear-gradient(140deg,#243031aa,#19242688);padding:15px;display:flex;flex-direction:column;min-width:0}.card.locked{opacity:.55}.card-top{display:flex;align-items:center;gap:13px}.card-icon{width:66px;height:37px;flex:none;color:#b7c6ba}.card-icon svg{width:100%;height:100%;fill:currentColor}.card h3{font-size:14px;letter-spacing:.2px;margin:0 0 5px}.card .tag{font:9px var(--mono);color:var(--accent);letter-spacing:1px}.card p{font:11px/1.65 var(--sans);color:#a7b6b0;margin:12px 0}.stats{font:10px/1.9 var(--mono);color:#cad1c6;margin-bottom:12px;flex:1}.card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.card-actions button{flex:1;white-space:nowrap;min-height:33px;padding:8px;font-size:10px}.card .price{font:12px var(--mono);color:var(--accent)}.camp-bottom{padding:15px 21px;border-top:1px solid var(--line);display:flex;align-items:center;gap:13px;background:#141e21;flex:none}.camp-bottom button.primary{margin-left:auto;min-width:195px}.camp-bottom .ledger{font:10px/1.7 var(--mono);color:var(--muted)}.camp-bottom .ledger strong{color:var(--ink)}.intel{position:absolute;right:4%;width:24%;top:157px;bottom:8%;display:flex;flex-direction:column}.intel h3{font:13px var(--mono);letter-spacing:2px;color:var(--accent);margin:0 0 17px}.intel .night{font:88px var(--display);line-height:1;color:#d7dfd2}.intel .sub{font:10px var(--mono);letter-spacing:3px;color:var(--muted);margin:8px 0 22px}.intel p{font:12px/1.9 var(--sans);color:#b3c1ba}.intel hr{border:0;border-top:1px solid var(--line);margin:18px 0}.intel .intel-bottom{margin-top:auto;font:11px/1.8 var(--mono);color:#96a99d}.notice{border-left:2px solid var(--accent);background:#e5bc7310;padding:12px 14px;font:11px/1.8 var(--sans);color:#d3d6c7;margin:0 0 14px}.notice strong{color:var(--accent)}.slotgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.slotgrid button{padding:10px 7px;background:#1f2c2d;font:10px/1.7 var(--mono)}.slotgrid button.selected{border-color:var(--accent);color:var(--accent)}.section-label{font:10px var(--mono);letter-spacing:2px;color:var(--muted);margin:5px 0 12px}.fullcard{grid-column:1/-1}.summaryline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font:12px var(--mono);gap:15px}.summaryline em{font-style:normal;color:var(--accent)}.center-shade{position:absolute;inset:0;background:#071014d9;backdrop-filter:blur(5px)}.dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(590px,90%);max-height:86%;overflow:auto;background:#111d21;border:1px solid var(--line);padding:34px}.dialog h2{font:48px var(--display);letter-spacing:2px;margin:10px 0 17px}.dialog p{font:13px/1.9 var(--sans);color:#b7c4bd}.dialog .buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.help-grid{display:grid;grid-template-columns:80px 1fr;gap:10px;font:12px/1.7 var(--sans)}.help-grid b{font-family:var(--mono);color:var(--accent)}#rotateNotice{display:none;position:absolute;top:110px;left:10%;right:10%;font:11px/1.7 var(--mono);text-align:center;color:var(--muted);pointer-events:none}.status-pill{display:inline-block;background:#d4b27313;color:var(--accent);border:1px solid #d4b27333;padding:4px 8px;font:9px var(--mono);margin-left:7px}.test-info{font:10px var(--mono);color:var(--muted)}
@@ -1325,7 +1325,7 @@ ctx.save();ctx.translate(o.x,o.y);ctx.rotate(dir);const w=weapon(run?.activeId||
 if(run?.allies.shooter?.active){line(1283,365,1273,388,'#3e524d',10);rect(1275,334,22,32,'#627667');ellipse(1284,324,9,12,'#a49b7f');line(1278,347,1253,347,'#87927d',6);rect(1220,345,49,5,'#1d2c2f');}if(run?.allies.engineer?.active){ellipse(1326,563,10,13,'#a69773');rect(1313,576,26,37,'#65715c');line(1319,609,1318,640,'#263b40',9);line(1333,608,1341,640,'#263b40',9);ellipse(1326,553,13,5,'#afa16b');}}
 function drawScene(){ctx.clearRect(0,0,W,H);ctx.save();if(data.settings.motion&&shake>0&&phase==='combat')ctx.translate(rnd(-shake,shake),rnd(-shake,shake));drawBackground();drawEnvironment();drawFoamGround(false);for(const c of corpses){if(dl450Corpse(c,c.x,c.y,1))continue;ctx.globalAlpha=Math.min(1,c.life/4)*.7;ellipse(c.x,c.y,29*c.size,7*c.size,c.color);ellipse(c.x+24*c.size,c.y-2,10*c.size,7*c.size,'#757b64');}ctx.globalAlpha=1;
 if(run)run.traps.forEach((t,i)=>drawTrap(t,i,phase==='camp'));if(!dl460Fires())for(const f of fires){for(let i=0;i<10;i++){const x=f.x-80+i*17,y=f.y-6;ellipse(x,y,13,5,'#e7a15c33');ctx.fillStyle=`rgba(222,143,63,${Math.min(.7,f.life/2)})`;ctx.beginPath();ctx.moveTo(x-7,y);ctx.quadraticCurveTo(x-10,y-24,x+Math.sin(worldTime*10+i)*9,y-29-(Math.sin(i+worldTime*7)+1)*15);ctx.quadraticCurveTo(x+12,y-20,x+9,y);ctx.fill();}}
-[...enemies].sort((a,b)=>a.feet-b.feet||a.id-b.id).forEach(z=>drawZombie(z));drawOccluders();drawBarricade();drawPlayer();drawEquipment();for(const p of projectiles){if(p.kind==='grenade'){ellipse(p.x,p.y,5,5,'#d5be84');line(p.x,p.y,p.x+7,p.y-5,'#899270',2);}else{ellipse(p.x,p.y,9,5,'#b6b776');ellipse(p.x-12,p.y,9,3,'#b6b77655');}}
+dl480Stage();[...enemies].sort((a,b)=>a.feet-b.feet||a.id-b.id).forEach(z=>drawZombie(z));drawOccluders();drawBarricade();drawPlayer();drawEquipment();for(const p of projectiles){if(p.kind==='grenade'){ellipse(p.x,p.y,5,5,'#d5be84');line(p.x,p.y,p.x+7,p.y-5,'#899270',2);}else{ellipse(p.x,p.y,9,5,'#b6b776');ellipse(p.x-12,p.y,9,3,'#b6b77655');}}
 for(const t of tracers){ctx.globalAlpha=clamp(t.life/.09,0,1);line(t.x,t.y,t.tx,t.ty,t.ally?'#b6c5a0':t.heavy?'#f0d5a0':'#dfc18c',t.heavy?2:1);}ctx.globalAlpha=1;
 if(!dl460Particles())for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1)*(p.type==='spark'||p.type==='ring'?dl442FlashOpacity():1);if(p.type==='ring'){ctx.strokeStyle=p.color;ctx.lineWidth=4*p.life/p.max;ctx.beginPath();ctx.arc(p.x,p.y,p.size*(1-p.life/p.max),0,Math.PI*2);ctx.stroke();}else rect(p.x,p.y,p.size,p.size,p.color);}ctx.globalAlpha=1;
 for(const f of floating){ctx.globalAlpha=clamp(f.life/.6,0,1);label(f.text,f.x,f.y,11,f.color,'center');}ctx.globalAlpha=1;
@@ -2923,7 +2923,7 @@ drawScene=function(){const view=currentView();
  for(const z of enemies)if(!z.dead&&targetVisible(z)){const p=projectedEnemy(z);renderables.push({depth:p.scale,draw:()=>drawDepthZombie(z)});}
  for(const o of wave?.objects||[]){const p=depthGround(o.x,o.lane===0?494:620);renderables.push({depth:p.scale,draw:()=>depthTank(o)});}
  for(const c of corpses){const p=depthGround(c.x,c.y);renderables.push({depth:p.scale,draw:()=>{if(dl450Corpse(c,p.x,p.y,p.scale))return;ctx.globalAlpha=clamp(c.life/4,0,.6);ellipse(p.x,p.y,28*c.size*p.scale,7*c.size*p.scale,c.color);ctx.globalAlpha=1;}});}
- renderables.sort((a,b)=>a.depth-b.depth).forEach(r=>r.draw());depthWagon();drawDepthBarricade();depthInstallations();depthEffects();depthWarnings();depthWeather();drawDepthGun();
+ dl480Stage();renderables.sort((a,b)=>a.depth-b.depth).forEach(r=>r.draw());depthWagon();drawDepthBarricade();depthInstallations();depthEffects();depthWarnings();depthWeather();drawDepthGun();
  const fade=ctx.createLinearGradient(0,735,0,H);fade.addColorStop(0,'#0d202600');fade.addColorStop(1,'#081820');ctx.fillStyle=fade;ctx.fillRect(0,735,W,75);drawReticle();ctx.restore();}
  if(['combat','paused'].includes(phase)){label(isMetroRun()?(typeof METRO_VIEW_NAMES!=='undefined'?(METRO_VIEW_NAMES[view]||'LIGNE M'):'LIGNE M'):VIEWS[view].short,48,208,14,'#ded9b5');if(isDepth()){label('A',depthGround(520,494).x,depthGround(520,494).y+20,12,'#b7c8b76a','center');label('B',depthGround(520,620).x,depthGround(520,620).y+20,12,'#b7c8b76a','center');}}
 };
@@ -11918,10 +11918,11 @@ const DL450_VS=`#version 300 es
 void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}`;
 const DL450_HEAD=`#version 300 es
 precision highp float;precision highp sampler3D;
-out vec4 o;uniform vec2 uRes;uniform float uT,uH,uYaw,uCover,uStorm,uFlash,uSkyH,uTop0;uniform vec3 uZen,uHor,uGlow,uMoon,uGround;uniform sampler3D uNoise;
+out vec4 o;uniform vec2 uRes;uniform float uT,uH,uYaw,uCover,uStorm,uFlash,uSkyH,uTop0;uniform vec3 uZen,uHor,uGlow,uMoon,uGround;uniform sampler3D uNoise;uniform sampler2D uAir;
 const float F=900.;
 vec3 yaw(vec3 d,float a){float c=cos(a),s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
 vec3 air(vec3 d){float u=max(d.y,0.);vec3 c=mix(uHor,uZen,1.-exp(-u*4.2));
+ vec2 q=normalize(d.xz+1e-4);vec3 s=texture(uAir,vec2(acos(clamp(dot(q,normalize(uMoon.xz)),-1.,1.))/3.14159,sqrt(asin(clamp(u,0.,1.))/1.5708))).rgb;s*=s;s=mix(vec3(dot(s,vec3(.30,.59,.11))),s,.45);c=c*(.70+.80*s)+s*vec3(.050,.055,.060)*(1.-uStorm*.5);
  float g=pow(max(dot(normalize(d.xz+1e-4),-normalize(uMoon.xz)),0.),3.);c+=uGlow*g*exp(-u*7.);
  float m=max(dot(d,uMoon),0.);c+=vec3(.17,.21,.25)*(pow(m,30.)*.34+pow(m,260.)*.5)*(1.-uStorm*.6);return c;}
 `;
@@ -11941,7 +11942,7 @@ float den(vec3 p,bool fine){float h=clamp((p.y-uBot)/(uTop-uBot),0.,1.);vec3 q=p
  float c=clamp(uCover+(low-.5)*.75,0.,1.);float b=texture(uNoise,q).r;float shape=smoothstep(0.,.16,h)*smoothstep(1.,.45+.4*uStorm,h);
  float d=smoothstep(1.-c,1.-c+.34,b*shape+.12*shape*uStorm);if(fine&&d>0.)d=clamp(d-(1.-texture(uNoise,q*4.3+uWind*.6).g)*.38*(1.-d*.6),0.,1.);return d;}
 void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,uSkyH*(1.-gl_FragCoord.y/uRes.y));vec3 d=yaw(normalize(vec3(px.x-720.,uH-px.y,F)),uYaw);
- vec3 col=air(d);if(d.y<0.)col=mix(uHor,uGround,1.-exp(d.y*7.));
+ vec3 col=air(d),hz=mix(uHor,air(normalize(vec3(d.x,0.,d.z))),.6);if(d.y<0.)col=mix(hz,uGround,1.-exp(d.y*7.));
  // Stars and a cratered moon only exist where the volume lets them through.
  if(uStars>0.&&d.y>0.){vec3 g=floor(d*210.);float r=fract(sin(dot(g,vec3(12.99,78.23,37.72)))*43758.5);vec3 f=fract(d*210.)-.5;col+=step(.9965,r)*smoothstep(.34,.0,length(f))*uStars*vec3(.62,.70,.78)*(.6+.4*sin(uT*2.+r*900.));}
  float md=acos(clamp(dot(d,uMoon),-1.,1.));if(md<.034){vec3 n=(d-uMoon)*31.;float cr=texture(uNoise,n*.32+.3).g;col=mix(col,vec3(.80,.79,.72)*(.52+.46*cr),smoothstep(.034,.0305,md)*(1.-uStorm*.8));}
@@ -11957,7 +11958,7 @@ void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,uSkyH*(1.-gl_FragCoord.y/uR
    vec3 amb=mix(uHor*.42+uGlow*.38,uZen*.95+vec3(.05,.065,.08),hh);
    vec3 li=vec3(.74,.80,.86)*lt*ph*(1.-uStorm*.35)+amb*(.62+.55*lt);
    float fx=length(p.xz-vec2(6.,7.)*vec2(sin(floor(uT/7.3)*2.4),cos(floor(uT/7.3)*2.4)));li+=vec3(.75,.85,1.15)*uFlash*1.6*exp(-fx*.22);
-   float e=exp(-k*st*3.4);vec3 fogged=mix(li,uHor*.92,1.-exp(-t*.055));L+=T*(1.-e)*fogged;dist+=T*(1.-e)*t;T*=e;if(T<.02)break;}
+   float e=exp(-k*st*3.4);vec3 fogged=mix(li,hz*.92,1.-exp(-t*.055));L+=T*(1.-e)*fogged;dist+=T*(1.-e)*t;T*=e;if(T<.02)break;}
   float far=exp(-t0*.035);col=mix(col,col*T+L,far);}
  col+=vec3(.10,.13,.18)*uFlash*.5;o=vec4(pow(clamp(col,0.,1.),vec3(.96)),1.);}`,
 water:DL450_HEAD+DL470_CAUSTIC+`uniform sampler2D uSky;uniform vec4 uLp[8];uniform vec3 uLc[8];uniform float uLn,uShal;uniform float uAmp,uCamH,uFlow,uWake,uRain,uWet,uHasSky,uSide;uniform vec3 uDeep,uLamp;
@@ -11979,7 +11980,7 @@ void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,uTop0+(810.-uTop0)*(1.-gl_F
  if(uWake>0.){float x=abs(p.x),b=2.1+p.y*.10;float arm=exp(-pow((x-b)/(.55+p.y*.02),2.));float mid=exp(-pow(x/(1.6+p.y*.012),2.))*.55;foam+=uWake*(arm+mid)*smoothstep(.38,.66,tex)*exp(-p.y*.022);}
  c=mix(c,vec3(.70,.78,.77)*(.55+.45*length(uHor)),clamp(foam,0.,.85)*(.35+.65*fade));c+=uFlash*vec3(.10,.13,.18)*fr;
  c=mix(c,uHor*.86,1.-exp(-t*.0065));o=vec4(clamp(c,0.,1.),1.);}`,
-front:DL450_HEAD+`uniform float uFog,uRain,uSnow,uWindX,uDepth,uLampOn,uGust,uLn;uniform vec2 uAim,uMoonS;uniform vec4 uLp[8];uniform vec3 uLc[8];
+front:DL450_HEAD+`uniform float uFog,uRain,uDepth,uLampOn,uGust,uLn;uniform vec2 uAim,uMoonS;uniform vec4 uLp[8];uniform vec3 uLc[8];
 float n3(vec3 p){return texture(uNoise,p).r;}
 void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,810.*(1.-gl_FragCoord.y/uRes.y));float A=0.;vec3 C=vec3(0.);
  if(uFog>0.){vec2 q=px/1440.;float dr=uT*(.006+.012*uGust);float f=n3(vec3(q.x*1.1-dr,q.y*2.6,uT*.008))*.62+texture(uNoise,vec3(q.x*2.6-dr*1.9,q.y*5.2,.3+uT*.013)).b*.38;
@@ -11991,10 +11992,7 @@ void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,810.*(1.-gl_FragCoord.y/uRe
    vec3 li=am*lt;for(int j=0;j<8;j++){if(float(j)>=uLn)break;vec2 dl=(px-uLp[j].xy)*vec2(1.,1.25);float r=length(dl)/(uLp[j].z*(1.05-.35*z));li+=uLc[j]*exp(-r*r*3.)*(.18+.62*d);}
    S+=T*e*li;T*=1.-e;}
   S=T<.995?S/(1.-T):am;C=S*a;A=a;}
- if(uRain>0.){for(int i=0;i<4;i++){float k=float(i),s=1.+k*.55;vec2 q=px;q.x+=q.y*(.10+.16*uWindX)*(1.+k*.06);vec2 g=vec2(q.x/(7.+k*5.),(q.y-uT*(1150.+k*330.))/(150.+k*66.));float id=floor(g.x);float h=fract(sin(id*91.7+k*17.)*4758.5);g.y+=h*7.;float row=floor(g.y),r=fract(sin(id*12.9+row*78.2+k)*43758.5);
-   vec2 f=fract(g);float on=step(1.-.34*uRain,r);float st=smoothstep(.5,.0,abs(f.x-.5)*(6.-k*.7))*smoothstep(0.,.55,f.y)*smoothstep(1.,.72,f.y)*on;float a=st*(.10+.052*k)*(1.-.35*smoothstep(560.,810.,px.y));vec3 rc=mix(vec3(.64,.74,.80),uHor*1.5,.25)+uFlash;C+=rc*a*(1.-A);A+=a*(1.-A);}
-  float veil=n3(vec3(px.x*.0009-uT*.05,px.y*.0004,uT*.02))*.13*uRain;C+=uHor*veil*(1.-A);A+=veil*(1.-A);}
- if(uSnow>0.){for(int i=0;i<5;i++){float k=float(i),sz=26.+k*21.;vec2 q=px;q.x-=uT*(30.+k*26.)*uWindX+sin(uT*.8+k*2.+px.y*.006)*(9.+k*5.);q.y-=uT*(38.+k*27.);vec2 g=q/sz,id=floor(g);vec2 h=fract(sin(vec2(dot(id,vec2(127.1,311.7))+k,dot(id,vec2(269.5,183.3))+k))*43758.5);float on=step(1.-.42*uSnow,fract(h.x*7.3+h.y));float d=length(fract(g)-.2-.6*h)*sz;float R=1.1+k*.75;float a=smoothstep(R,R*.25,d)*on*(.72-.07*k);vec3 sc=vec3(.80,.86,.90)+uFlash*.3;C+=sc*a*(1.-A);A+=a*(1.-A);}}
+ if(uRain>0.){float veil=n3(vec3(px.x*.0009-uT*.05,px.y*.0004,uT*.02))*.13*uRain;C+=uHor*veil*(1.-A);A+=veil*(1.-A);}
  C+=vec3(.55,.66,.86)*uFlash*.10;o=vec4(C,A);}`,
 bright:`#version 300 es
 precision highp float;out vec4 o;uniform vec2 uRes;uniform float uEmis;uniform sampler2D uScene,uEmit;
@@ -12006,9 +12004,9 @@ vec3 g(vec2 u,float l){vec2 e=exp2(l)/vec2(textureSize(uLight,0));vec3 s=vec3(0.
 void main(){vec2 u=gl_FragCoord.xy/uRes;vec3 a=texture(uScene,u).rgb;vec3 near=g(u,1.)*.30+g(u,2.)*.34,far=g(u,3.)*.5+g(u,4.)*.75+g(u,5.)*.9+g(u,6.)*.8;
  vec3 c=near*.26+far*(a*2.1+.035);o=vec4(clamp(c*uGain,0.,.6),1.);}`
 };
-function dl450Program(gl,fs){
+function dl450Program(gl,fs,vs=DL450_VS){
  const make=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s)||'shader');return s;};
- const p=gl.createProgram();gl.attachShader(p,make(gl.VERTEX_SHADER,DL450_VS));gl.attachShader(p,make(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+ const p=gl.createProgram();gl.attachShader(p,make(gl.VERTEX_SHADER,vs));gl.attachShader(p,make(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p)||'link');return {p,u:new Map()};
 }
 function dl450Target(gl,w,h,mips=false){
@@ -12027,7 +12025,7 @@ function dl450Init(){
   if(!DL450.surface){c.addEventListener('webglcontextlost',e=>{e.preventDefault();DL450.ready=false;DL450.failed=true;});c.addEventListener('webglcontextrestored',()=>{DL450.failed=false;DL450.layers={};DL450.skyFbo=DL450.lightFbo=null;});}
   DL450.surface=c;DL450.gl=gl;const info=gl.getExtension('WEBGL_debug_renderer_info');
   DL450.software=/swiftshader|llvmpipe|software|basic render/i.test(info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'');
-  gl.bindVertexArray(gl.createVertexArray());DL450.programs={};
+  gl.bindVertexArray(DL450.vao=gl.createVertexArray());DL450.programs={};
   const n=DL450_TIERS[dl450Tier()]?.noise||32,tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,tex);gl.texStorage3D(gl.TEXTURE_3D,Math.log2(n)%1?1:Math.log2(n)+1,gl.RGBA8,n,n,n);
   for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_3D,k,gl.REPEAT);
   gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -12036,14 +12034,15 @@ function dl450Init(){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.deleteProgram(q.p);DL450.noise=tex;DL450.ready=true;return true;
  }catch(error){DL450.failed=true;DL450.error=String(error?.message||error);console.warn('Atmosphère WebGL indisponible, rendu Canvas conservé.',DL450.error);return false;}
 }
-function dl450Draw(name,w,h,uniforms,fbo=null){
- const gl=DL450.gl,q=DL450.programs[name]||(DL450.programs[name]=dl450Program(gl,DL450_FS[name]));gl.useProgram(q.p);
+// inst: {n, max} draws n instanced quads over what the target already holds.
+function dl450Draw(name,w,h,uniforms,fbo=null,inst=null){
+ const gl=DL450.gl,q=DL450.programs[name]||(DL450.programs[name]=dl450Program(gl,DL450_FS[name],DL450_VSS[name]));gl.useProgram(q.p);
  if(!fbo){const c=DL450.surface;if(c.width!==w||c.height!==h){c.width=w;c.height=h;}}
- gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,w,h);if(inst){gl.enable(gl.BLEND);gl.blendEquation(inst.max?gl.MAX:gl.FUNC_ADD);gl.blendFunc(gl.ONE,inst.max?gl.ONE:gl.ONE_MINUS_SRC_ALPHA);}else{gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);}
  let unit=0;for(const [k,v] of Object.entries({uRes:[w,h],...uniforms})){let loc=q.u.get(k);if(loc===undefined){loc=gl.getUniformLocation(q.p,k);q.u.set(k,loc);}if(!loc)continue;
   if(v&&v.tex){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(v.volume?gl.TEXTURE_3D:gl.TEXTURE_2D,v.tex);gl.uniform1i(loc,unit++);}
   else if(typeof v==='number')gl.uniform1f(loc,v);else if(v.n)gl['uniform'+v.n+'fv'](loc,v.v);else gl['uniform'+v.length+'fv'](loc,v);}
- gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0);
+ if(inst)gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,inst.n);else gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0);
 }
 // Each pass keeps its last picture, so slow machines refresh weather less often without dropping it.
 function dl450Layer(name,w,h,hz,key,paint){
@@ -12070,15 +12069,15 @@ function dl450Sky(horizon,{below=horizon+2,altitude=null}={}){
   const u=dl450Common(climate),w=tier.sky,h=Math.max(48,Math.round(w*below/W)),t=dl450Clock(),speed=climate.family==='air'?.055:climate.family==='highway'?.010:climate.family==='metro'?.008:.0035;
   if(!DL450.skyFbo||DL450.skyFbo.w!==w||DL450.skyFbo.h!==h){dl450Free(DL450.skyFbo);DL450.skyFbo=dl450Target(DL450.gl,w,h);}
   const sky={horizon,below},hz=climate.family==='air'?Math.min(30,tier.skyHz*4):u.uFlash?Math.max(tier.skyHz,20):tier.skyHz,key=[climate.id,currentView(),horizon,below,u.uFlash>0].join();
-  const all={...u,uH:horizon,uSkyH:below,uSteps:tier.steps,uShadow:tier.shadow,uCam:altitude??.02,uBot:altitude?.6:1.15,uTop:altitude?1.85:2.75,uStars:climate.storm||climate.rain?0:.9,uGround:altitude?[.055,.075,.09]:u.uHor,uWind:[t*speed*(climate.storm?1.9:1)+dl450Hash(climate.id)*5,t*.0012,t*speed*.4]};
+  const all={...u,uAir:{tex:dl480Air(climate).tex},uH:horizon,uSkyH:below,uSteps:tier.steps,uShadow:tier.shadow,uCam:altitude??.02,uBot:altitude?.6:1.15,uTop:altitude?1.85:2.75,uStars:climate.storm||climate.rain?0:.9,uGround:altitude?[.055,.075,.09]:u.uHor,uWind:[t*speed*(climate.storm?1.9:1)+dl450Hash(climate.id)*5,t*.0012,t*speed*.4]};
   const c=dl450Layer('sky',w,h,hz,key,()=>{dl450Draw('sky',w,h,all,DL450.skyFbo.fbo);const gl=DL450.gl;gl.bindFramebuffer(gl.READ_FRAMEBUFFER,DL450.skyFbo.fbo);const s=DL450.surface;if(s.width!==w||s.height!==h){s.width=w;s.height=h;}gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.NEAREST);gl.bindFramebuffer(gl.FRAMEBUFFER,null);});
   dl450Blit(c,0,0,W,below);DL450.lastSky=sky;
  });
 }
 function dl450Surface(name,horizon,top,extra){
- return dl450Guard(tier=>{const climate=dl450Climate(),u=dl450Common(climate),w=tier.sea,h=Math.max(32,Math.round(w*(H-top)/W)),sky=DL450.lastSky;
+ return dl450Guard(tier=>{const climate=dl450Climate(),air=dl480Air(climate).tex,u=dl450Common(climate),w=tier.sea,h=Math.max(32,Math.round(w*(H-top)/W)),sky=DL450.lastSky;
   if(tier.light)dl460Gather();const lamps=tier.light?dl460Lit(climate).u:{uLp:{v:new Float32Array(32),n:4},uLc:{v:new Float32Array(24),n:3},uLn:0};
-  const c=dl450Layer(name,w,h,tier.seaHz,[climate.id,currentView(),horizon,top].join(),()=>dl450Draw('water',w,h,{...u,uLp:lamps.uLp,uLc:lamps.uLc,uLn:lamps.uLn,uShal:tier.light?(climate.id==='waterOpen'?.35:.8):0,uH:horizon,uTop0:top,uSkyH:sky?.below||horizon,uHasSky:sky&&DL450.skyFbo?1:0,uSky:{tex:DL450.skyFbo?.tex||DL450.noise},uRain:climate.rain,uSide:isDepth()?0:1,uDeep:[.02,.07,.085],uLamp:[1,.82,.5],uAmp:.42+.5*climate.storm+.12*climate.gust,uCamH:3.4,uFlow:0,uWake:0,uWet:0,...extra}));
+  const c=dl450Layer(name,w,h,tier.seaHz,[climate.id,currentView(),horizon,top].join(),()=>dl450Draw('water',w,h,{...u,uAir:{tex:air},uLp:lamps.uLp,uLc:lamps.uLc,uLn:lamps.uLn,uShal:tier.light?(climate.id==='waterOpen'?.35:.8):0,uH:horizon,uTop0:top,uSkyH:sky?.below||horizon,uHasSky:sky&&DL450.skyFbo?1:0,uSky:{tex:DL450.skyFbo?.tex||DL450.noise},uRain:climate.rain,uSide:isDepth()?0:1,uDeep:[.02,.07,.085],uLamp:[1,.82,.5],uAmp:.42+.5*climate.storm+.12*climate.gust,uCamH:3.4,uFlow:0,uWake:0,uWet:0,...extra}));
   dl450Blit(c,0,top,W,H-top);});
 }
 function dl450Sea(horizon,{top=horizon,flow=0,wake=0,height=3.4}={}){return dl450Surface('sea',horizon,top,{uFlow:flow,uWake:wake,uCamH:height});}
@@ -12089,10 +12088,10 @@ function dl450Wet(horizon,{top=horizon,flow=0,amount=null}={}){const wet=amount?
 function dl450Front(){
  return dl450Guard(tier=>{const climate=dl450Climate(),lite=!tier.light;if(!climate.fog&&!climate.rain&&!climate.snow&&!dl450Lightning(climate))return;
   const w=tier.front,h=Math.round(w*H/W),lamp=!!(equipLevel('spotlight')&&powerOnline()),c=isDepth()?screenCursor():aim,u=dl450Common(climate);if(tier.light)dl460Gather();const lamps=tier.light?dl460Lit(climate).u:{uLp:{v:new Float32Array(32),n:4},uLc:{v:new Float32Array(24),n:3},uLn:0};
-  const layer=dl450Layer('front',w,h,lamp?Math.max(tier.frontHz,15):tier.frontHz,[climate.id,currentView(),lamp].join(),()=>dl450Draw('front',w,h,{...u,uLp:lamps.uLp,uLc:lamps.uLc,uLn:lamps.uLn,uMoonS:[Math.sin(climate.moon-u.uYaw),0],uT:data.settings.motion===false?worldTime*.35:worldTime,uH:260,uFog:climate.fog,uRain:lite?0:climate.rain,uSnow:lite?0:climate.snow,uWindX:climate.wind,uGust:climate.gust,uDepth:isDepth()?1:0,uLampOn:lamp?1:0,uAim:[c.x,c.y]}));
+  const layer=dl450Layer('front',w,h,lamp?Math.max(tier.frontHz,15):tier.frontHz,[climate.id,currentView(),lamp].join(),()=>{dl450Draw('front',w,h,{...u,uLp:lamps.uLp,uLc:lamps.uLc,uLn:lamps.uLn,uMoonS:[Math.sin(climate.moon-u.uYaw),0],uT:data.settings.motion===false?worldTime*.35:worldTime,uH:260,uFog:climate.fog,uRain:lite?0:climate.rain,uGust:climate.gust,uDepth:isDepth()?1:0,uLampOn:lamp?1:0,uAim:[c.x,c.y]});if(!lite)dl480Precip(climate,tier,w,h);});
   ctx.drawImage(layer,0,0,W,H);
   if(lite&&(climate.rain||climate.snow))dl450LitePrecipitation(climate);
-  if(climate.rain&&climate.open&&climate.family!=='air'&&data.settings.motion!==false)dl450Splashes(climate);
+  if(lite&&climate.rain&&climate.open&&climate.family!=='air'&&data.settings.motion!==false)dl450Splashes(climate);
  });
 }
 function dl450LitePrecipitation(climate){const snow=climate.snow>0,t=worldTime;ctx.save();ctx.strokeStyle=snow?'#dfe8ea88':'#b9ccd24a';ctx.lineWidth=snow?2.4:1.1;ctx.lineCap='round';ctx.beginPath();
@@ -12234,6 +12233,7 @@ function dl450DrawBody(z,p,depth){
  let im,sx=0,sy=0,cw,ch,scale,ax,ay;
  if(boss){im=v24Image('v26-boss-'+atlas.slice(1));if(!im)return false;cw=im.width;ch=im.height;scale=96*s/ch;ax=cw/2;ay=ch;}
  else{const a=v24ActorFrame({...z,type:atlas});if(!a)return false;[cw,ch]=a.cell;scale=(V24_ART_DATA.actors[z.type]||atlas!=='crawler'?(atlas==='crawler'?32:80):32)*s/(a.baseline-a.head[1]);ax=a.head[0];ay=a.baseline;sx=a.index%4*cw;sy=Math.floor(a.index/4)*ch;}
+ if(DL480.casters){if(!opt.wings&&!water)dl480Cast(z.type,p.x,p.feet,[-ax*scale,-ay*scale,cw*scale,ch*scale],[sx,sy,sx+cw,sy+ch],depth&&(p.x<720)!==rear);return true;}
  const level=dl450Lod(ch*scale),turned=depth?(p.x<720)!==rear:currentView()==='left',art=dl450Atlas(z.type,level,turned);if(!art)return false;const k=[1,.5,.25][level];
  // Depth cameras see the march at an angle: foreshortened, turned toward its own lane.
  const flip=depth?(p.x<720)!==rear:false,squeeze=depth?.84:1;
@@ -12261,11 +12261,17 @@ function dl450Signals(z,p,prior){const s=p.size,top=p.head-20*s;ctx.save();ctx.b
  if(z.v20Elite){ctx.save();ctx.strokeStyle='#dec177b0';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.feet-45*s,30*s,56*s,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
 }
 function dl450Paintable(z){return z&&!z.dead&&v24Enabled()&&data.settings.artCreatures!==false&&v26ActorsEnabled()&&data.settings.performanceMode!=='ultra'&&!z.engagement?.collapsed&&!['metroWorm','airLeviathan'].includes(z.type)&&!!dl450Body(z.type);}
+// Where a body will be painted by this module, or null when another painter keeps it.
+function dl450Seen(z){
+ if(!dl450Paintable(z)||dl401Dark()&&!darkEnemyLit(z))return null;
+ if(isDepth()){const p=projectedEnemy(z);return p.feet<-40||p.feet-120*p.size>760||p.x<-160||p.x>W+160?null:p;}
+ // Types with their own profile atlas join the lit pass on the levels that have one; bosses keep their staged poses.
+ if(V24_ART_DATA.actors[z.type]&&!DL450_TIERS[dl450Tier()]?.light||['foreman','demolisher'].includes(z.type)||z.x<-160||z.x>W+160)return null;
+ return {x:z.x,feet:z.feet,size:z.size,scale:1,head:z.feet-frontHead(z)*z.size,body:z.feet-frontBody(z)*z.size};
+}
 const dl450SidePrior=drawZombie;
 drawZombie=function(z,ghost=false){
- // Types with their own profile atlas join the lit pass on the levels that have one; bosses keep their staged poses.
- if(ghost||!dl450Paintable(z)||isDepth()||V24_ART_DATA.actors[z.type]&&!DL450_TIERS[dl450Tier()]?.light||['foreman','demolisher'].includes(z.type)||dl401Dark()&&!darkEnemyLit(z))return dl450SidePrior(z,ghost);
- if(z.x<-160||z.x>W+160)return;const p={x:z.x,feet:z.feet,size:z.size,scale:1,head:z.feet-frontHead(z)*z.size,body:z.feet-frontBody(z)*z.size};
+ const p=ghost||isDepth()?null:dl450Seen(z);if(!p)return dl450SidePrior(z,ghost);
  if(!dl450DrawBody(z,p,false)){DL450Actors.draws.fallback++;return dl450SidePrior(z,ghost);}
  dl450Signals(z,p,()=>dl450SidePrior(z,ghost));
 };
@@ -12440,13 +12446,15 @@ queueMicrotask(()=>{dl450ApplyReadable();if(window.__DL)window.__DL.bible450={ro
 const DL460={full:null,layer:null,puffs:[],lights:[],seen:new WeakSet(),atlas:null,atlasFor:null,pines:new Map(),counts:{final:0,relief:0,fire:0,smoke:0,casing:0,shadow:0,pine:0},space:null};
 const DL460_LIT=`
 uniform sampler3D uNoise;uniform vec3 uKey,uKeyC,uSkyC,uGroundC;uniform vec4 uLp[8];uniform vec3 uLc[8];uniform float uLn,uT;uniform vec2 uRes;out vec4 o;
-float lum(vec3 c){return dot(c,vec3(.30,.59,.11));}`;
+float lum(vec3 c){return dot(c,vec3(.30,.59,.11));}
+// Albedo: the painted light is the broad part of the luminance; dividing it out leaves the material colour.
+vec3 albedo(vec3 c,vec3 near,vec3 mean,float k){float e=pow(clamp((lum(mean)+.05)/(lum(near)+.05),.35,2.6),k);c*=clamp(e,.78,1.38);return max(vec3(0.),mix(vec3(lum(c)),c,1.+.22*k));}`;
 DL450_FS.relief=`#version 300 es
 precision highp float;precision highp sampler3D;uniform sampler2D uLayer;uniform float uMetal,uAng,uDet,uCaus;uniform vec2 uOrg;${DL460_LIT}${DL470_CAUSTIC}
 // Height = rounded silhouette (alpha mips) + painted steps (luminance): flat vector parts become machined volumes.
 float ht(vec2 u,float s){float a=textureLod(uLayer,u,1.).a*.8+textureLod(uLayer,u,2.6).a*1.5+textureLod(uLayer,u,4.)  .a*2.4;vec4 c=textureLod(uLayer,u,.7);return a*s+lum(c.rgb)*uDet;}
 void main(){vec2 u=gl_FragCoord.xy/uRes,e=1.4/uRes;vec4 c=texture(uLayer,u);if(c.a<.01){o=vec4(0.);return;}
- vec3 al=c.rgb/c.a;float gun=step(.6,uMetal),cloth=gun*smoothstep(.012,.05,al.g-max(al.r,al.b)),mt=uMetal*(1.-cloth*.92);al=mix(al,lum(al)*vec3(1.02,1.,.97),.22*gun*(1.-cloth));vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*1440./uRes.x;vec2 q=p-uOrg;float ca=cos(uAng),sa=sin(uAng);q=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);
+ vec4 na=textureLod(uLayer,u,4.5),me=textureLod(uLayer,u,8.);vec3 al=albedo(c.rgb/c.a,na.rgb/max(na.a,.05),me.rgb/max(me.a,.05),.38);float gun=step(.6,uMetal),cloth=gun*smoothstep(.012,.05,al.g-max(al.r,al.b)),mt=uMetal*(1.-cloth*.92);al=mix(al,lum(al)*vec3(1.02,1.,.97),.22*gun*(1.-cloth));vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*1440./uRes.x;vec2 q=p-uOrg;float ca=cos(uAng),sa=sin(uAng);q=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);
  vec2 g=vec2(ht(u+vec2(e.x,0.),2.2)-ht(u-vec2(e.x,0.),2.2),ht(u+vec2(0.,e.y),2.2)-ht(u-vec2(0.,e.y),2.2));
  float grain=texture(uNoise,vec3(q*.021,.3)).a-.5,brush=texture(uNoise,vec3(q.x*.012,q.y*.11,.6)).a-.5,blot=texture(uNoise,vec3(q*.0045,.8)).r;
  g+=vec2(grain,brush)*mix(.35,.16,mt);vec3 N=normalize(vec3(-g*1.5,1.));
@@ -12470,7 +12478,7 @@ vec3 cone(vec2 u,float l){vec2 e=exp2(l)/vec2(textureSize(uLight,0));return .25*
 void main(){vec2 u=gl_FragCoord.xy/uRes;vec3 c=cone(u,1.)*.14+cone(u,2.)*.18+cone(u,3.)*.5+cone(u,4.)*.75+cone(u,5.)*.9+cone(u,6.)*.8;float a=0.;
  if(uRay.z>0.){vec2 s=u,st=(uRay.xy-u)/20.;float d=1.;for(int i=0;i<20;i++){s+=st;a+=dot(textureLod(uLight,s,1.5).rgb,vec3(.33))*d;d*=.93;}a/=20.;}o=vec4(c*.5,a);}`;
 DL450_FS.final=`#version 300 es
-precision highp float;precision highp sampler3D;uniform sampler2D uScene,uGlow2;uniform vec3 uRay,uLow,uHigh;uniform float uGain,uDark,uWetS,uRelief,uGrain,uLens;${DL460_LIT}
+precision highp float;precision highp sampler3D;uniform sampler2D uScene,uGlow2;uniform vec3 uRay,uLow,uHigh;uniform float uExpo,uGain,uDark,uWetS,uRelief,uGrain,uLens;${DL460_LIT}
 // Narkowicz fit of the ACES curve, with a small lift so the night keeps its contacts.
 vec3 aces(vec3 x){x=pow(max(x,0.),vec3(2.2))*.74+.0075;return pow(clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.),vec3(1./2.2));}
 float L(vec2 u,float l){return lum(textureLod(uScene,u,l).rgb);}
@@ -12483,6 +12491,8 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,px=1./uRes;vec2 p=vec2(gl_FragCoord.x,uR
  vec3 sum=vec3(0.),sp=vec3(0.);for(int i=0;i<8;i++){if(float(i)>=uLn)break;vec3 d=vec3(uLp[i].x-p.x,(p.y-uLp[i].y)*1.35,uLp[i].w);float r=length(d),q=max(1.-r/uLp[i].z,0.);q=q*q/(1.+r*r/(uLp[i].z*uLp[i].z*.10));vec3 D=d/r;sum+=uLc[i]*q*(.25+.75*max(dot(N,D),0.));sp+=uLc[i]*q*pow(max(dot(N,normalize(D+vec3(0.,0.,1.))),0.),26.);}
  sum=sum/(1.+sum*.35);col+=(a+.03)*sum*1.9+sp*(.05+.35*uWetS)*smoothstep(.02,.35,l0);
  vec4 gl0=texture(uGlow2,u);vec3 far=gl0.rgb*2.;col+=(far*(a*2.1+.05))*uGain+(a*.35+.65)*vec3(.80,.90,1.)*gl0.a*uRay.z*(1.-uDark*.6);
+ // Eye adaptation: the exposure follows the mean of the picture, within a third of a stop.
+ col*=mix(1.,clamp(pow(.17/max(L(u*0.+.5,9.),.02),.28),.90,1.16),uExpo);
  // Filmic shoulder, then a split-tone per route. Contrast is lower in the blackout so contacts stay legible.
  float l=lum(col);col=max(vec3(0.),mix(vec3(l),col,1.12));vec3 film=aces(mix(col,vec3(l),smoothstep(.9,2.4,l)*.55));col=mix(film,min(col,vec3(1.)),.45*uDark);
  col*=mix(uLow,uHigh,smoothstep(.04,.62,l));col*=1.-smoothstep(.16,.62,r2)*.38;
@@ -12534,9 +12544,11 @@ dl450Light=function(){
   if(!DL450.lightFbo||DL450.lightFbo.w!==lw||DL460.lightGl!==gl){if(DL460.lightGl===gl){dl450Free(DL450.lightFbo);dl450Free(DL460.glow);}DL460.glow=dl450Target(gl,lw,lh);DL450.lightFbo=dl450Target(gl,lw,lh,true);DL460.lightGl=gl;}
   const emit=dl470Emissive(lw,lh);dl450Draw('bright',lw,lh,{uScene:{tex:scene.tex},uEmit:{tex:emit.tex},uEmis:1},DL450.lightFbo.fbo);gl.bindTexture(gl.TEXTURE_2D,DL450.lightFbo.tex);gl.generateMipmap(gl.TEXTURE_2D);
   const sky=DL450.lastSky,ray=climate.open&&sky&&lit.vz>.12&&!climate.storm?[(720+lit.vx/lit.vz*900)/W,1-(sky.horizon-Math.tan(.30)/Math.max(.2,lit.vz)*900)/H,.55]:[0,0,0];ray[1]=Math.min(ray[1],1.05);
+  // Without a moon in frame, the strongest lamp casts the shafts.
+  const near=DL460.lights[0];if(!ray[2]&&near){ray[0]=near[0]/W;ray[1]=1-near[1]/H;ray[2]=.26*Math.min(1,near[4]);}
   dl450Draw('glow',lw,lh,{uLight:{tex:DL450.lightFbo.tex},uRay:ray},DL460.glow.fbo);
   const [low,high]=DL460_GRADE[climate.family]||DL460_GRADE.land;
-  dl450Draw('final',w,h,{...lit.u,uScene:{tex:scene.tex},uGlow2:{tex:DL460.glow.tex},uGain:(dark?.45:1)*(.55+.45*dl442FlashOpacity()),uRay:ray,uLow:low,uHigh:high,uDark:dark?1:0,uWetS:climate.wet||0,uRelief:dark?.35:.6,uGrain:data.settings.motion===false?0:.022,uLens:tier.sky>=1000?1:0});
+  dl450Draw('final',w,h,{...lit.u,uScene:{tex:scene.tex},uGlow2:{tex:DL460.glow.tex},uGain:(dark?.45:1)*(.55+.45*dl442FlashOpacity()),uRay:ray,uLow:low,uHigh:high,uDark:dark?1:0,uExpo:dark?0:1,uWetS:climate.wet||0,uRelief:dark?.35:.6,uGrain:data.settings.motion===false?0:.022,uLens:tier.sky>=1000?1:0});
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='copy';ctx.drawImage(DL450.surface,0,0);ctx.restore();DL450.counts.light++;DL460.counts.final++;
  });
 };
@@ -12574,7 +12586,7 @@ function dl460Tick(){
  const drift=dl450Climate().open?dl450Climate().wind*26:6;
  for(const p of DL460.puffs){p.age+=dt;p.x+=(p.vx+(p.kind==='smoke'?drift*p.age:0))*dt;p.y+=p.vy*dt;p.rot+=p.spin*dt;if(p.kind==='casing')p.vy+=1500*dt;}
  DL460.puffs=DL460.puffs.filter(p=>p.age<p.life);
- for(const p of particles)if(!DL460.seen.has(p)){DL460.seen.add(p);
+ for(const p of particles)if(!DL460.seen.has(p)){DL460.seen.add(p);dl480Burst(p);
   if(p.type==='ring'&&p.color==='#e8c794'){const s=p.size;DL460.counts.fire++;dl460Puff('fire',p.x,p.y-s*.22,{ground:p.ground,life:.85,size:s*1.15});for(let i=0;i<5;i++)dl460Puff('smoke',p.x+dl460Rnd(-.4,.4)*s,p.y-dl460Rnd(.1,.5)*s,{ground:p.ground,life:dl460Rnd(1.6,2.8),size:s*dl460Rnd(.5,.8),vy:dl460Rnd(-46,-22),alpha:.62,delay:.12});}
   else if(p.type==='hit'&&(DL460.mist=(DL460.mist||0)+1)%6===0)dl460Puff('mist',p.x,p.y,{ground:p.ground,life:.34,size:17,color:p.color,alpha:.5});}
  if(flash>0&&!(DL460.flash>0)&&phase==='combat'){const m=dl460Muzzle();if(m){const near=view==='front',k=near?1:view==='rear'?.3:.5;DL460.counts.smoke++;for(let i=0;i<2;i++)dl460Puff('smoke',m.x+dl460Rnd(-6,6)*k,m.y-8*k,{view,life:dl460Rnd(.5,.95),size:46*k,vx:dl460Rnd(-16,16),vy:-34*k,alpha:.26});
@@ -12591,7 +12603,7 @@ function dl460DrawPuffs(){
 }
 // Same particles, positions and durations as before; sparks become streaks and droplets follow their velocity.
 function dl460Particles(){
- dl470Shots();if(!dl460Rich())return false;dl460Tick();dl460DrawPuffs();ctx.save();ctx.lineCap='round';
+ dl470Shots();if(!dl460Rich())return false;dl460Tick();dl460DrawPuffs();dl480Spray();ctx.save();ctx.lineCap='round';
  for(const p of particles){const q=dl460Place(p.x,p.y,p.ground),life=clamp(p.life/p.max,0,1),s=q.scale||1;
   if(p.type==='ring'){const r=Math.max(.1,p.size*(1-life)*s);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=life*.7*dl442FlashOpacity();ctx.strokeStyle=p.color;for(const w of [9,3]){ctx.lineWidth=w*life*Math.max(.5,s);ctx.beginPath();ctx.ellipse(q.x,q.y,r,r*(isDepth()?.35:.42),0,0,Math.PI*2);ctx.stroke();}continue;}
   const e=dl460Place(p.x-p.vx*.035,p.y-p.vy*.035,p.ground),spark=p.type==='spark';ctx.globalCompositeOperation=spark?'lighter':'source-over';ctx.globalAlpha=life*(spark?dl442FlashOpacity():.95);
@@ -12610,7 +12622,7 @@ function dl460Fires(){
 function dl460Burn(p,s,seed){if(!dl460Rich())return false;for(let i=0;i<3;i++)dl460Flame(p.x+(-14+i*14)*s,p.feet-(4+i%2*26)*s,42*s,58*s,seed+i,.88);return true;}
 // The painted silhouette, laid on the ground away from the key light.
 function dl460Shadow(type,cell,box){
- if(dl450Tier()==='off')return false;const art=dl450Atlas(type,2);if(!art)return false;const key='shadow|'+type;let c=DL450Actors.cache.get(key);
+ if(DL480.mapped)return true;if(dl450Tier()==='off')return false;const art=dl450Atlas(type,2);if(!art)return false;const key='shadow|'+type;let c=DL450Actors.cache.get(key);
  if(!c){c=document.createElement('canvas');c.width=art.width;c.height=art.height;const g=c.getContext('2d');g.drawImage(art,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#03070a';g.fillRect(0,0,c.width,c.height);dl470Penumbra(c,Math.max(1,Math.round(c.height/(cell[3]*.25))));DL450Actors.cache.set(key,c);}
  const climate=dl450Climate(),yaw=DL450_YAW[currentView()]??0,vx=climate.open?Math.sin(climate.moon-yaw):.3,[sx,sy,cw,ch]=cell.map(v=>v*.25),[X,Y,DW,DH]=box;
  ctx.save();ctx.globalAlpha=climate.open?(climate.storm||climate.rain?.32:.50):.34;ctx.transform(1,0,vx*.62*(ctx.getTransform().a<0?-1:1),-.30,0,0);ctx.drawImage(c,sx,sy,cw,ch,X,Y,DW,DH);ctx.restore();DL460.counts.shadow++;return true;
@@ -12901,13 +12913,16 @@ void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,uTop0+(810.-uTop0)*(1.-gl_F
  float sh=1.;for(float i=1.;i<5.;i++){float q=ht(p+k.xz*i*.075*(1.+t*.05));sh=min(sh,1.-clamp((q-h-i*.030)*4.5,0.,.62)*(1.-i*.13));}
  float wide=texture(uNoise,vec3(p*.021,.15)).r,ao=clamp(.62+(h-wide*.34)*.95,.55,1.12);
  float g=l*mix(1.,sh,fade)*mix(1.,ao,.75);vec3 half_=normalize(k-v);float sp=pow(max(dot(n,half_),0.),mix(34.,14.,step(.5,uKind)))*(.10+.10*fract(h*7.));
- float c=.5*g+sp;if(uCaus>0.)c+=caustic(p*.62,uT*.7)*uCaus*fade*.5;c=mix(.5,c,uAmt*clamp((px.y-uTop0)/34.,0.,1.)*(.25+.75*fade));o=vec4(vec3(clamp(c,.08,.92)),1.);}`;
+ float c=.5*g+sp;if(uCaus>0.)c+=caustic(p*.62,uT*.7)*uCaus*fade*.5;c=mix(.5,c,uAmt*clamp((px.y-uTop0)/34.,0.,1.)*(.25+.75*fade));
+ // Ground albedo: damp moss, rust and dust over the aggregate; snow lets the light through and turns blue in its hollows.
+ float m1=texture(uNoise,vec3(p*.013,.65)).r,m2=texture(uNoise,vec3(p*.047,.9)).b;vec3 tint=uKind>1.5?mix(vec3(.97,1.,1.02),vec3(1.05,1.,.92),m2):uKind>.5?mix(vec3(.86,.98,1.16),vec3(1.05,1.02,.97),clamp(g*.9,0.,1.)):mix(mix(vec3(.97,1.01,.97),vec3(1.07,1.,.93),smoothstep(.35,.65,m1)),vec3(1.),smoothstep(.62,.35,m2)*.6);
+ o=vec4(clamp(vec3(c)*mix(vec3(1.),tint,clamp((px.y-uTop0)/60.,0.,1.)),.08,.92),1.);}`;
 // Painted bodies: normal and thickness maps from the art, wrapped light with blood-red scattering, Fresnel rim.
 DL450_FS.actor=`#version 300 es
 precision highp float;precision highp sampler3D;uniform sampler2D uLayer;uniform float uPx;${DL460_LIT}
 vec4 S(vec2 u,float l){vec4 c=textureLod(uLayer,u,l);return vec4(c.rgb/max(c.a,.02),c.a);}
 float ht(vec2 u){vec4 a=S(u,.6);return textureLod(uLayer,u,2.+uPx).a*1.1+textureLod(uLayer,u,3.4+uPx).a*1.5+lum(a.rgb)*.85;}
-void main(){vec2 u=gl_FragCoord.xy/uRes,e=1.25/uRes;vec4 c=texture(uLayer,u);if(c.a<.01){o=vec4(0.);return;}vec3 a=c.rgb/c.a;
+void main(){vec2 u=gl_FragCoord.xy/uRes,e=1.25/uRes;vec4 c=texture(uLayer,u);if(c.a<.01){o=vec4(0.);return;}vec3 a=albedo(c.rgb/c.a,S(u,4.5+uPx).rgb,S(u,8.).rgb,.42);
  vec2 g=vec2(ht(u+vec2(e.x,0.))-ht(u-vec2(e.x,0.)),ht(u+vec2(0.,e.y))-ht(u-vec2(0.,e.y)));vec3 N=normalize(vec3(-g*2.1,1.));
  float l=lum(a),near=lum(S(u,2.2+uPx).rgb),wide=lum(S(u,4.+uPx).rgb),thick=smoothstep(.35,1.,textureLod(uLayer,u,3.6+uPx).a);
  float ao=clamp(1.+(l-near)*.9+(near-wide)*.7,.58,1.16),nd=dot(N,uKey),w=.45,wrap=clamp((nd+w)/(1.+w),0.,1.);
@@ -13395,6 +13410,141 @@ function dl470pWarm(){
 // startWave and the end of a chapter film both pass here.
 const dl470pLaunchPrior=launchV18Wave;launchV18Wave=function(){const out=dl470pLaunchPrior();dl470pWarm();return out;};
 
+/* 0.48.0 — Shadow map, physical air, instanced particles. Presentation only: positions are read from the fight, never
+   written; particles are functions of the scene clock and an instance number, so nothing here keeps a simulation. */
+const DL480={air:null,airKey:'',casters:null,mapped:false,map:null,skins:new Map(),bursts:[],vao:null,buf:null,counts:{air:0,map:0,stage:0,casters:0,lamp:0,drawn:0,calls:0,spray:0}};
+// Single scattering: Rayleigh, Mie and ozone marched through a spherical shell, stored by azimuth and elevation.
+DL450_FS.air=`#version 300 es
+precision highp float;out vec4 o;uniform vec2 uRes;uniform float uHaze;
+const float R=6360.,T=6420.;const vec3 BR=vec3(.0058,.0135,.0331),BO=vec3(.00065,.00188,.00008);
+float hit(vec3 p,vec3 d,float r){float b=dot(p,d);return -b+sqrt(max(b*b-dot(p,p)+r*r,0.));}
+vec3 dens(float h){return vec3(exp(-h/8.),exp(-h/1.2),max(0.,1.-abs(h-25.)/15.));}
+vec3 ext(vec3 od,float m){return exp(-(BR*od.x+m*1.1*od.y+BO*od.z));}
+void main(){vec2 u=gl_FragCoord.xy/uRes;float az=u.x*3.14159,el=u.y*u.y*1.5708,m=.004+.020*uHaze;vec3 L=vec3(0.,sin(.30),cos(.30)),d=vec3(sin(az)*cos(el),sin(el),cos(az)*cos(el)),p=vec3(0.,R+.05,0.);
+ float len=hit(p,d,T),mu=dot(d,L),g=.76,pr=.0597*(1.+mu*mu),pm=.1194*(1.-g*g)*(1.+mu*mu)/((2.+g*g)*pow(1.+g*g-2.*g*mu,1.5));vec3 od=vec3(0.),S=vec3(0.);float last=0.;
+ for(int i=0;i<24;i++){float k=(float(i)+1.)/24.,t=len*k*k,s=t-last;vec3 q=p+d*(last+s*.5);last=t;vec3 n=dens(length(q)-R);od+=n*s;float l=hit(q,L,T);vec3 lo=vec3(0.);for(int j=0;j<6;j++)lo+=dens(length(q+L*l*(float(j)+.5)/6.)-R)*l/6.;S+=ext(od+lo,m)*(BR*n.x*pr+m*n.y*pm)*s;}
+ o=vec4(sqrt(clamp(1.-exp(-S*17.),0.,1.)),1.);}`;
+// Shadow map: every body is drawn from the light onto the ground plane. Red/blue keep blocker height, green/alpha coverage.
+const DL450_VSS={map:`#version 300 es
+layout(location=0)in vec4 aBase;layout(location=1)in vec4 aUV;layout(location=2)in vec4 aH;uniform vec3 uG0,uG1,uG2,uP;uniform vec2 uDim;uniform float uLamp;out vec2 vU;out float vH;
+void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);float H=mix(aH.x,aH.y,c.y);vec2 l=uLamp>.5?uP.xy-aBase.xy:uP.xy;l/=max(length(l),1e-3);vec2 ax=vec2(abs(l.y),-l.x*(l.y<0.?-1.:1.));ax=normalize(ax+vec2(.25,0.));
+ vec2 q=aBase.xy+ax*mix(aBase.z,aBase.w,c.x);vec3 g=uLamp>.5?vec3(q*uP.z-uP.xy*H,uP.z-H):vec3(q-uP.xy*H,1.);vec3 s=uG0*g.x+uG1*g.y+uG2*g.z;gl_Position=vec4(s.xy,0.,s.z);vU=mix(aUV.xy,aUV.zw,vec2(c.x,1.-c.y))/uDim;vH=clamp(H/220.,0.,1.);}`,
+// One quad, thousands of instances. Modes: 0 rain, 1 snow, 2 splash crowns, 3 emitters (attributes advance once per emitter).
+spray:`#version 300 es
+precision highp float;layout(location=0)in vec4 aPos;layout(location=1)in vec4 aVel;layout(location=2)in vec4 aCol;layout(location=3)in vec4 aT;uniform float uMode,uT,uPer,uWind,uSide;uniform vec3 uInk;uniform vec2 uRes;out vec2 vQ;out vec4 vC;out float vR;
+vec3 h3(float n){return fract(sin(vec3(n,n+17.13,n+71.7))*vec3(43758.55,22578.15,19642.35));}
+void main(){float id=float(gl_InstanceID);vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vec3 h=h3(id*1.317+uMode*9.);vec2 a,b;float w,al;vR=0.;vec3 ink=uInk;float glow=1.;
+ if(uMode<1.5){float snow=uMode,Z=mix(1.6,20.,h.z*h.z*.55+h.z*.45),v=mix(11.,1.5,snow),top=min(9.,2.6+Z*.36);float n=h.y*top-uT*v*(.85+.3*h.x),cyc=floor(n/top);vec3 k=h3(id*.731+cyc*5.7);float Y=n-cyc*top,X=(k.x-.5)*Z*2.3+uWind*(top-Y)*mix(-.20,-.55,snow)+snow*sin(uT*1.1+h.x*40.)*.22;
+  a=vec2(720.+900.*X/Z,270.-900.*(Y-2.6)/Z);float px=900./Z;vec2 vel=vec2(uWind*mix(2.2,.8,snow),v);b=a-vel*px*.034*(1.-snow);w=mix(max(.75,.0042*px),max(1.,.011*px),snow);vR=snow;al=mix(.34,.80,snow)*smoothstep(1.4,2.6,Z)*mix(1.,.45,Z/20.);if(snow>.5)b=a;}
+ else if(uMode<2.5){float s=floor(id/6.),q=h3(s*2.17).x,slot=floor(uT*2.2+q),t=fract(uT*2.2+q)*.45;vec3 k=h3(s*3.1+slot*7.3);float y=uSide>.5?mix(462.,738.,k.y):mix(300.,800.,sqrt(k.y)),m=uSide>.5?96.:(y-242.)/250.*96.;vec2 g=vec2(k.x*1440.,y),v=vec2((h.x-.5)*1.7,-(1.1+h.y*1.3));vec2 r=v*t+vec2(0.,4.9*t*t);a=g+r*m;b=a-(v+vec2(0.,9.8*t))*.012*m;w=max(.6,.007*m);al=r.y>0.?0.:.55*(1.-t*1.6);}
+ else{float n=mod(id,uPer);h=h3(n*1.913+aPos.w*3.7);float life=aT.y*(.55+.45*h.z),t=aT.x<0.?fract(uT/life+h.x)*life:aT.x;float cy=aT.x<0.?floor(uT/life+h.x):0.;vec3 k=h3(n*.77+cy*3.3+aPos.w);float an=k.x*6.2832,rr=sqrt(k.y);vec2 v=aVel.xy*(.55+.75*k.z)+vec2(cos(an),sin(an)*.8)*rr*aVel.z;
+  vec2 r=v*t+vec2(0.,.5*aT.z*t*t);vec2 vn=v+vec2(0.,aT.z*t);a=aPos.xy+(r+vec2((k.y-.5)*aT.w,0.))*aPos.z;b=a-vn*.022*aPos.z;w=max(.5,aVel.w*aPos.z*(.25+k.z*k.z*.8));al=t>life?0.:aCol.a*(1.-t/life)*smoothstep(0.,.05,t+.02);ink=abs(aCol.rgb);glow=aCol.r<0.?0.:1.;
+  // One instance in six is a soft puff of the same water, dust or blood.
+  if(glow>.5&&mod(n,6.)<.5){vR=1.;w=aVel.w*aPos.z*(5.+22.*t/life);b=a;al*=.16;}}
+ // Never thinner than a pixel of the layer: a hair-line is widened and dimmed instead of breaking into dots.
+ float mn=.80*1440./uRes.x;if(w<mn){al*=mix(1.,w/mn,.55);w=mn;}vec2 d=a-b;float L=length(d);vec2 t=L>.01?d/L:vec2(0.,1.),nr=vec2(-t.y,t.x);vec2 p=(a+b)*.5+t*c.y*(L*.5+w)+nr*c.x*w;vQ=c;vC=vec4(ink*al,al*glow);gl_Position=vec4(p.x/720.-1.,1.-p.y/405.,0.,al>0.?1.:0.);}`};
+DL450_FS.map=`#version 300 es
+precision highp float;in vec2 vU;in float vH;uniform sampler2D uSkin;uniform float uLamp;out vec4 o;void main(){if(texture(uSkin,vU).a<.42||vH<=0.)discard;o=uLamp>.5?vec4(0.,0.,vH,1.):vec4(vH,1.,0.,0.);}`;
+DL450_FS.spray=`#version 300 es
+precision highp float;in vec2 vQ;in vec4 vC;in float vR;out vec4 o;void main(){float r=mix(smoothstep(1.,.25,abs(vQ.x))*smoothstep(1.,.55,abs(vQ.y)),smoothstep(1.,.2,length(vQ)),vR);o=vC*r;}`;
+// Ground receiver: blocker search, then a filter as wide as the blocker is high. Aerial perspective shares the pass.
+DL450_FS.stage=`#version 300 es
+precision highp float;uniform vec2 uRes;uniform sampler2D uMap;uniform float uTop0,uHy,uSide,uKeyK,uAir;uniform vec4 uLamp4;uniform vec3 uHaze;out vec4 o;
+float shade(vec2 u,vec2 ch,float s,float j){vec2 px=vec2(1./1440.,1./810.);float lodMax=5.;if(dot(textureLod(uMap,u,lodMax).ga,ch)<.002)return 0.;
+ float hs=0.,cs=0.;for(int i=0;i<8;i++){float a=float(i)*2.4+j,r=sqrt((float(i)+.5)/8.)*24.*s;vec4 m=textureLod(uMap,u+vec2(cos(a),sin(a)*.45)*r*px,1.);float c=dot(m.ga,ch);hs+=dot(m.rb,ch);cs+=c;}if(cs<.01)return 0.;
+ float H=hs/cs,p=mix(1.,20.*s,H),l=clamp(log2(p*uRes.x/1440.*.45),0.,3.),v=0.;for(int i=0;i<12;i++){float a=float(i)*2.4+j,r=sqrt((float(i)+.5)/12.)*p;v+=dot(textureLod(uMap,u+vec2(cos(a),sin(a)*.5)*r*px,l).ga,ch);}return v/12.*(1.-.40*H);}
+void main(){vec2 p=vec2(gl_FragCoord.x/uRes.x*1440.,uTop0+(810.-uTop0)*(1.-gl_FragCoord.y/uRes.y)),u=vec2(p.x/1440.,1.-p.y/810.);float s=uSide>.5?1.:clamp((p.y-242.)/250.,.12,2.4),j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*.8,sh=0.;
+ if(p.y>uHy){if(uKeyK>0.)sh=shade(u,vec2(1.,0.),s,j)*uKeyK;if(uLamp4.w>0.){vec2 d=(p-uLamp4.xy)*vec2(1.,2.2);float w=uLamp4.w/(1.+dot(d,d)/(uLamp4.z*uLamp4.z));if(w>.02)sh=1.-(1.-sh)*(1.-shade(u,vec2(0.,1.),s,j)*w);}}
+ float z=uSide>.5?mix(2.6,9.,smoothstep(520.,446.,p.y)):2.4/max(s,.12),a=uAir*(1.-exp(-max(z-2.2,0.)*.055));a*=smoothstep(uTop0,uHy,p.y);
+ o=vec4(uHaze*a,1.-(1.-sh)*(1.-a));}`;
+
+// The table follows the weather in coarse steps; a quiet sky never recomputes it.
+function dl480Air(climate){
+ const haze=Math.round(clamp(.25+.35*climate.rain+.45*climate.fog+.25*climate.snow,0,1)*8)/8,gl=DL450.gl;if(DL480.air&&DL480.airGl===gl&&DL480.airKey===haze&&gl.isTexture(DL480.air.tex))return DL480.air;
+ if(!DL480.air||DL480.airGl!==gl||!gl.isTexture(DL480.air.tex)){DL480.air=dl450Target(gl,128,64);DL480.airGl=gl;}dl450Draw('air',128,64,{uHaze:haze},DL480.air.fbo);DL480.airKey=haze;DL480.counts.air++;return DL480.air;
+}
+// Instanced draw through the shared pass: attributes in vec4 groups, advanced every `per` instances.
+function dl480Bind(data,groups,per){
+ const gl=DL450.gl;if(!DL480.vao||DL480.vaoGl!==gl||!gl.isVertexArray(DL480.vao)){DL480.vao=gl.createVertexArray();DL480.buf=gl.createBuffer();DL480.vaoGl=gl;}
+ gl.bindVertexArray(DL480.vao);gl.bindBuffer(gl.ARRAY_BUFFER,DL480.buf);if(data)gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
+ for(let i=0;i<4;i++){if(data&&i<groups){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,groups*16,i*16);gl.vertexAttribDivisor(i,per);}else gl.disableVertexAttribArray(i);}
+}
+function dl480Instanced(name,w,h,uniforms,{fbo=null,n,data=null,groups=0,per=1,max=false}){const gl=DL450.gl;dl480Bind(data,groups,per);try{dl450Draw(name,w,h,uniforms,fbo,{n,max});}finally{gl.bindVertexArray(DL450.vao);}DL480.counts.drawn+=n;DL480.counts.calls++;}
+
+// ---------------------------------------------------------------- shadow map
+function dl480Skin(type){
+ const gl=DL450.gl,art=dl450Atlas(type,2);if(!art)return null;let e=DL480.skins.get(type);if(e&&e.gl===gl&&e.w===art.width&&e.h===art.height&&gl.isTexture(e.tex))return e;if(e&&e.gl===gl)gl.deleteTexture(e.tex);
+ const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,art);for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ DL480.skins.set(type,{gl,tex,w:art.width,h:art.height});if(DL480.skins.size>40){const [k,old]=DL480.skins.entries().next().value;if(old.gl===gl)gl.deleteTexture(old.tex);DL480.skins.delete(k);}return DL480.skins.get(type);
+}
+// Called by dl450DrawBody while DL480.casters is open: the exact frame about to be painted, in ground units.
+function dl480Cast(type,x,feet,[X,Y,DW,DH],[u0,v0,u1,v1],flip){
+ const depth=isDepth(),s=depth?(feet-242)/250:1;if(s<.16)return;const m=mirrorDrawing,px=m?W-x:x,base=depth?[(px-720)/s,900/s]:[px,(642-feet)*2.5];let a=X/s,b=(X+DW)/s;if(flip!==m){[a,b]=[-a,-b];}
+ (DL480.casters.get(type)||DL480.casters.set(type,[]).get(type)).push(...base,a,b,u0,v0,u1,v1,Math.max(0,-(Y+DH)/s),-Y/s,0,0);
+}
+// The strongest nearby flame or shot also throws shadows: [x,z,height] on the ground plane, then its screen footprint.
+function dl480Lamp(){
+ const depth=isDepth(),view=currentView(),m=mirrorDrawing,sx=x=>m?W-x:x,at=(x,y,h)=>{const s=depth?Math.max(.2,(y-242)/250):1;return depth?[(x-720)/s,900/s,h]:[sx(x),(642-y)*2.5,h];};
+ if(flash>0&&phase==='combat'){const q=dl460Muzzle();if(q){const k=.8*dl442FlashOpacity()*clamp(flash/.05,.4,1);if(view==='front')return {p:[(q.x-720)/2.2,330,235],s:[q.x,810,900,k]};if(view==='rear'){const g=depthGround(1130,557);return {p:at(g.x,g.y,135),s:[g.x,g.y,420,k]};}return {p:at(q.x,557,Math.max(95,557-q.y)),s:[sx(q.x),557,560,k]};}}
+ const f=fires[0];if(f){const q=dl460Place(f.x,f.y,f.ground??inferFeet(f.x,f.y)),k=data.settings.motion===false?1:.88+.12*Math.sin(worldTime*19)*Math.sin(worldTime*11.3);return {p:at(q.x,q.y,125),s:[sx(q.x),q.y,430*q.scale+60,.68*k*Math.min(1,f.life)]};}
+ return null;
+}
+// Runs once per frame between the ground and the bodies.
+function dl480Stage(){
+ DL480.mapped=false;if(!run||!['combat','paused'].includes(phase))return;
+ dl450Guard(tier=>{if(!tier.light)return false;const climate=dl450Climate(),f=climate.family;if(f==='water')return false;const depth=isDepth(),gl=DL450.gl;
+  DL480.casters=new Map();try{for(const z of enemies)if(!z.dead&&targetVisible(z)){const p=dl450Seen(z);if(p)dl450DrawBody(z,p,depth);}}finally{var set=DL480.casters;DL480.casters=null;}
+  const mw=tier.light*2+(tier.light>400?64:0),mh=Math.round(mw*H/W);if(!DL480.map||DL480.map.gl!==gl||DL480.map.w!==mw||!gl.isTexture(DL480.map.tex)){if(DL480.map?.gl===gl)dl450Free(DL480.map);DL480.map={...dl450Target(gl,mw,mh,true),gl};}
+  const G=depth?[[1.25,0,0],[0,1-242/405,1],[0,-900*250/405,0]]:[[1/720,0,0],[0,1/1012.5,0],[-1,1-642/405,1]],lit=dl460Lit(climate),q=Math.hypot(lit.vx,lit.vz)||1,key=climate.open?[lit.vx/q*1.15,lit.vz/q*1.15,1]:[.42,.34,1],lamp=dl480Lamp();
+  gl.bindFramebuffer(gl.FRAMEBUFFER,DL480.map.fbo);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);let n=0;
+  for(const [type,list] of set){const skin=dl480Skin(type);if(!skin)continue;const data=new Float32Array(list),k=list.length/12;n+=k;for(const [P,l] of lamp?[[key,0],[lamp.p,1]]:[[key,0]])dl480Instanced('map',mw,mh,{uG0:G[0],uG1:G[1],uG2:G[2],uP:P,uLamp:l,uDim:[skin.w*4,skin.h*4],uSkin:{tex:skin.tex}},{fbo:DL480.map.fbo,n:k,data,groups:3,max:true});}
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,DL480.map.tex);gl.generateMipmap(gl.TEXTURE_2D);if(n){DL480.counts.map++;DL480.counts.casters+=n;DL460.counts.shadow+=n;DL470M.counts.soft+=n;if(lamp)DL480.counts.lamp++;}
+  const air=climate.open&&f!=='air'?.55+.35*climate.fog+.25*climate.rain:0;if(!n&&!air){DL480.mapped=true;return;}
+  const hy=depth?250:447,top=air?hy-70:hy,w=tier.sea,h=Math.round(w*(H-top)/W),u=dl450Common(climate);
+  dl450Draw('stage',w,h,{uMap:{tex:DL480.map.tex},uTop0:top,uHy:hy,uSide:depth?0:1,uKeyK:climate.open?(climate.storm||climate.rain?.56:.78):.6,uLamp4:lamp?lamp.s:[0,0,1,0],uAir:air,uHaze:u.uHor.map((v,i)=>v*.78+u.uZen[i]*.35+.02+u.uFlash*.12)});
+  dl450Blit(DL450.surface,0,top,W,H-top);DL480.counts.stage++;DL480.mapped=true;
+ });
+}
+
+// ---------------------------------------------------------------- instanced particles
+// Drawn into the weather layer that is already open, over the fog.
+function dl480Precip(climate,tier,w,h){
+ const t=data.settings.motion===false?worldTime*.35:worldTime,rich=tier.light>400?1.8:1,ink=dl450Common(climate).uHor.map((v,i)=>v*.45+[.52,.60,.66][i]+dl450Lightning(climate)*.4),base={uT:t%600,uWind:climate.wind,uSide:isDepth()?0:1,uPer:1,uInk:ink};
+ if(climate.rain>0){dl480Instanced('spray',w,h,{...base,uMode:0},{n:Math.round(1100*rich*climate.rain)});if(climate.open&&!['air','water'].includes(climate.family)&&data.settings.motion!==false)dl480Instanced('spray',w,h,{...base,uMode:2},{n:Math.round(130*rich*climate.rain)*6});}
+ if(climate.snow>0)dl480Instanced('spray',w,h,{...base,uMode:1},{n:Math.round(1500*rich*climate.snow)});
+}
+// Watches the particles the fight already creates; one in three hits is enough to read as a spray.
+function dl480Burst(p){
+ const blood=p.type==='hit',boom=p.type==='ring'&&p.color==='#e8c794';if(!blood&&!boom&&p.type!=='spark')return;if(!boom&&(DL480.tick=(DL480.tick||0)+1)%3)return;
+ if(DL480.bursts.length>=24)DL480.bursts.shift();DL480.bursts.push({kind:boom?'boom':blood?'blood':'chip',x:p.x,y:p.y,ground:p.ground,at:worldTime,color:/^#[0-9a-f]{6}$/i.test(p.color)?dl450Rgb(p.color):[.4,.3,.25],seed:dl460Rnd(0,90)});
+}
+// Emitter = [x,y,px per metre,seed | vx,vy,spread,size | r,g,b,a (red<0: additive) | age(<0: endless),life,gravity,width], in metres.
+function dl480Emitters(climate){
+ const E=[],on=data.settings.motion!==false,depth=isDepth(),fam=climate.family,view=currentView(),sea=fam==='water',wade=sea||climate.id==='metroFlood',water=[.74,.84,.86],add=(x,y,m,seed,...r)=>{if(E.length<16*40)E.push(mirrorDrawing?W-x:x,y,m,seed,mirrorDrawing?-r[0]:r[0],...r.slice(1));};
+ DL480.bursts=DL480.bursts.filter(b=>worldTime>=b.at&&worldTime-b.at<1.3);
+ for(const b of DL480.bursts){const q=dl460Place(b.x,b.y,b.ground),m=96*q.scale,a=worldTime-b.at;
+  if(b.kind==='blood')add(q.x,q.y,m,b.seed,depth?0:-1.6,-1.1,1.9,.020,...b.color.map(v=>v*.9),.95,a,.55,9.8,.1);
+  else if(b.kind==='chip')add(q.x,q.y,m,b.seed,0,-1.5,1.6,.016,.62,.58,.50,.75,a,.45,9.8,.05);
+  else{if(sea)add(q.x,q.y,m,b.seed,0,-7,2.6,.042,...water,.9,a,1.25,9.8,.7);else add(q.x,q.y,m,b.seed,0,-4.2,3.8,.036,.13,.11,.09,1,a,1.1,9.8,.6);add(q.x,q.y-20*q.scale,m,b.seed+7,0,-2.8,4.6,.020,-1,.62,.22,1.1*dl442FlashOpacity(),a,1,5,.4);}}
+ if(on){
+  const step=wade?[...water,.62]:climate.family==='north'?[.86,.91,.95,.5]:climate.wet>.3?[.66,.74,.78,.42]:null;
+  for(const z of enemies)if(!z.dead&&targetVisible(z)&&!z.type.startsWith('air')&&(step||z.burn>0)&&!(dl401Dark()&&!darkEnemyLit(z))){const p=isDepth()?projectedEnemy(z):{x:z.x,feet:z.feet,scale:1,size:z.size};if(p.feet<255||p.feet>830)continue;const m=96*p.scale;if(step)add(p.x,p.feet-(sea?16*p.size:0),m,z.id%89,depth?0:.35,wade?-1.7:-.9,wade?.9:.6,wade?.020:.015,...step,-1,wade?.5:.32,9.8,wade?.5:.35);if(z.burn>0)add(p.x,p.feet-50*p.size,m,z.id%89+3,.1,-1.2,.45,.014,-1,.55,.18,1,-1,.9,-.8,.3);}
+  for(const f of fires.slice(0,4)){const q=dl460Place(f.x,f.y,f.ground??inferFeet(f.x,f.y));add(q.x,q.y-20*q.scale,96*q.scale,f.x%50,.15,-1.6,.55,.015,-1,.58,.2,1*Math.min(1,f.life),-1,1.3,-.7,1.2);}
+  const rough=1+climate.storm*.7;
+  if(sea&&view!=='rear'){if(depth)for(const [x,v] of[[250,-1.2],[520,-.3],[930,.3],[1215,1.2]])add(x,602,150,x%31,v,-2.1*rough,1.1,.016,...water,.6,-1,.85,9.8,1.1);else for(const [x,v,k] of[[1046,-2.1,1],[1120,-1.1,.6],[1290,-.7,.4]])add(x,752,110,x%37,v,-2.6*rough*k,1.1,.024,...water,.85,-1,.7,9.8,.7);}
+  if(fam==='highway'&&!depth)for(const x of[1098,1388])add(x,734,105,x%41,-3.2,-.9,.7,climate.wet>.3?.018:.015,...(climate.wet>.3?[...water,.6]:[.46,.41,.34,.42]),-1,.55,climate.wet>.3?9.8:2.5,.25);
+ }
+ return E;
+}
+function dl480Spray(){
+ dl450Guard(tier=>{if(!tier.light)return false;const climate=dl450Climate(),E=dl480Emitters(climate);if(!E.length)return;const per=tier.light>400?66:40,w=tier.front,h=Math.round(w*H/W),n=E.length/16;
+  dl450Layer('spray',w,h,60,currentView(),()=>{const s=DL450.surface;if(s.width!==w||s.height!==h){s.width=w;s.height=h;}const gl=DL450.gl;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);dl480Instanced('spray',w,h,{uMode:3,uT:worldTime%600,uPer:per,uWind:0,uSide:0,uInk:[1,1,1]},{n:n*per,data:new Float32Array(E),groups:4,per});DL480.counts.spray+=n;});
+  dl450Blit(DL450.layers.spray.c,0,0,W,H);
+ });
+}
+queueMicrotask(()=>{if(window.__DL)window.__DL.lighting480={state:()=>({...DL480.counts,mapped:DL480.mapped,bursts:DL480.bursts.length,error:DL450.ready?DL450.gl.getError():0}),burst:(type,x,y,ground)=>dl480Burst({type,x,y,ground,color:type==='ring'?'#e8c794':'#8a2b22'}),
+ read:which=>{const gl=DL450.gl,t=which==='air'?DL480.air:DL480.map;if(!t)return null;const d=new Uint8Array(t.w*t.h*4);gl.bindFramebuffer(gl.FRAMEBUFFER,t.fbo);gl.readPixels(0,0,t.w,t.h,gl.RGBA,gl.UNSIGNED_BYTE,d);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return {w:t.w,h:t.h,d:Array.from(d)};}};});
+
 
 })();
 </script>
@@ -13586,7 +13736,7 @@ ensureLayer();requestAnimationFrame(tick);requestAnimationFrame(gamepadTick);
 <script id="dl42-ui-script">/* DERNIERE LIGNE 0.42.0 — POSTE DE COMMANDEMENT UI */
 (()=>{
 'use strict';
-const VERSION='0.47.0';
+const VERSION='0.48.0';
 const $id=id=>document.getElementById(id);
 const shell=$id('shell');
 if(!shell||shell.dataset.dl42Installed==='1')return;
@@ -13690,7 +13840,7 @@ window.DL42UI={version:VERSION,toggleFullscreen,decorate,combatLine,sceneFlash};
    Progressive disclosure / compact HUD. Presentation only. */
 (()=>{
 'use strict';
-const VERSION='0.47.0';
+const VERSION='0.48.0';
 const $=id=>document.getElementById(id),shell=$('shell');
 if(!shell||shell.dataset.dl44Installed==='1')return;
 shell.dataset.dl44Installed='1';shell.classList.add('dl43-ui');

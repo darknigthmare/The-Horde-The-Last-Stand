@@ -46,10 +46,11 @@ const DL450_VS=`#version 300 es
 void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}`;
 const DL450_HEAD=`#version 300 es
 precision highp float;precision highp sampler3D;
-out vec4 o;uniform vec2 uRes;uniform float uT,uH,uYaw,uCover,uStorm,uFlash,uSkyH,uTop0;uniform vec3 uZen,uHor,uGlow,uMoon,uGround;uniform sampler3D uNoise;
+out vec4 o;uniform vec2 uRes;uniform float uT,uH,uYaw,uCover,uStorm,uFlash,uSkyH,uTop0;uniform vec3 uZen,uHor,uGlow,uMoon,uGround;uniform sampler3D uNoise;uniform sampler2D uAir;
 const float F=900.;
 vec3 yaw(vec3 d,float a){float c=cos(a),s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
 vec3 air(vec3 d){float u=max(d.y,0.);vec3 c=mix(uHor,uZen,1.-exp(-u*4.2));
+ vec2 q=normalize(d.xz+1e-4);vec3 s=texture(uAir,vec2(acos(clamp(dot(q,normalize(uMoon.xz)),-1.,1.))/3.14159,sqrt(asin(clamp(u,0.,1.))/1.5708))).rgb;s*=s;s=mix(vec3(dot(s,vec3(.30,.59,.11))),s,.45);c=c*(.70+.80*s)+s*vec3(.050,.055,.060)*(1.-uStorm*.5);
  float g=pow(max(dot(normalize(d.xz+1e-4),-normalize(uMoon.xz)),0.),3.);c+=uGlow*g*exp(-u*7.);
  float m=max(dot(d,uMoon),0.);c+=vec3(.17,.21,.25)*(pow(m,30.)*.34+pow(m,260.)*.5)*(1.-uStorm*.6);return c;}
 `;
@@ -69,7 +70,7 @@ float den(vec3 p,bool fine){float h=clamp((p.y-uBot)/(uTop-uBot),0.,1.);vec3 q=p
  float c=clamp(uCover+(low-.5)*.75,0.,1.);float b=texture(uNoise,q).r;float shape=smoothstep(0.,.16,h)*smoothstep(1.,.45+.4*uStorm,h);
  float d=smoothstep(1.-c,1.-c+.34,b*shape+.12*shape*uStorm);if(fine&&d>0.)d=clamp(d-(1.-texture(uNoise,q*4.3+uWind*.6).g)*.38*(1.-d*.6),0.,1.);return d;}
 void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,uSkyH*(1.-gl_FragCoord.y/uRes.y));vec3 d=yaw(normalize(vec3(px.x-720.,uH-px.y,F)),uYaw);
- vec3 col=air(d);if(d.y<0.)col=mix(uHor,uGround,1.-exp(d.y*7.));
+ vec3 col=air(d),hz=mix(uHor,air(normalize(vec3(d.x,0.,d.z))),.6);if(d.y<0.)col=mix(hz,uGround,1.-exp(d.y*7.));
  // Stars and a cratered moon only exist where the volume lets them through.
  if(uStars>0.&&d.y>0.){vec3 g=floor(d*210.);float r=fract(sin(dot(g,vec3(12.99,78.23,37.72)))*43758.5);vec3 f=fract(d*210.)-.5;col+=step(.9965,r)*smoothstep(.34,.0,length(f))*uStars*vec3(.62,.70,.78)*(.6+.4*sin(uT*2.+r*900.));}
  float md=acos(clamp(dot(d,uMoon),-1.,1.));if(md<.034){vec3 n=(d-uMoon)*31.;float cr=texture(uNoise,n*.32+.3).g;col=mix(col,vec3(.80,.79,.72)*(.52+.46*cr),smoothstep(.034,.0305,md)*(1.-uStorm*.8));}
@@ -85,7 +86,7 @@ void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,uSkyH*(1.-gl_FragCoord.y/uR
    vec3 amb=mix(uHor*.42+uGlow*.38,uZen*.95+vec3(.05,.065,.08),hh);
    vec3 li=vec3(.74,.80,.86)*lt*ph*(1.-uStorm*.35)+amb*(.62+.55*lt);
    float fx=length(p.xz-vec2(6.,7.)*vec2(sin(floor(uT/7.3)*2.4),cos(floor(uT/7.3)*2.4)));li+=vec3(.75,.85,1.15)*uFlash*1.6*exp(-fx*.22);
-   float e=exp(-k*st*3.4);vec3 fogged=mix(li,uHor*.92,1.-exp(-t*.055));L+=T*(1.-e)*fogged;dist+=T*(1.-e)*t;T*=e;if(T<.02)break;}
+   float e=exp(-k*st*3.4);vec3 fogged=mix(li,hz*.92,1.-exp(-t*.055));L+=T*(1.-e)*fogged;dist+=T*(1.-e)*t;T*=e;if(T<.02)break;}
   float far=exp(-t0*.035);col=mix(col,col*T+L,far);}
  col+=vec3(.10,.13,.18)*uFlash*.5;o=vec4(pow(clamp(col,0.,1.),vec3(.96)),1.);}`,
 water:DL450_HEAD+DL470_CAUSTIC+`uniform sampler2D uSky;uniform vec4 uLp[8];uniform vec3 uLc[8];uniform float uLn,uShal;uniform float uAmp,uCamH,uFlow,uWake,uRain,uWet,uHasSky,uSide;uniform vec3 uDeep,uLamp;
@@ -107,7 +108,7 @@ void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,uTop0+(810.-uTop0)*(1.-gl_F
  if(uWake>0.){float x=abs(p.x),b=2.1+p.y*.10;float arm=exp(-pow((x-b)/(.55+p.y*.02),2.));float mid=exp(-pow(x/(1.6+p.y*.012),2.))*.55;foam+=uWake*(arm+mid)*smoothstep(.38,.66,tex)*exp(-p.y*.022);}
  c=mix(c,vec3(.70,.78,.77)*(.55+.45*length(uHor)),clamp(foam,0.,.85)*(.35+.65*fade));c+=uFlash*vec3(.10,.13,.18)*fr;
  c=mix(c,uHor*.86,1.-exp(-t*.0065));o=vec4(clamp(c,0.,1.),1.);}`,
-front:DL450_HEAD+`uniform float uFog,uRain,uSnow,uWindX,uDepth,uLampOn,uGust,uLn;uniform vec2 uAim,uMoonS;uniform vec4 uLp[8];uniform vec3 uLc[8];
+front:DL450_HEAD+`uniform float uFog,uRain,uDepth,uLampOn,uGust,uLn;uniform vec2 uAim,uMoonS;uniform vec4 uLp[8];uniform vec3 uLc[8];
 float n3(vec3 p){return texture(uNoise,p).r;}
 void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,810.*(1.-gl_FragCoord.y/uRes.y));float A=0.;vec3 C=vec3(0.);
  if(uFog>0.){vec2 q=px/1440.;float dr=uT*(.006+.012*uGust);float f=n3(vec3(q.x*1.1-dr,q.y*2.6,uT*.008))*.62+texture(uNoise,vec3(q.x*2.6-dr*1.9,q.y*5.2,.3+uT*.013)).b*.38;
@@ -119,10 +120,7 @@ void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,810.*(1.-gl_FragCoord.y/uRe
    vec3 li=am*lt;for(int j=0;j<8;j++){if(float(j)>=uLn)break;vec2 dl=(px-uLp[j].xy)*vec2(1.,1.25);float r=length(dl)/(uLp[j].z*(1.05-.35*z));li+=uLc[j]*exp(-r*r*3.)*(.18+.62*d);}
    S+=T*e*li;T*=1.-e;}
   S=T<.995?S/(1.-T):am;C=S*a;A=a;}
- if(uRain>0.){for(int i=0;i<4;i++){float k=float(i),s=1.+k*.55;vec2 q=px;q.x+=q.y*(.10+.16*uWindX)*(1.+k*.06);vec2 g=vec2(q.x/(7.+k*5.),(q.y-uT*(1150.+k*330.))/(150.+k*66.));float id=floor(g.x);float h=fract(sin(id*91.7+k*17.)*4758.5);g.y+=h*7.;float row=floor(g.y),r=fract(sin(id*12.9+row*78.2+k)*43758.5);
-   vec2 f=fract(g);float on=step(1.-.34*uRain,r);float st=smoothstep(.5,.0,abs(f.x-.5)*(6.-k*.7))*smoothstep(0.,.55,f.y)*smoothstep(1.,.72,f.y)*on;float a=st*(.10+.052*k)*(1.-.35*smoothstep(560.,810.,px.y));vec3 rc=mix(vec3(.64,.74,.80),uHor*1.5,.25)+uFlash;C+=rc*a*(1.-A);A+=a*(1.-A);}
-  float veil=n3(vec3(px.x*.0009-uT*.05,px.y*.0004,uT*.02))*.13*uRain;C+=uHor*veil*(1.-A);A+=veil*(1.-A);}
- if(uSnow>0.){for(int i=0;i<5;i++){float k=float(i),sz=26.+k*21.;vec2 q=px;q.x-=uT*(30.+k*26.)*uWindX+sin(uT*.8+k*2.+px.y*.006)*(9.+k*5.);q.y-=uT*(38.+k*27.);vec2 g=q/sz,id=floor(g);vec2 h=fract(sin(vec2(dot(id,vec2(127.1,311.7))+k,dot(id,vec2(269.5,183.3))+k))*43758.5);float on=step(1.-.42*uSnow,fract(h.x*7.3+h.y));float d=length(fract(g)-.2-.6*h)*sz;float R=1.1+k*.75;float a=smoothstep(R,R*.25,d)*on*(.72-.07*k);vec3 sc=vec3(.80,.86,.90)+uFlash*.3;C+=sc*a*(1.-A);A+=a*(1.-A);}}
+ if(uRain>0.){float veil=n3(vec3(px.x*.0009-uT*.05,px.y*.0004,uT*.02))*.13*uRain;C+=uHor*veil*(1.-A);A+=veil*(1.-A);}
  C+=vec3(.55,.66,.86)*uFlash*.10;o=vec4(C,A);}`,
 bright:`#version 300 es
 precision highp float;out vec4 o;uniform vec2 uRes;uniform float uEmis;uniform sampler2D uScene,uEmit;
@@ -134,9 +132,9 @@ vec3 g(vec2 u,float l){vec2 e=exp2(l)/vec2(textureSize(uLight,0));vec3 s=vec3(0.
 void main(){vec2 u=gl_FragCoord.xy/uRes;vec3 a=texture(uScene,u).rgb;vec3 near=g(u,1.)*.30+g(u,2.)*.34,far=g(u,3.)*.5+g(u,4.)*.75+g(u,5.)*.9+g(u,6.)*.8;
  vec3 c=near*.26+far*(a*2.1+.035);o=vec4(clamp(c*uGain,0.,.6),1.);}`
 };
-function dl450Program(gl,fs){
+function dl450Program(gl,fs,vs=DL450_VS){
  const make=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s)||'shader');return s;};
- const p=gl.createProgram();gl.attachShader(p,make(gl.VERTEX_SHADER,DL450_VS));gl.attachShader(p,make(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+ const p=gl.createProgram();gl.attachShader(p,make(gl.VERTEX_SHADER,vs));gl.attachShader(p,make(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p)||'link');return {p,u:new Map()};
 }
 function dl450Target(gl,w,h,mips=false){
@@ -155,7 +153,7 @@ function dl450Init(){
   if(!DL450.surface){c.addEventListener('webglcontextlost',e=>{e.preventDefault();DL450.ready=false;DL450.failed=true;});c.addEventListener('webglcontextrestored',()=>{DL450.failed=false;DL450.layers={};DL450.skyFbo=DL450.lightFbo=null;});}
   DL450.surface=c;DL450.gl=gl;const info=gl.getExtension('WEBGL_debug_renderer_info');
   DL450.software=/swiftshader|llvmpipe|software|basic render/i.test(info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'');
-  gl.bindVertexArray(gl.createVertexArray());DL450.programs={};
+  gl.bindVertexArray(DL450.vao=gl.createVertexArray());DL450.programs={};
   const n=DL450_TIERS[dl450Tier()]?.noise||32,tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,tex);gl.texStorage3D(gl.TEXTURE_3D,Math.log2(n)%1?1:Math.log2(n)+1,gl.RGBA8,n,n,n);
   for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_3D,k,gl.REPEAT);
   gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -164,14 +162,15 @@ function dl450Init(){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(f);gl.deleteProgram(q.p);DL450.noise=tex;DL450.ready=true;return true;
  }catch(error){DL450.failed=true;DL450.error=String(error?.message||error);console.warn('Atmosphère WebGL indisponible, rendu Canvas conservé.',DL450.error);return false;}
 }
-function dl450Draw(name,w,h,uniforms,fbo=null){
- const gl=DL450.gl,q=DL450.programs[name]||(DL450.programs[name]=dl450Program(gl,DL450_FS[name]));gl.useProgram(q.p);
+// inst: {n, max} draws n instanced quads over what the target already holds.
+function dl450Draw(name,w,h,uniforms,fbo=null,inst=null){
+ const gl=DL450.gl,q=DL450.programs[name]||(DL450.programs[name]=dl450Program(gl,DL450_FS[name],DL450_VSS[name]));gl.useProgram(q.p);
  if(!fbo){const c=DL450.surface;if(c.width!==w||c.height!==h){c.width=w;c.height=h;}}
- gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,w,h);if(inst){gl.enable(gl.BLEND);gl.blendEquation(inst.max?gl.MAX:gl.FUNC_ADD);gl.blendFunc(gl.ONE,inst.max?gl.ONE:gl.ONE_MINUS_SRC_ALPHA);}else{gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);}
  let unit=0;for(const [k,v] of Object.entries({uRes:[w,h],...uniforms})){let loc=q.u.get(k);if(loc===undefined){loc=gl.getUniformLocation(q.p,k);q.u.set(k,loc);}if(!loc)continue;
   if(v&&v.tex){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(v.volume?gl.TEXTURE_3D:gl.TEXTURE_2D,v.tex);gl.uniform1i(loc,unit++);}
   else if(typeof v==='number')gl.uniform1f(loc,v);else if(v.n)gl['uniform'+v.n+'fv'](loc,v.v);else gl['uniform'+v.length+'fv'](loc,v);}
- gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0);
+ if(inst)gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,inst.n);else gl.drawArrays(gl.TRIANGLES,0,3);gl.activeTexture(gl.TEXTURE0);
 }
 // Each pass keeps its last picture, so slow machines refresh weather less often without dropping it.
 function dl450Layer(name,w,h,hz,key,paint){
@@ -198,15 +197,15 @@ function dl450Sky(horizon,{below=horizon+2,altitude=null}={}){
   const u=dl450Common(climate),w=tier.sky,h=Math.max(48,Math.round(w*below/W)),t=dl450Clock(),speed=climate.family==='air'?.055:climate.family==='highway'?.010:climate.family==='metro'?.008:.0035;
   if(!DL450.skyFbo||DL450.skyFbo.w!==w||DL450.skyFbo.h!==h){dl450Free(DL450.skyFbo);DL450.skyFbo=dl450Target(DL450.gl,w,h);}
   const sky={horizon,below},hz=climate.family==='air'?Math.min(30,tier.skyHz*4):u.uFlash?Math.max(tier.skyHz,20):tier.skyHz,key=[climate.id,currentView(),horizon,below,u.uFlash>0].join();
-  const all={...u,uH:horizon,uSkyH:below,uSteps:tier.steps,uShadow:tier.shadow,uCam:altitude??.02,uBot:altitude?.6:1.15,uTop:altitude?1.85:2.75,uStars:climate.storm||climate.rain?0:.9,uGround:altitude?[.055,.075,.09]:u.uHor,uWind:[t*speed*(climate.storm?1.9:1)+dl450Hash(climate.id)*5,t*.0012,t*speed*.4]};
+  const all={...u,uAir:{tex:dl480Air(climate).tex},uH:horizon,uSkyH:below,uSteps:tier.steps,uShadow:tier.shadow,uCam:altitude??.02,uBot:altitude?.6:1.15,uTop:altitude?1.85:2.75,uStars:climate.storm||climate.rain?0:.9,uGround:altitude?[.055,.075,.09]:u.uHor,uWind:[t*speed*(climate.storm?1.9:1)+dl450Hash(climate.id)*5,t*.0012,t*speed*.4]};
   const c=dl450Layer('sky',w,h,hz,key,()=>{dl450Draw('sky',w,h,all,DL450.skyFbo.fbo);const gl=DL450.gl;gl.bindFramebuffer(gl.READ_FRAMEBUFFER,DL450.skyFbo.fbo);const s=DL450.surface;if(s.width!==w||s.height!==h){s.width=w;s.height=h;}gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.NEAREST);gl.bindFramebuffer(gl.FRAMEBUFFER,null);});
   dl450Blit(c,0,0,W,below);DL450.lastSky=sky;
  });
 }
 function dl450Surface(name,horizon,top,extra){
- return dl450Guard(tier=>{const climate=dl450Climate(),u=dl450Common(climate),w=tier.sea,h=Math.max(32,Math.round(w*(H-top)/W)),sky=DL450.lastSky;
+ return dl450Guard(tier=>{const climate=dl450Climate(),air=dl480Air(climate).tex,u=dl450Common(climate),w=tier.sea,h=Math.max(32,Math.round(w*(H-top)/W)),sky=DL450.lastSky;
   if(tier.light)dl460Gather();const lamps=tier.light?dl460Lit(climate).u:{uLp:{v:new Float32Array(32),n:4},uLc:{v:new Float32Array(24),n:3},uLn:0};
-  const c=dl450Layer(name,w,h,tier.seaHz,[climate.id,currentView(),horizon,top].join(),()=>dl450Draw('water',w,h,{...u,uLp:lamps.uLp,uLc:lamps.uLc,uLn:lamps.uLn,uShal:tier.light?(climate.id==='waterOpen'?.35:.8):0,uH:horizon,uTop0:top,uSkyH:sky?.below||horizon,uHasSky:sky&&DL450.skyFbo?1:0,uSky:{tex:DL450.skyFbo?.tex||DL450.noise},uRain:climate.rain,uSide:isDepth()?0:1,uDeep:[.02,.07,.085],uLamp:[1,.82,.5],uAmp:.42+.5*climate.storm+.12*climate.gust,uCamH:3.4,uFlow:0,uWake:0,uWet:0,...extra}));
+  const c=dl450Layer(name,w,h,tier.seaHz,[climate.id,currentView(),horizon,top].join(),()=>dl450Draw('water',w,h,{...u,uAir:{tex:air},uLp:lamps.uLp,uLc:lamps.uLc,uLn:lamps.uLn,uShal:tier.light?(climate.id==='waterOpen'?.35:.8):0,uH:horizon,uTop0:top,uSkyH:sky?.below||horizon,uHasSky:sky&&DL450.skyFbo?1:0,uSky:{tex:DL450.skyFbo?.tex||DL450.noise},uRain:climate.rain,uSide:isDepth()?0:1,uDeep:[.02,.07,.085],uLamp:[1,.82,.5],uAmp:.42+.5*climate.storm+.12*climate.gust,uCamH:3.4,uFlow:0,uWake:0,uWet:0,...extra}));
   dl450Blit(c,0,top,W,H-top);});
 }
 function dl450Sea(horizon,{top=horizon,flow=0,wake=0,height=3.4}={}){return dl450Surface('sea',horizon,top,{uFlow:flow,uWake:wake,uCamH:height});}
@@ -217,10 +216,10 @@ function dl450Wet(horizon,{top=horizon,flow=0,amount=null}={}){const wet=amount?
 function dl450Front(){
  return dl450Guard(tier=>{const climate=dl450Climate(),lite=!tier.light;if(!climate.fog&&!climate.rain&&!climate.snow&&!dl450Lightning(climate))return;
   const w=tier.front,h=Math.round(w*H/W),lamp=!!(equipLevel('spotlight')&&powerOnline()),c=isDepth()?screenCursor():aim,u=dl450Common(climate);if(tier.light)dl460Gather();const lamps=tier.light?dl460Lit(climate).u:{uLp:{v:new Float32Array(32),n:4},uLc:{v:new Float32Array(24),n:3},uLn:0};
-  const layer=dl450Layer('front',w,h,lamp?Math.max(tier.frontHz,15):tier.frontHz,[climate.id,currentView(),lamp].join(),()=>dl450Draw('front',w,h,{...u,uLp:lamps.uLp,uLc:lamps.uLc,uLn:lamps.uLn,uMoonS:[Math.sin(climate.moon-u.uYaw),0],uT:data.settings.motion===false?worldTime*.35:worldTime,uH:260,uFog:climate.fog,uRain:lite?0:climate.rain,uSnow:lite?0:climate.snow,uWindX:climate.wind,uGust:climate.gust,uDepth:isDepth()?1:0,uLampOn:lamp?1:0,uAim:[c.x,c.y]}));
+  const layer=dl450Layer('front',w,h,lamp?Math.max(tier.frontHz,15):tier.frontHz,[climate.id,currentView(),lamp].join(),()=>{dl450Draw('front',w,h,{...u,uLp:lamps.uLp,uLc:lamps.uLc,uLn:lamps.uLn,uMoonS:[Math.sin(climate.moon-u.uYaw),0],uT:data.settings.motion===false?worldTime*.35:worldTime,uH:260,uFog:climate.fog,uRain:lite?0:climate.rain,uGust:climate.gust,uDepth:isDepth()?1:0,uLampOn:lamp?1:0,uAim:[c.x,c.y]});if(!lite)dl480Precip(climate,tier,w,h);});
   ctx.drawImage(layer,0,0,W,H);
   if(lite&&(climate.rain||climate.snow))dl450LitePrecipitation(climate);
-  if(climate.rain&&climate.open&&climate.family!=='air'&&data.settings.motion!==false)dl450Splashes(climate);
+  if(lite&&climate.rain&&climate.open&&climate.family!=='air'&&data.settings.motion!==false)dl450Splashes(climate);
  });
 }
 function dl450LitePrecipitation(climate){const snow=climate.snow>0,t=worldTime;ctx.save();ctx.strokeStyle=snow?'#dfe8ea88':'#b9ccd24a';ctx.lineWidth=snow?2.4:1.1;ctx.lineCap='round';ctx.beginPath();

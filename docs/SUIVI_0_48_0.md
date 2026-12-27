@@ -39,7 +39,7 @@ Chromium sans processeur graphique, `file://` hors ligne sauf mention HTTP, sur 
 | Commandes ; signaux ; sauvegardes ; fenêtres | 36/36 ; 54/54 ; 44/44 ; 51/51 |
 | Projection, reconstruction, manifeste | Conformes |
 
-Contrôlé à l'œil : dix-sept combinaisons de route et de vue en « Moyenne », deux en « Élevée ».
+Contrôlé à l'œil : quatorze combinaisons de route et de vue en « Moyenne », deux en « Élevée ».
 
 ### Temps de rendu
 

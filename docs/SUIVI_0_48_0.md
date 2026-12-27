@@ -27,4 +27,28 @@ Niveaux « Moyenne » et « Élevée ». « Légère » reçoit seulement le nou
 
 ## Vérification
 
-Contrôles finaux et mesures de temps en cours au moment de ce commit ; résultats à reporter ici.
+Chromium sans processeur graphique, `file://` hors ligne sauf mention HTTP, sur les octets livrés :
+
+| Contrôle | Résultat |
+| --- | --- |
+| Ombres, ciel, particules (`--part particles`) | 10/10 |
+| Armes et matières ; éclairage et effets | 11/11 ; 10/10 |
+| Atmosphère, bible, menaces, Autoroute complète | 46/46 |
+| Combat ; démarrage ; huit routes et ancien profil | 67/67 ; 55/55 ; 61/61 |
+| Progression, reprises, pilote natif | 58/58, 66/66, 11/11 |
+| Commandes ; signaux ; sauvegardes ; fenêtres | 36/36 ; 54/54 ; 44/44 ; 51/51 |
+| Projection, reconstruction, manifeste | Conformes |
+
+Contrôlé à l'œil : dix-sept combinaisons de route et de vue en « Moyenne », deux en « Élevée ».
+
+### Temps de rendu
+
+Médiane en millisecondes par image, 0.47.0 → 0.48.0, deux mesures séparées sur la même machine **sans processeur graphique** ([rapport](verification/0.48.0/rendu.json)) :
+
+| Scène | Désactivée | Légère | Moyenne | Élevée |
+| --- | ---: | ---: | ---: | ---: |
+| Autoroute, avant | 19,2 → 19,5 | 39,3 → 38,3 | 922 → 966,6 | 1595,7 → 1728,1 |
+| Eaux Noires, droite | 11,5 → 11 | 30,8 → 31,7 | 776,1 → 802,3 | 1541,9 → 1587 |
+| Convoi, arrière | 19,6 → 18,5 | 34,2 → 29,9 | 685,2 → 767,2 | 1333,5 → 1451,6 |
+
+« Moyenne » coûte de 3 à 12 % de plus et « Élevée » de 3 à 9 % de plus. Ces valeurs ne prédisent pas la fluidité sur une carte graphique.

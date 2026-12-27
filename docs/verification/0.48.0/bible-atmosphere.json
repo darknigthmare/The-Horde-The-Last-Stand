@@ -1,0 +1,703 @@
+{
+  "part": "atmosphere",
+  "passed": 15,
+  "total": 15,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "Every regular enemy has a painted body; only the two giants keep their own painter",
+      "ok": true,
+      "detail": [
+        "metroWorm",
+        "airLeviathan"
+      ]
+    },
+    {
+      "name": "campaign: four views render with the shared weather field and leave the fight untouched",
+      "ok": true,
+      "detail": {
+        "rows": [
+          {
+            "v": "right",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 136.60200411099692,
+              "hash": 1753467775,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "left",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 137.89630744384084,
+              "hash": -197043937,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "front",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 192.03674203494347,
+              "hash": 1336011669,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "rear",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 173.30113052415211,
+              "hash": -550853146,
+              "colours": 5000
+            }
+          }
+        ],
+        "state": {
+          "tier": "medium",
+          "ready": true,
+          "failed": false,
+          "error": null,
+          "software": true,
+          "counts": {
+            "sky": 9,
+            "sea": 0,
+            "wet": 3,
+            "front": 0,
+            "light": 4,
+            "terrain": 4
+          }
+        }
+      }
+    },
+    {
+      "name": "north: four views render with the shared weather field and leave the fight untouched",
+      "ok": true,
+      "detail": {
+        "rows": [
+          {
+            "v": "right",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 211.83710174717368,
+              "hash": -1638536730,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "left",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 216.13933343121423,
+              "hash": 54906998,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "front",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 253.5161503450301,
+              "hash": -1817399662,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "rear",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 239.8858464249009,
+              "hash": -1755357766,
+              "colours": 5000
+            }
+          }
+        ],
+        "state": {
+          "tier": "medium",
+          "ready": true,
+          "failed": false,
+          "error": null,
+          "software": true,
+          "counts": {
+            "sky": 16,
+            "sea": 0,
+            "wet": 3,
+            "front": 4,
+            "light": 8,
+            "terrain": 11,
+            "spray": 4
+          }
+        }
+      }
+    },
+    {
+      "name": "metro: four views render with the shared weather field and leave the fight untouched",
+      "ok": true,
+      "detail": {
+        "rows": [
+          {
+            "v": "right",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 122.87762443106739,
+              "hash": 815357380,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "left",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 126.40911760387608,
+              "hash": -1759437696,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "front",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 183.51600352371165,
+              "hash": 925457208,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "rear",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 167.2941932168551,
+              "hash": -757031259,
+              "colours": 5000
+            }
+          }
+        ],
+        "state": {
+          "tier": "medium",
+          "ready": true,
+          "failed": false,
+          "error": null,
+          "software": true,
+          "counts": {
+            "sky": 16,
+            "sea": 0,
+            "wet": 3,
+            "front": 4,
+            "light": 12,
+            "terrain": 11,
+            "spray": 8
+          }
+        }
+      }
+    },
+    {
+      "name": "air: four views render with the shared weather field and leave the fight untouched",
+      "ok": true,
+      "detail": {
+        "rows": [
+          {
+            "v": "right",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 121.18561885185728,
+              "hash": 1380139627,
+              "colours": 4943
+            }
+          },
+          {
+            "v": "left",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 120.86378652180296,
+              "hash": 1614256867,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "front",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 180.1761121714873,
+              "hash": 323760694,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "rear",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 140.936499779768,
+              "hash": 1165593802,
+              "colours": 3973
+            }
+          }
+        ],
+        "state": {
+          "tier": "medium",
+          "ready": true,
+          "failed": false,
+          "error": null,
+          "software": true,
+          "counts": {
+            "sky": 23,
+            "sea": 0,
+            "wet": 3,
+            "front": 8,
+            "light": 16,
+            "terrain": 11,
+            "spray": 12
+          }
+        }
+      }
+    },
+    {
+      "name": "highway: four views render with the shared weather field and leave the fight untouched",
+      "ok": true,
+      "detail": {
+        "rows": [
+          {
+            "v": "right",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 178.3633460578476,
+              "hash": 234479463,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "left",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 166.92446043165467,
+              "hash": -234817444,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "front",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 165.77756570254002,
+              "hash": -1344771614,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "rear",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 157.06841873440024,
+              "hash": 388804654,
+              "colours": 5000
+            }
+          }
+        ],
+        "state": {
+          "tier": "medium",
+          "ready": true,
+          "failed": false,
+          "error": null,
+          "software": true,
+          "counts": {
+            "sky": 30,
+            "sea": 0,
+            "wet": 3,
+            "front": 8,
+            "light": 20,
+            "terrain": 15,
+            "spray": 16
+          }
+        }
+      }
+    },
+    {
+      "name": "water: four views render with the shared weather field and leave the fight untouched",
+      "ok": true,
+      "detail": {
+        "rows": [
+          {
+            "v": "right",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 201.33912054030245,
+              "hash": 144010759,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "left",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 172.87857876963736,
+              "hash": 1339851542,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "front",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 180.71010130670973,
+              "hash": -1310311848,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "rear",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 173.72636176772866,
+              "hash": 486208663,
+              "colours": 5000
+            }
+          }
+        ],
+        "state": {
+          "tier": "medium",
+          "ready": true,
+          "failed": false,
+          "error": null,
+          "software": true,
+          "counts": {
+            "sky": 37,
+            "sea": 7,
+            "wet": 3,
+            "front": 12,
+            "light": 24,
+            "terrain": 15,
+            "spray": 20
+          }
+        }
+      }
+    },
+    {
+      "name": "tower: four views render with the shared weather field and leave the fight untouched",
+      "ok": true,
+      "detail": {
+        "rows": [
+          {
+            "v": "right",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 138.2323080311261,
+              "hash": -1318097487,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "left",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 139.57249302598737,
+              "hash": -804760041,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "front",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 170.8969681397739,
+              "hash": 32042755,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "rear",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 174.4436206137131,
+              "hash": 1359054206,
+              "colours": 5000
+            }
+          }
+        ],
+        "state": {
+          "tier": "medium",
+          "ready": true,
+          "failed": false,
+          "error": null,
+          "software": true,
+          "counts": {
+            "sky": 37,
+            "sea": 7,
+            "wet": 3,
+            "front": 16,
+            "light": 28,
+            "terrain": 15,
+            "spray": 24
+          }
+        }
+      }
+    },
+    {
+      "name": "dark: four views render with the shared weather field and leave the fight untouched",
+      "ok": true,
+      "detail": {
+        "rows": [
+          {
+            "v": "right",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 78.10295844956687,
+              "hash": 1523975541,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "left",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 77.97313169872265,
+              "hash": -1156770816,
+              "colours": 5000
+            }
+          },
+          {
+            "v": "front",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 63.92776391131992,
+              "hash": -1682286978,
+              "colours": 4288
+            }
+          },
+          {
+            "v": "rear",
+            "ok": true,
+            "same": true,
+            "p": {
+              "mean": 64.96784613125826,
+              "hash": 72974092,
+              "colours": 3997
+            }
+          }
+        ],
+        "state": {
+          "tier": "medium",
+          "ready": true,
+          "failed": false,
+          "error": null,
+          "software": true,
+          "counts": {
+            "sky": 37,
+            "sea": 7,
+            "wet": 3,
+            "front": 16,
+            "light": 32,
+            "terrain": 15,
+            "spray": 28
+          }
+        }
+      }
+    },
+    {
+      "name": "Quality tiers: high adds clouds, sea and indirect light",
+      "ok": true,
+      "detail": {
+        "high": {
+          "sky": 1,
+          "sea": 1,
+          "light": 1,
+          "p": {
+            "mean": 193.58060490383204,
+            "hash": -1177968590,
+            "colours": 5000
+          }
+        },
+        "medium": {
+          "sky": 1,
+          "sea": 1,
+          "light": 1,
+          "p": {
+            "mean": 200.64997797680223,
+            "hash": -1312359814,
+            "colours": 5000
+          }
+        },
+        "low": {
+          "sky": 1,
+          "sea": 1,
+          "light": 0,
+          "p": {
+            "mean": 254.81610629863457,
+            "hash": 1912872474,
+            "colours": 5000
+          }
+        },
+        "off": {
+          "sky": 0,
+          "sea": 0,
+          "light": 0,
+          "p": {
+            "mean": 214.31313316693584,
+            "hash": 1934769159,
+            "colours": 2896
+          }
+        }
+      }
+    },
+    {
+      "name": "Quality tiers: low skips indirect light, off draws no volumetric pass",
+      "ok": true,
+      "detail": {
+        "high": {
+          "sky": 1,
+          "sea": 1,
+          "light": 1,
+          "p": {
+            "mean": 193.58060490383204,
+            "hash": -1177968590,
+            "colours": 5000
+          }
+        },
+        "medium": {
+          "sky": 1,
+          "sea": 1,
+          "light": 1,
+          "p": {
+            "mean": 200.64997797680223,
+            "hash": -1312359814,
+            "colours": 5000
+          }
+        },
+        "low": {
+          "sky": 1,
+          "sea": 1,
+          "light": 0,
+          "p": {
+            "mean": 254.81610629863457,
+            "hash": 1912872474,
+            "colours": 5000
+          }
+        },
+        "off": {
+          "sky": 0,
+          "sea": 0,
+          "light": 0,
+          "p": {
+            "mean": 214.31313316693584,
+            "hash": 1934769159,
+            "colours": 2896
+          }
+        }
+      }
+    },
+    {
+      "name": "Reduced flashes cap lightning at a quarter of its strength",
+      "ok": true,
+      "detail": {
+        "storm": {
+          "id": "waterOpen",
+          "family": "water",
+          "open": true,
+          "storm": 1,
+          "rain": 0.9243723529795425,
+          "snow": 0,
+          "fog": 0.26,
+          "cover": 0.86,
+          "gust": 0.6917439015620133,
+          "wind": 0.7996335360153086,
+          "moon": 1.32,
+          "wet": 1,
+          "sky": [
+            "#0d2232",
+            "#414c5b"
+          ]
+        },
+        "full": 0.9880745611456774,
+        "calm": 0.21998117540738302
+      }
+    },
+    {
+      "name": "Losing the WebGL context returns to the Canvas renderer mid-fight",
+      "ok": true,
+      "detail": {
+        "s": {
+          "tier": "off",
+          "ready": false,
+          "failed": true,
+          "error": null,
+          "software": true,
+          "counts": {
+            "sky": 47,
+            "sea": 17,
+            "wet": 3,
+            "front": 20,
+            "light": 35,
+            "terrain": 15,
+            "spray": 31
+          }
+        },
+        "p": {
+          "mean": 202.82274996329468,
+          "hash": -631491281,
+          "colours": 793
+        }
+      }
+    },
+    {
+      "name": "A browser without WebGL plays with the previous Canvas sky",
+      "ok": true,
+      "detail": {
+        "s": {
+          "tier": "off",
+          "ready": false,
+          "failed": true,
+          "error": null,
+          "software": false,
+          "counts": {
+            "sky": 0,
+            "sea": 0,
+            "wet": 0,
+            "front": 0,
+            "light": 0
+          }
+        },
+        "p": {
+          "mean": 164.90452943767434,
+          "hash": -703939287,
+          "colours": 3208
+        }
+      }
+    },
+    {
+      "name": "No JavaScript or console errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measures": {}
+}

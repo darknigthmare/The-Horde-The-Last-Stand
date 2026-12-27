@@ -1,0 +1,587 @@
+{
+  "part": "particles",
+  "passed": 10,
+  "total": 10,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "High and medium cast a shadow map and draw instanced particles without a GPU error",
+      "ok": true,
+      "detail": {
+        "high": {
+          "air": 0,
+          "map": 1,
+          "stage": 1,
+          "casters": 5,
+          "lamp": 1,
+          "drawn": 1262,
+          "calls": 7,
+          "spray": 5,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "medium": {
+          "air": 0,
+          "map": 1,
+          "stage": 1,
+          "casters": 5,
+          "lamp": 1,
+          "drawn": 719,
+          "calls": 5,
+          "spray": 5,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "low": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 0,
+          "calls": 0,
+          "spray": 0,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "off": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 0,
+          "calls": 0,
+          "spray": 0,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        }
+      }
+    },
+    {
+      "name": "Hundreds of instances take a handful of draw calls",
+      "ok": true,
+      "detail": {
+        "high": {
+          "air": 0,
+          "map": 1,
+          "stage": 1,
+          "casters": 5,
+          "lamp": 1,
+          "drawn": 1262,
+          "calls": 7,
+          "spray": 5,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "medium": {
+          "air": 0,
+          "map": 1,
+          "stage": 1,
+          "casters": 5,
+          "lamp": 1,
+          "drawn": 719,
+          "calls": 5,
+          "spray": 5,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "low": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 0,
+          "calls": 0,
+          "spray": 0,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "off": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 0,
+          "calls": 0,
+          "spray": 0,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        }
+      }
+    },
+    {
+      "name": "Low and off skip the shadow map and the particles",
+      "ok": true,
+      "detail": {
+        "high": {
+          "air": 0,
+          "map": 1,
+          "stage": 1,
+          "casters": 5,
+          "lamp": 1,
+          "drawn": 1262,
+          "calls": 7,
+          "spray": 5,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "medium": {
+          "air": 0,
+          "map": 1,
+          "stage": 1,
+          "casters": 5,
+          "lamp": 1,
+          "drawn": 719,
+          "calls": 5,
+          "spray": 5,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "low": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 0,
+          "calls": 0,
+          "spray": 0,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "off": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 0,
+          "calls": 0,
+          "spray": 0,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        }
+      }
+    },
+    {
+      "name": "Shadows, air and particles never write to the fight",
+      "ok": true,
+      "detail": {
+        "high": {
+          "air": 0,
+          "map": 1,
+          "stage": 1,
+          "casters": 5,
+          "lamp": 1,
+          "drawn": 1262,
+          "calls": 7,
+          "spray": 5,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "medium": {
+          "air": 0,
+          "map": 1,
+          "stage": 1,
+          "casters": 5,
+          "lamp": 1,
+          "drawn": 719,
+          "calls": 5,
+          "spray": 5,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "low": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 0,
+          "calls": 0,
+          "spray": 0,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        },
+        "off": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 0,
+          "calls": 0,
+          "spray": 0,
+          "bursts": 0,
+          "error": 0,
+          "same": true,
+          "colours": 5000
+        }
+      }
+    },
+    {
+      "name": "Eight routes and four views run every pass that applies (no ground shadow over water or open sky) without a GPU error",
+      "ok": true,
+      "detail": {
+        "campaign": {
+          "air": 0,
+          "map": 3,
+          "stage": 4,
+          "casters": 9,
+          "lamp": 0,
+          "drawn": 2405,
+          "calls": 14,
+          "spray": 9,
+          "bursts": 0,
+          "error": 0
+        },
+        "north": {
+          "air": 0,
+          "map": 4,
+          "stage": 4,
+          "casters": 16,
+          "lamp": 0,
+          "drawn": 2144,
+          "calls": 20,
+          "spray": 16,
+          "bursts": 1,
+          "error": 0
+        },
+        "metro": {
+          "air": 0,
+          "map": 4,
+          "stage": 4,
+          "casters": 12,
+          "lamp": 0,
+          "drawn": 812,
+          "calls": 16,
+          "spray": 20,
+          "bursts": 1,
+          "error": 0
+        },
+        "air": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 3260,
+          "calls": 8,
+          "spray": 16,
+          "bursts": 2,
+          "error": 0
+        },
+        "highway": {
+          "air": 0,
+          "map": 4,
+          "stage": 4,
+          "casters": 16,
+          "lamp": 0,
+          "drawn": 976,
+          "calls": 12,
+          "spray": 24,
+          "bursts": 1,
+          "error": 0
+        },
+        "water": {
+          "air": 0,
+          "map": 0,
+          "stage": 0,
+          "casters": 0,
+          "lamp": 0,
+          "drawn": 2000,
+          "calls": 4,
+          "spray": 50,
+          "bursts": 1,
+          "error": 0
+        },
+        "tower": {
+          "air": 0,
+          "map": 4,
+          "stage": 4,
+          "casters": 16,
+          "lamp": 0,
+          "drawn": 1296,
+          "calls": 8,
+          "spray": 32,
+          "bursts": 2,
+          "error": 0
+        },
+        "dark": {
+          "air": 0,
+          "map": 4,
+          "stage": 4,
+          "casters": 12,
+          "lamp": 0,
+          "drawn": 1292,
+          "calls": 12,
+          "spray": 32,
+          "bursts": 0,
+          "error": 0
+        }
+      }
+    },
+    {
+      "name": "An empty road has no shadow, a body has one, a shot adds a second one",
+      "ok": true,
+      "detail": {
+        "tiers": {
+          "high": {
+            "air": 0,
+            "map": 1,
+            "stage": 1,
+            "casters": 5,
+            "lamp": 1,
+            "drawn": 1262,
+            "calls": 7,
+            "spray": 5,
+            "bursts": 0,
+            "error": 0,
+            "same": true,
+            "colours": 5000
+          },
+          "medium": {
+            "air": 0,
+            "map": 1,
+            "stage": 1,
+            "casters": 5,
+            "lamp": 1,
+            "drawn": 719,
+            "calls": 5,
+            "spray": 5,
+            "bursts": 0,
+            "error": 0,
+            "same": true,
+            "colours": 5000
+          },
+          "low": {
+            "air": 0,
+            "map": 0,
+            "stage": 0,
+            "casters": 0,
+            "lamp": 0,
+            "drawn": 0,
+            "calls": 0,
+            "spray": 0,
+            "bursts": 0,
+            "error": 0,
+            "same": true,
+            "colours": 5000
+          },
+          "off": {
+            "air": 0,
+            "map": 0,
+            "stage": 0,
+            "casters": 0,
+            "lamp": 0,
+            "drawn": 0,
+            "calls": 0,
+            "spray": 0,
+            "bursts": 0,
+            "error": 0,
+            "same": true,
+            "colours": 5000
+          }
+        },
+        "routes": {
+          "campaign": {
+            "air": 0,
+            "map": 3,
+            "stage": 4,
+            "casters": 9,
+            "lamp": 0,
+            "drawn": 2405,
+            "calls": 14,
+            "spray": 9,
+            "bursts": 0,
+            "error": 0
+          },
+          "north": {
+            "air": 0,
+            "map": 4,
+            "stage": 4,
+            "casters": 16,
+            "lamp": 0,
+            "drawn": 2144,
+            "calls": 20,
+            "spray": 16,
+            "bursts": 1,
+            "error": 0
+          },
+          "metro": {
+            "air": 0,
+            "map": 4,
+            "stage": 4,
+            "casters": 12,
+            "lamp": 0,
+            "drawn": 812,
+            "calls": 16,
+            "spray": 20,
+            "bursts": 1,
+            "error": 0
+          },
+          "air": {
+            "air": 0,
+            "map": 0,
+            "stage": 0,
+            "casters": 0,
+            "lamp": 0,
+            "drawn": 3260,
+            "calls": 8,
+            "spray": 16,
+            "bursts": 2,
+            "error": 0
+          },
+          "highway": {
+            "air": 0,
+            "map": 4,
+            "stage": 4,
+            "casters": 16,
+            "lamp": 0,
+            "drawn": 976,
+            "calls": 12,
+            "spray": 24,
+            "bursts": 1,
+            "error": 0
+          },
+          "water": {
+            "air": 0,
+            "map": 0,
+            "stage": 0,
+            "casters": 0,
+            "lamp": 0,
+            "drawn": 2000,
+            "calls": 4,
+            "spray": 50,
+            "bursts": 1,
+            "error": 0
+          },
+          "tower": {
+            "air": 0,
+            "map": 4,
+            "stage": 4,
+            "casters": 16,
+            "lamp": 0,
+            "drawn": 1296,
+            "calls": 8,
+            "spray": 32,
+            "bursts": 2,
+            "error": 0
+          },
+          "dark": {
+            "air": 0,
+            "map": 4,
+            "stage": 4,
+            "casters": 12,
+            "lamp": 0,
+            "drawn": 1292,
+            "calls": 12,
+            "spray": 32,
+            "bursts": 0,
+            "error": 0
+          }
+        },
+        "empty": [
+          0,
+          0
+        ],
+        "moon": [
+          191,
+          0
+        ],
+        "shot": [
+          191,
+          3032
+        ],
+        "dark": {
+          "hidden": 0,
+          "seen": 1
+        }
+      }
+    },
+    {
+      "name": "Zone Noire: a hidden enemy casts no shadow that would reveal it",
+      "ok": true,
+      "detail": {
+        "hidden": 0,
+        "seen": 1
+      }
+    },
+    {
+      "name": "Scattered air: blue overhead, pale at the horizon, brighter toward the moon, computed once per weather",
+      "ok": true,
+      "detail": {
+        "zenith": [
+          58,
+          79,
+          106
+        ],
+        "horizon": [
+          171,
+          171,
+          153
+        ],
+        "moon": [
+          237,
+          234,
+          227
+        ],
+        "away": [
+          141,
+          170,
+          186
+        ],
+        "again": 0
+      }
+    },
+    {
+      "name": "Reduced motion stops the endless sprays; bursts are capped and expire",
+      "ok": true,
+      "detail": {
+        "on": 5,
+        "off": 0,
+        "cap": 24,
+        "gone": 0
+      }
+    },
+    {
+      "name": "No JavaScript or console errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "measures": {}
+}

@@ -2,10 +2,10 @@
 
 ## Projet vérifié
 
-- Jeu navigateur HTML/CSS/JavaScript, Canvas et Web Audio, version courante 0.47.0, import initial 0.44.0.
+- Jeu navigateur HTML/CSS/JavaScript, Canvas et Web Audio, version courante 0.48.0, import initial 0.44.0.
 - Entrée jouable hors ligne : `game/JOUER_DERNIERE_LIGNE.html`.
 - Build : `node game/build.mjs`, dépendances Node intégrées uniquement.
-- Le build part de `game/base/0.40.7.html`, applique ses remplacements contrôlés et injecte `src/spatial.js`, `src/combat_v441.js`, les modules `src/progression_v442.js`, `src/input_v442.js`, `src/feedback_v442.js`, `src/profile_ui_v442.js`, `src/atmosphere_v450.js`, `src/scenery_v450.js`, `src/actors_v450.js`, `src/bible_v450.js`, `src/light_v460.js`, `src/effects_v460.js`, `src/arsenal_v470.js`, `src/materials_v470.js`, `src/props_v470.js`, puis les couches `src/ui_v42.css`, `src/ui_v42.js`, `src/ui_v44.css`, `src/ui_v44.js` et `src/ui_v45.css`. Le rapport courant est `rapports/PATCHES_0_47_0.json`.
+- Le build part de `game/base/0.40.7.html`, applique ses remplacements contrôlés et injecte `src/spatial.js`, `src/combat_v441.js`, les modules `src/progression_v442.js`, `src/input_v442.js`, `src/feedback_v442.js`, `src/profile_ui_v442.js`, `src/atmosphere_v450.js`, `src/scenery_v450.js`, `src/actors_v450.js`, `src/bible_v450.js`, `src/light_v460.js`, `src/effects_v460.js`, `src/arsenal_v470.js`, `src/materials_v470.js`, `src/props_v470.js`, `src/lighting_v480.js`, puis les couches `src/ui_v42.css`, `src/ui_v42.js`, `src/ui_v44.css`, `src/ui_v44.js` et `src/ui_v45.css`. Le rapport courant est `rapports/PATCHES_0_48_0.json`.
 - Le profil stocké est décodé avant ces modules : la validation d'un nouveau réglage doit être insérée avant cette lecture par `build.mjs`, sinon le réglage est perdu au rechargement.
 - `src/orders.*` et `src/ui_v43.*` sont des sources historiques ; les modifier seuls ne modifie pas la sortie du build actuel. Suivre le chemin d'exécution réel avant toute édition.
 - Les bases `game/base/0.40.6.html` et `0.40.7.html` servent aussi aux comparaisons historiques. Préférer les sources actives et le build pour une correction. Une modification de base doit expliquer son effet sur ces comparaisons.
@@ -69,6 +69,8 @@ La 0.45.0 ajoute `scripts/test-bible-0450.cjs` (`--part atmosphere|bible|threats
 La 0.46.0 ajoute `--part lighting` à cette suite : relief, image finale, effets, ombres, décors générés et réverbération. `light_v460.js` relit l'image déjà peinte pour l'éclairer ; un texte doit donc être écrit après son mur (voir `drawDistantPost`). `effects_v460.js` observe `particles`, `flash` et `fires` sans les modifier et tire ses nombres de `dl460Rnd`, jamais de `Math.random` : une même graine doit donner le même combat avec ou sans effets.
 
 La 0.47.0 ajoute `--part arsenal` à cette suite : 53 armes, finitions, effets Tesla/dragon/cryogénique et passes de matières. `arsenal_v470.js` peint chaque arme une fois dans un canvas mis en cache ; une nouvelle arme demande une entrée dans `DL470_LOOK`. Le choix de finition vit dans `meta.skins470`, facultatif et assaini dans `validateSave` ; une finition non gagnée est ignorée. `materials_v470.js` ne s'exécute qu'aux niveaux `medium` et `high` (`tier.light`) et doit être appelée entre le sol et les décors (`dl470GroundNow`), jamais après eux.
+
+La 0.48.0 ajoute `--part particles` à cette suite : carte d'ombre, air diffusé, particules instanciées. `lighting_v480.js` recueille les corps en appelant `dl450DrawBody` avec `DL480.casters` ouvert ; `dl450Seen` est l'unique règle qui dit si un corps est peint, donc un ennemi caché ne projette rien. `dl480Stage` se place entre le sol et les corps. Les particules sont des fonctions de `worldTime` et du numéro d'instance : aucune simulation. Tout dessin instancié passe par `dl480Instanced`, qui remet le VAO commun. Dans `__DL`, `step()` n'avance pas `worldTime` ; utiliser `advance()` pour les effets.
 
 ## Provenance des guides
 

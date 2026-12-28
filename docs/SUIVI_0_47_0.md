@@ -1,5 +1,7 @@
 # Suivi de développement — 0.47.0
 
+> Remplacé par le [suivi 0.48.0](SUIVI_0_48_0.md).
+
 Passe du **26 décembre 2026**, à la suite de la [0.46.0](SUIVI_0_46_0.md). Demande : finitions spéciales, armes alternatives, reprise de tout ce qui restait laid, et les techniques de rendu modernes manquantes. Tout est fait **en code**, sans nouvelle image ni bibliothèque. Le schéma de sauvegarde reste **12** ; seul un champ facultatif `meta.skins470` s'ajoute.
 
 ![Avant et après](verification/0.47.0/avant-apres.jpg)

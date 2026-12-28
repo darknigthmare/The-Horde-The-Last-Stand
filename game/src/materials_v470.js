@@ -15,13 +15,16 @@ void main(){vec2 px=vec2(gl_FragCoord.x/uRes.x*1440.,uTop0+(810.-uTop0)*(1.-gl_F
  float sh=1.;for(float i=1.;i<5.;i++){float q=ht(p+k.xz*i*.075*(1.+t*.05));sh=min(sh,1.-clamp((q-h-i*.030)*4.5,0.,.62)*(1.-i*.13));}
  float wide=texture(uNoise,vec3(p*.021,.15)).r,ao=clamp(.62+(h-wide*.34)*.95,.55,1.12);
  float g=l*mix(1.,sh,fade)*mix(1.,ao,.75);vec3 half_=normalize(k-v);float sp=pow(max(dot(n,half_),0.),mix(34.,14.,step(.5,uKind)))*(.10+.10*fract(h*7.));
- float c=.5*g+sp;if(uCaus>0.)c+=caustic(p*.62,uT*.7)*uCaus*fade*.5;c=mix(.5,c,uAmt*clamp((px.y-uTop0)/34.,0.,1.)*(.25+.75*fade));o=vec4(vec3(clamp(c,.08,.92)),1.);}`;
+ float c=.5*g+sp;if(uCaus>0.)c+=caustic(p*.62,uT*.7)*uCaus*fade*.5;c=mix(.5,c,uAmt*clamp((px.y-uTop0)/34.,0.,1.)*(.25+.75*fade));
+ // Ground albedo: damp moss, rust and dust over the aggregate; snow lets the light through and turns blue in its hollows.
+ float m1=texture(uNoise,vec3(p*.013,.65)).r,m2=texture(uNoise,vec3(p*.047,.9)).b;vec3 tint=uKind>1.5?mix(vec3(.97,1.,1.02),vec3(1.05,1.,.92),m2):uKind>.5?mix(vec3(.86,.98,1.16),vec3(1.05,1.02,.97),clamp(g*.9,0.,1.)):mix(mix(vec3(.97,1.01,.97),vec3(1.07,1.,.93),smoothstep(.35,.65,m1)),vec3(1.),smoothstep(.62,.35,m2)*.6);
+ o=vec4(clamp(vec3(c)*mix(vec3(1.),tint,clamp((px.y-uTop0)/60.,0.,1.)),.08,.92),1.);}`;
 // Painted bodies: normal and thickness maps from the art, wrapped light with blood-red scattering, Fresnel rim.
 DL450_FS.actor=`#version 300 es
 precision highp float;precision highp sampler3D;uniform sampler2D uLayer;uniform float uPx;${DL460_LIT}
 vec4 S(vec2 u,float l){vec4 c=textureLod(uLayer,u,l);return vec4(c.rgb/max(c.a,.02),c.a);}
 float ht(vec2 u){vec4 a=S(u,.6);return textureLod(uLayer,u,2.+uPx).a*1.1+textureLod(uLayer,u,3.4+uPx).a*1.5+lum(a.rgb)*.85;}
-void main(){vec2 u=gl_FragCoord.xy/uRes,e=1.25/uRes;vec4 c=texture(uLayer,u);if(c.a<.01){o=vec4(0.);return;}vec3 a=c.rgb/c.a;
+void main(){vec2 u=gl_FragCoord.xy/uRes,e=1.25/uRes;vec4 c=texture(uLayer,u);if(c.a<.01){o=vec4(0.);return;}vec3 a=albedo(c.rgb/c.a,S(u,4.5+uPx).rgb,S(u,8.).rgb,.42);
  vec2 g=vec2(ht(u+vec2(e.x,0.))-ht(u-vec2(e.x,0.)),ht(u+vec2(0.,e.y))-ht(u-vec2(0.,e.y)));vec3 N=normalize(vec3(-g*2.1,1.));
  float l=lum(a),near=lum(S(u,2.2+uPx).rgb),wide=lum(S(u,4.+uPx).rgb),thick=smoothstep(.35,1.,textureLod(uLayer,u,3.6+uPx).a);
  float ao=clamp(1.+(l-near)*.9+(near-wide)*.7,.58,1.16),nd=dot(N,uKey),w=.45,wrap=clamp((nd+w)/(1.+w),0.,1.);

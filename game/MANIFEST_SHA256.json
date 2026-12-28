@@ -1,5 +1,5 @@
 {
-  "version": "0.47.0",
+  "version": "0.48.0",
   "files": [
     {
       "path": "GALERIE_TERRAINS.html",
@@ -8,8 +8,8 @@
     },
     {
       "path": "JOUER_DERNIERE_LIGNE.html",
-      "bytes": 28284364,
-      "sha256": "32347d67db5ffb9d083b0db715cab3bc16b38db783789b6dfacb7e11769f434d"
+      "bytes": 28304131,
+      "sha256": "369d43df8572b6efc8410964dd3567667f43c33c1f30973569002987059fb34c"
     },
     {
       "path": "RAPPORT_GEOMETRIE_0_41_0.html",
@@ -39,7 +39,7 @@
     {
       "path": "README.md",
       "bytes": 3354,
-      "sha256": "c658bd38f32800d1b52cca4a9ab3a946dacd68d4b51f39a7b3cb63ae3bb52a42"
+      "sha256": "7424fd7400e24959907ad49377d421c2d4908ef586845767fe404d662c2d6545"
     },
     {
       "path": "assets/audio/manifest.json",
@@ -528,8 +528,8 @@
     },
     {
       "path": "build.mjs",
-      "bytes": 29961,
-      "sha256": "1e1cb9cb28fdaf58a4296a9f75c857bc28c5f5a6737fe1d621abf2e9ff24a022"
+      "bytes": 30429,
+      "sha256": "d7d4ce3ec92d58d96528679d1f5f08527c401487cf97d20d9f656594f50ffcfb"
     },
     {
       "path": "docs/CHANGEMENTS_0407.md",
@@ -1932,6 +1932,11 @@
       "sha256": "e66ccd2da6d6cec03f092c183a74dce22e3564f230116395dc7a9f9601cbb4b8"
     },
     {
+      "path": "rapports/PATCHES_0_48_0.json",
+      "bytes": 5414,
+      "sha256": "9103cfa9cb6de97f597fac938e08010cfcb0265fd7d31cc4eaff7ed087111683"
+    },
+    {
       "path": "rapports/PROTOCOLS_PROD_044.json",
       "bytes": 545,
       "sha256": "501ad84f2693693d92ea67e0354a2a96fd06dc72566d095c87505076c4636c2e"
@@ -2123,8 +2128,8 @@
     },
     {
       "path": "src/actors_v450.js",
-      "bytes": 11067,
-      "sha256": "a2377baf37bd07c70bb440974b019b9a0c2d44ad7aa00e273c76ef35634effa9"
+      "bytes": 11510,
+      "sha256": "70908962d37d9e4a0085948f0ae2a24aa0bc91e461cd0f20e0a8ee9a5ed3eb67"
     },
     {
       "path": "src/arsenal_v470.js",
@@ -2133,8 +2138,8 @@
     },
     {
       "path": "src/atmosphere_v450.js",
-      "bytes": 32028,
-      "sha256": "1fc06bfc574f7b959a6e4a8a7bf49274c696812dbebe76929e29d5010dd79358"
+      "bytes": 31674,
+      "sha256": "a6476f33a2b938a3b93eac7006b1ec40aed08760e072ee565ed99b7ebf38eea8"
     },
     {
       "path": "src/bible_v450.js",
@@ -2148,8 +2153,8 @@
     },
     {
       "path": "src/effects_v460.js",
-      "bytes": 18074,
-      "sha256": "a71f1705d6f2a2cae74963c96a3f3851d551a52d160950deb8b17ef314e43ffd"
+      "bytes": 18129,
+      "sha256": "1fe0d0f61e3e2fbf6929103763f6dca37abf7a930d699ee44c2ae54ff8a40ee1"
     },
     {
       "path": "src/feedback_v442.js",
@@ -2163,13 +2168,18 @@
     },
     {
       "path": "src/light_v460.js",
-      "bytes": 12631,
-      "sha256": "4ed63d9570f08d5bd63f8d53e6f852eb0f66da97dff4c5a5c864ae88b2115150"
+      "bytes": 13406,
+      "sha256": "979b882240f257b14a225f4902ab9696d200c6d8168fedeff59fcab09dbb8b0c"
+    },
+    {
+      "path": "src/lighting_v480.js",
+      "bytes": 18283,
+      "sha256": "afa64656acd67d27d31278ae6e125727778079f04b31d8cc871ad0fc6b0a5110"
     },
     {
       "path": "src/materials_v470.js",
-      "bytes": 10348,
-      "sha256": "5ac56ef4026f7629c3c6f2887adcdc451ac675f12c2c2c7980345509db517539"
+      "bytes": 10886,
+      "sha256": "12ba0d00aeb665a40139822316a44935162f81074b7e7e78e0560559f0205080"
     },
     {
       "path": "src/orders.css",
@@ -2214,7 +2224,7 @@
     {
       "path": "src/ui_v42.js",
       "bytes": 9305,
-      "sha256": "cf64473ffeee3516f4d676f9c6b6b45c015e239cc7cf3707f3b0f7356fc775da"
+      "sha256": "37e02188ebfdc4bb1deb5dd4ee2fc58e71cb3f59e67a064631c0a0352538aa61"
     },
     {
       "path": "src/ui_v43.css",
@@ -2234,7 +2244,7 @@
     {
       "path": "src/ui_v44.js",
       "bytes": 17473,
-      "sha256": "b75954b1b15fe58e81a1bf15db13ae1e94820cfebac17fc22ea1f245336d604e"
+      "sha256": "00c3627e1c67041319bfb21fcb8ccf6b92f22a3e103161d9c96ab5d16f57fff1"
     },
     {
       "path": "src/ui_v45.css",

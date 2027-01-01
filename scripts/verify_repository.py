@@ -28,6 +28,9 @@ OBSCURA_AGENT_FILES = {path for path in OBSCURA_FILES if path.startswith(".agent
 # Additional project-level guides are independently pinned; the original
 # upstream guide lock and Obscura package remain byte-identical.
 SHARED_AGENT_FILES = {
+    ".agents/skills/gamefactory-3a/SKILL.md": (2964, "ae992863367ae432d42628adceee18b020c7dfa2f0a874e122041f1c13effc01", "0d2c2623ed04d68f6731d717eef91201e62b42f5"),
+    ".agents/skills/img2threejs/SKILL.md": (1698, "67a30c6350ecd86ae794c1ae71b9a2aaac1b8180a5e7b683520b7e7f4255194d", "d32490eb5aefc29b44280bc06d4940a27dbe2b75"),
+    ".agents/skills/level-design-master/SKILL.md": (3172, "2d078b13da4202b8eeab18d4608ece62b7b9a25ecaab93a5bb6aa671213d5d09", "db9367c41b157d6937fc574755e3d77c78f8d924"),
     ".agents/skills/3dviz-pro-max/SKILL.md": (768, "b913006a0b9dcfde5c0449d4e75daf04b08fd8436884ef832f5c3e00f4128d3f", "930e615542452413d1c4f977a7bae02cdbf576c1"),
     ".agents/skills/codegraph/SKILL.md": (2694, "2a82ade99baa4d26146de2cf6ffc0bc76c75092eaf684ac468e13d2b0b3aa450", "65cdb95664c67a821214b50701d22201a9a57d60"),
     ".agents/skills/fidelity-followers/SKILL.md": (3207, "51d414557d27518fc80f0465be514b9c3132651a6380fc7b65162dd4717d11f9", "4f391b51f932248d8d882952ec3698652ecfa219"),
